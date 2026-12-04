@@ -118,6 +118,7 @@ import {
   promoProgress,
   promoOwned,
   promoGroup,
+  listShowcasePromoCards,
   PROMO_GROUP_LABELS,
   PROMO_GROUP_ORDER,
 } from './lib/promos.js';
@@ -164,7 +165,7 @@ const state = {
   promoGroup: 'all', // all | ks | topper_beta | topper_retail | judge | starter | brawl
   deckCardQ: '',
   deckTag: '', // exact classification tag filter when set
-  opsReveal: null, // 'ms01' | 'iconics' | 'value' | 'vault' | 'starters' | 'betabox' | 'boxtoppers' | 'brawl' | 'artists' | band id
+  opsReveal: null, // dash keys | band id — see OPS_DASH_KEYS
   opsArtist: null, // selected illustrator when opsReveal === 'artists'
   opsArtistQ: '',
   binderMode: 'vault',
@@ -943,8 +944,15 @@ async function setOverride(cardId, value) {
 const OPS_DASH_KEYS = new Set([
   'ms01',
   'iconics',
+  'iconics_beta',
+  'iconics_retail',
   'value',
   'vault',
+  'legends',
+  'promos',
+  'bstamps',
+  'wstamps',
+  'playsets',
   'starters',
   'betabox',
   'boxtoppers',
@@ -980,6 +988,53 @@ function boxTopperProgress() {
 
 function brawlOpsProgress() {
   return ncbProgress(state.cards, state.ownership, getOwn);
+}
+
+function legendsOpsProgress() {
+  const cards = listMs01Legends(state.cards);
+  let owned = 0;
+  for (const c of cards) {
+    if (ownsCard(getOwn(state.ownership, c.id), c)) owned += 1;
+  }
+  return { owned, total: cards.length, cards };
+}
+
+function promosOpsProgress() {
+  return promoProgress(state.cards, state.ownership, getOwn);
+}
+
+function iconicLaneOpsProgress(source) {
+  const cards = listIconicCards(state.cards);
+  const key = source === 'retail' ? 'retail_iconic_copies' : 'beta_iconic_copies';
+  let owned = 0;
+  for (const c of cards) {
+    if ((getOwn(state.ownership, c.id)[key] || 0) > 0) owned += 1;
+  }
+  return { owned, total: cards.length, cards };
+}
+
+function stampOpsProgress(lane) {
+  const key = lane === 'bstamp' ? 'bstamp_copies' : 'prstamp_copies';
+  const flag = lane === 'bstamp' ? 'has_bstamp' : 'has_prstamp';
+  const cards = state.cards
+    .filter((c) => c.set_code === 'MS01' && c[flag])
+    .sort((a, b) => a.sort_order - b.sort_order);
+  let owned = 0;
+  for (const c of cards) {
+    if ((getOwn(state.ownership, c.id)[key] || 0) > 0) owned += 1;
+  }
+  return { owned, total: cards.length, cards };
+}
+
+function playsetOpsProgress() {
+  const cards = state.cards
+    .filter((c) => c.set_code === 'MS01')
+    .sort((a, b) => a.sort_order - b.sort_order);
+  let owned = 0;
+  for (const c of cards) {
+    if (ownedBaseCount(getOwn(state.ownership, c.id)) >= BINDER_PLAYSET) owned += 1;
+  }
+  return { owned, total: cards.length, cards };
 }
 
 function opsRevealSpec(key) {
@@ -1034,12 +1089,106 @@ function opsRevealSpec(key) {
     const owned = cards.filter(
       (c) => ownedIconicCount(getOwn(state.ownership, c.id)) > 0,
     ).length;
+    const beta = iconicLaneOpsProgress('beta');
+    const retail = iconicLaneOpsProgress('retail');
     return {
       eyebrow: 'Iconic alts',
-      title: `${owned} / ${cards.length} Iconics`,
-      hint: 'Aβ / AR lanes · full gallery under Iconics splits Beta and Retail',
+      title: `${owned} / ${cards.length} identities`,
+      hint: `Aβ ${beta.owned}/${beta.total} · AR ${retail.owned}/${retail.total} · full gallery under Iconics`,
       preferIconic: true,
+      iconicSource: 'beta',
       cards,
+    };
+  }
+  if (key === 'iconics_beta') {
+    const prog = iconicLaneOpsProgress('beta');
+    return {
+      eyebrow: 'Beta Iconics · Aβ',
+      title: `${prog.owned} / ${prog.total} Aβ`,
+      hint: 'Welcome to Night City Beta Iconic A · tap Aβ or open card · full gallery under Iconics',
+      preferIconic: true,
+      iconicSource: 'beta',
+      cards: prog.cards,
+    };
+  }
+  if (key === 'iconics_retail') {
+    const prog = iconicLaneOpsProgress('retail');
+    return {
+      eyebrow: 'Retail Iconics · AR',
+      title: `${prog.owned} / ${prog.total} AR`,
+      hint: 'Retail / kit Iconic A · tap AR or open card · full gallery under Iconics',
+      preferIconic: true,
+      iconicSource: 'retail',
+      cards: prog.cards,
+    };
+  }
+  if (key === 'legends') {
+    const prog = legendsOpsProgress();
+    return {
+      eyebrow: 'MS01 Legends',
+      title: `${prog.owned} / ${prog.total} Legends`,
+      hint: 'Colour-tree Legends · full gallery under Legends (colour + B/W stamps)',
+      preferIconic: false,
+      cards: prog.cards,
+    };
+  }
+  if (key === 'promos') {
+    const prog = promosOpsProgress();
+    const showcase = listShowcasePromoCards(state.cards);
+    const ncb = prog.cards.filter((c) => c.set_code === 'NCB');
+    return {
+      eyebrow: 'Promos gallery',
+      title: `${prog.owned} / ${prog.total} promos`,
+      hint: 'Showcase + Night City Brawl · full gallery under Promos',
+      preferIconic: false,
+      cards: [],
+      sections: [
+        {
+          title: 'Showcase exclusives',
+          subtitle: `${showcase.filter((c) => promoOwned(getOwn(state.ownership, c.id), c)).length} / ${showcase.length} owned · KS / toppers / Judge / starters`,
+          cards: showcase,
+        },
+        {
+          title: 'Night City Brawl · Season 1',
+          subtitle: `${ncb.filter((c) => promoOwned(getOwn(state.ownership, c.id), c)).length} / ${ncb.length} owned · BRAWL / CHAMP / JUDGE`,
+          cards: ncb,
+        },
+      ],
+    };
+  }
+  if (key === 'bstamps') {
+    const prog = stampOpsProgress('bstamp');
+    return {
+      eyebrow: 'Beta Event B-stamps',
+      title: `${prog.owned} / ${prog.total} B-stamps`,
+      hint: 'Legend B-stamps + Mantis Blades B · mark B in the card modal · also on Legends',
+      preferIconic: false,
+      stampLane: 'bstamp',
+      cards: prog.cards,
+    };
+  }
+  if (key === 'wstamps') {
+    const prog = stampOpsProgress('prstamp');
+    return {
+      eyebrow: 'WTNC 2026 W-stamps',
+      title: `${prog.owned} / ${prog.total} W-stamps`,
+      hint: 'Legend W-stamps + Gorilla Arms W · mark W in the card modal · also on Legends',
+      preferIconic: false,
+      stampLane: 'prstamp',
+      cards: prog.cards,
+    };
+  }
+  if (key === 'playsets') {
+    const prog = playsetOpsProgress();
+    const incomplete = prog.cards.filter(
+      (c) => ownedBaseCount(getOwn(state.ownership, c.id)) < BINDER_PLAYSET,
+    );
+    return {
+      eyebrow: 'MS01 playsets',
+      title: `${prog.owned} / ${prog.total} at ×${BINDER_PLAYSET}+`,
+      hint: `Binder playset threshold · showing ${incomplete.length} still under ×${BINDER_PLAYSET}`,
+      preferIconic: false,
+      cards: incomplete.length ? incomplete : prog.cards,
     };
   }
   if (key === 'value') {
@@ -1205,17 +1354,29 @@ function htmlOpsCardGrid(spec) {
     return `<p class="hint">No cards in this section.</p>`;
   }
   const qtys = spec.qtys || null;
+  const iconicSource = spec.iconicSource === 'retail' ? 'retail' : 'beta';
+  const stampLane = spec.stampLane === 'bstamp' || spec.stampLane === 'prstamp' ? spec.stampLane : null;
+  const iconicLabel = ICONIC_SOURCE_LABELS[iconicSource];
   return `
     <div class="iconic-grid ops-reveal-grid">
       ${spec.cards
         .map((c) => {
           const o = getOwn(state.ownership, c.id);
           const preferIconic = Boolean(spec.preferIconic && c.has_iconic);
+          const stampOwned = stampLane
+            ? ((stampLane === 'bstamp' ? o.bstamp_copies : o.prstamp_copies) || 0) > 0
+            : false;
+          const iconicOwned = preferIconic
+            ? ((iconicSource === 'retail' ? o.retail_iconic_copies : o.beta_iconic_copies) || 0) > 0
+            : ownedIconicCount(o) > 0;
           const owned = preferIconic
-            ? ownedIconicCount(o) > 0
-            : ownsCard(o, c);
+            ? iconicOwned
+            : stampLane
+              ? stampOwned
+              : ownsCard(o, c);
           const art = preferIconic
-            ? imageForCard(c.id, { iconic: true }) || imageForCard(c.id, { iconic: false })
+            ? imageForCard(c.id, { iconic: true, iconicSource }) ||
+              imageForCard(c.id, { iconic: false })
             : imageForCard(c.id, { iconic: false });
           const artUrl = art?.url || '';
           const band = c.band || '';
@@ -1226,20 +1387,23 @@ function htmlOpsCardGrid(spec) {
           const ownNote = preferIconic ? '' : ` · ${formatOwnShort(o)}`;
           const qty = qtys?.[c.id];
           const qtyNote = qty != null ? ` · ×${qty} in deck` : '';
+          const stampNote = stampLane
+            ? ` · ${stampLane === 'bstamp' ? 'B' : 'W'}-stamp`
+            : '';
           const sub = preferIconic
-            ? `${escapeHtml(c.rarity)} · ${escapeHtml(band)}`
-            : `${escapeHtml(c.type)} · ${escapeHtml(c.rarity)}${ownNote === ' · —' ? '' : ownNote}${valueNote}${qtyNote}`;
+            ? `${escapeHtml(c.rarity)} · ${escapeHtml(band)} · ${escapeHtml(iconicLabel)}`
+            : `${escapeHtml(c.type)} · ${escapeHtml(c.rarity)}${stampNote}${ownNote === ' · —' ? '' : ownNote}${valueNote}${qtyNote}`;
           const exclusive =
             c.id.startsWith('SD0') || c.id.startsWith('NIGHTCITYBRAWL') ? 'exclusive' : '';
           return `
             <article class="iconic-tile ${owned ? 'owned' : 'missing'} band-${band} ${exclusive}" data-card-id="${c.id}">
-              <button type="button" class="iconic-tile-art" data-open="${c.id}" title="${escapeHtml(c.name)}">
+              <button type="button" class="iconic-tile-art" data-open="${c.id}" data-iconic-source="${iconicSource}" title="${escapeHtml(c.name)}">
                 ${
                   artUrl
-                    ? `<img src="${artUrl}" alt="${escapeHtml(c.name)}${preferIconic ? ' (Iconic)' : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+                    ? `<img src="${artUrl}" alt="${escapeHtml(c.name)}${preferIconic ? ` (${escapeHtml(iconicLabel)})` : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
                     : `<span class="iconic-tile-ph">No art</span>`
                 }
-                ${preferIconic ? `<span class="iconic-tile-badge">IO</span>` : ''}
+                ${preferIconic ? `<span class="iconic-tile-badge">${escapeHtml(iconicLabel)}</span>` : ''}
                 ${qty != null ? `<span class="iconic-tile-qty" title="${qty} copies in starter">×${qty}</span>` : ''}
               </button>
               <div class="iconic-tile-meta">
@@ -1247,9 +1411,11 @@ function htmlOpsCardGrid(spec) {
                 <span class="iconic-tile-name">${escapeHtml(c.name)}</span>
                 <span class="iconic-tile-sub">${sub}</span>
                 ${
-                  c.has_iconic
-                    ? `<button type="button" class="iconic-btn ${ownedIconicCount(o) > 0 ? 'on' : ''}" data-toggle-a="${c.id}" title="Toggle Beta Iconic Aβ (0↔1; use card detail for AR / more copies)">Aβ</button>`
-                    : ''
+                  preferIconic && c.has_iconic
+                    ? `<button type="button" class="iconic-btn ${iconicOwned ? 'on' : ''}" data-toggle-a="${c.id}" data-iconic-source="${iconicSource}" title="Toggle ${escapeHtml(ICONIC_SOURCE_TITLES[iconicSource])} (0↔1)"> ${escapeHtml(iconicLabel)}</button>`
+                    : c.has_iconic && !stampLane
+                      ? `<button type="button" class="iconic-btn ${ownedIconicCount(o) > 0 ? 'on' : ''}" data-toggle-a="${c.id}" data-iconic-source="beta" title="Toggle Beta Iconic Aβ (0↔1; use card detail for AR / more copies)">Aβ</button>`
+                      : ''
                 }
               </div>
             </article>`;
@@ -1373,19 +1539,26 @@ function bindOpsRevealControls(root) {
 
     const openBtn = e.target.closest('[data-open]');
     if (openBtn && root.contains(openBtn)) {
+      const revealSpec = opsRevealSpec(state.opsReveal);
       const preferIconic = Boolean(
         state.opsReveal === 'iconics' ||
-          (opsRevealSpec(state.opsReveal)?.preferIconic &&
+          state.opsReveal === 'iconics_beta' ||
+          state.opsReveal === 'iconics_retail' ||
+          (revealSpec?.preferIconic &&
             state.cards.find((c) => c.id === openBtn.dataset.open)?.has_iconic),
       );
-      openCardModal(openBtn.dataset.open, { preferIconic });
+      const iconicSource =
+        openBtn.dataset.iconicSource ||
+        revealSpec?.iconicSource ||
+        'beta';
+      openCardModal(openBtn.dataset.open, { preferIconic, iconicSource });
       return;
     }
 
     const iconicBtn = e.target.closest('[data-toggle-a]');
     if (iconicBtn && root.contains(iconicBtn)) {
       e.preventDefault();
-      toggleIconic(iconicBtn.dataset.toggleA);
+      toggleIconic(iconicBtn.dataset.toggleA, iconicBtn.dataset.iconicSource || 'beta');
       return;
     }
 
@@ -1454,6 +1627,24 @@ function renderDashboard(root) {
     : 0;
   const brawl = brawlOpsProgress();
   const brawlPct = brawl.total ? Math.round((brawl.owned / brawl.total) * 100) : 0;
+  const legends = legendsOpsProgress();
+  const legendsPct = legends.total ? Math.round((legends.owned / legends.total) * 100) : 0;
+  const promos = promosOpsProgress();
+  const promosPct = promos.total ? Math.round((promos.owned / promos.total) * 100) : 0;
+  const iconicBeta = iconicLaneOpsProgress('beta');
+  const iconicBetaPct = iconicBeta.total
+    ? Math.round((iconicBeta.owned / iconicBeta.total) * 100)
+    : 0;
+  const iconicRetail = iconicLaneOpsProgress('retail');
+  const iconicRetailPct = iconicRetail.total
+    ? Math.round((iconicRetail.owned / iconicRetail.total) * 100)
+    : 0;
+  const bstamps = stampOpsProgress('bstamp');
+  const bstampsPct = bstamps.total ? Math.round((bstamps.owned / bstamps.total) * 100) : 0;
+  const wstamps = stampOpsProgress('prstamp');
+  const wstampsPct = wstamps.total ? Math.round((wstamps.owned / wstamps.total) * 100) : 0;
+  const playsets = playsetOpsProgress();
+  const playsetsPct = playsets.total ? Math.round((playsets.owned / playsets.total) * 100) : 0;
   const reveal = state.opsReveal;
   const dashReveal = OPS_DASH_KEYS.has(reveal) ? reveal : null;
   const bandReveal = OPS_BAND_KEYS.has(reveal) ? reveal : null;
@@ -1509,8 +1700,20 @@ function renderDashboard(root) {
       <button type="button" class="stat-card stat-card-link ${reveal === 'iconics' ? 'open' : ''}" data-ops-reveal="iconics" aria-expanded="${reveal === 'iconics'}" title="Reveal Iconic alts">
         <h3>Iconic alts</h3>
         <div class="value">${progress.iconicOwned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${progress.iconicTotal}</span></div>
-        <div class="sub">${iconicPct}% · tap to reveal · ${progress.setTotal} set</div>
+        <div class="sub">${iconicPct}% identities · Aβ ${iconicBeta.owned} · AR ${iconicRetail.owned}</div>
         <div class="progress-track"><div class="progress-fill" style="width:${iconicPct}%;background:var(--cp-danger)"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'iconics_beta' ? 'open' : ''}" data-ops-reveal="iconics_beta" aria-expanded="${reveal === 'iconics_beta'}" title="Reveal Beta Iconic Aβ">
+        <h3>Beta Iconics Aβ</h3>
+        <div class="value">${iconicBeta.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${iconicBeta.total}</span></div>
+        <div class="sub">${iconicBetaPct}% · WTNC Beta Iconic A · tap to reveal</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${iconicBetaPct}%;background:var(--tree-yellow)"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'iconics_retail' ? 'open' : ''}" data-ops-reveal="iconics_retail" aria-expanded="${reveal === 'iconics_retail'}" title="Reveal Retail Iconic AR">
+        <h3>Retail Iconics AR</h3>
+        <div class="value">${iconicRetail.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${iconicRetail.total}</span></div>
+        <div class="sub">${iconicRetailPct}% · retail / kit Iconic A · tap to reveal</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${iconicRetailPct}%;background:var(--tree-blue)"></div></div>
       </button>
       <button type="button" class="stat-card stat-card-link ${reveal === 'value' ? 'open' : ''}" data-ops-reveal="value" aria-expanded="${reveal === 'value'}" title="Reveal valued cards">
         <h3>Market value</h3>
@@ -1522,6 +1725,36 @@ function renderDashboard(root) {
         <div class="value">${vault.vaultFilled}<span style="font-size:1rem;color:var(--cp-muted)"> / ${vault.vaultPockets}</span></div>
         <div class="sub">${vault.vaultPct}% · Legends + all Iconic A · ${vault.vaultCapacity} cap</div>
         <div class="progress-track"><div class="progress-fill" style="width:${vault.vaultPct}%;background:var(--tree-blue)"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'legends' ? 'open' : ''}" data-ops-reveal="legends" aria-expanded="${reveal === 'legends'}" title="Reveal MS01 Legends">
+        <h3>Legends</h3>
+        <div class="value">${legends.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${legends.total}</span></div>
+        <div class="sub">${legendsPct}% · colour tree · tap to reveal</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${legendsPct}%;background:var(--tree-red)"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'playsets' ? 'open' : ''}" data-ops-reveal="playsets" aria-expanded="${reveal === 'playsets'}" title="Reveal MS01 playset progress">
+        <h3>Playsets</h3>
+        <div class="value">${playsets.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${playsets.total}</span></div>
+        <div class="sub">${playsetsPct}% at ×${BINDER_PLAYSET}+ · tap for shortfalls</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${playsetsPct}%"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'bstamps' ? 'open' : ''}" data-ops-reveal="bstamps" aria-expanded="${reveal === 'bstamps'}" title="Reveal Beta Event B-stamps">
+        <h3>B-stamps</h3>
+        <div class="value">${bstamps.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${bstamps.total}</span></div>
+        <div class="sub">${bstampsPct}% · Legends + Mantis B · tap to reveal</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${bstampsPct}%;background:var(--tree-yellow)"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'wstamps' ? 'open' : ''}" data-ops-reveal="wstamps" aria-expanded="${reveal === 'wstamps'}" title="Reveal WTNC 2026 W-stamps">
+        <h3>W-stamps</h3>
+        <div class="value">${wstamps.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${wstamps.total}</span></div>
+        <div class="sub">${wstampsPct}% · Legends + Gorilla W · tap to reveal</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${wstampsPct}%;background:var(--tree-blue)"></div></div>
+      </button>
+      <button type="button" class="stat-card stat-card-link ${reveal === 'promos' ? 'open' : ''}" data-ops-reveal="promos" aria-expanded="${reveal === 'promos'}" title="Reveal Promos gallery pool">
+        <h3>Promos</h3>
+        <div class="value">${promos.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${promos.total}</span></div>
+        <div class="sub">${promosPct}% · showcase + Brawl · tap to reveal</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${promosPct}%;background:var(--cp-cyan)"></div></div>
       </button>
       <button type="button" class="stat-card stat-card-link ${reveal === 'starters' ? 'open' : ''}" data-ops-reveal="starters" aria-expanded="${reveal === 'starters'}" title="Reveal Kickstarter starter deck lists">
         <h3>Starter decks</h3>
