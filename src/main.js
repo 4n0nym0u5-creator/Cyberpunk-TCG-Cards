@@ -53,6 +53,7 @@ import {
   WANTED_EDITION_LABELS,
   WANTED_EDITION_TITLES,
   normalizeCopySource,
+  normalizeIconicSource,
   sourceCopiesKey,
   iconicSourceCopiesKey,
   withSourceDelta,
@@ -155,7 +156,8 @@ const state = {
     underPlayset: false,
     underSix: false,
   },
-  iconicFilter: 'all',
+  iconicFilter: 'all', // all | owned | missing
+  iconicSource: 'all', // all | beta | retail
   legendFilter: 'all', // all | owned | missing
   legendBand: 'all', // all | red | yellow | green | blue
   promoFilter: 'all', // all | owned | missing
@@ -908,13 +910,15 @@ function bindCopyControls(root, { prefix = 'copy', onChanged } = {}) {
   });
 }
 
-/** Quick toggle Aβ 0↔1 (default Iconic source). Detail modal for AR / multi-copy. */
-async function toggleIconic(cardId) {
+/** Quick toggle Aβ or AR 0↔1. Detail modal for multi-copy. */
+async function toggleIconic(cardId, source = 'beta') {
   const card = state.cards.find((c) => c.id === cardId);
   if (!card?.has_iconic) return;
+  const src = normalizeIconicSource(source);
   const prev = getOwn(state.ownership, cardId);
-  const cur = prev.beta_iconic_copies || 0;
-  await setIconicSourceCopies(cardId, 'beta', cur > 0 ? 0 : 1);
+  const key = iconicSourceCopiesKey(src);
+  const cur = prev[key] || 0;
+  await setIconicSourceCopies(cardId, src, cur > 0 ? 0 : 1);
 }
 async function setOverride(cardId, value) {
   const prev = getOwn(state.ownership, cardId);
@@ -1031,7 +1035,7 @@ function opsRevealSpec(key) {
     return {
       eyebrow: 'Iconic alts',
       title: `${owned} / ${cards.length} Iconics`,
-      hint: 'Tap A to mark owned · card opens detail · full gallery also under Iconics',
+      hint: 'Aβ / AR lanes · full gallery under Iconics splits Beta and Retail',
       preferIconic: true,
       cards,
     };
@@ -1991,78 +1995,135 @@ function renderPromos(root) {
 /* ========== Iconics gallery ========== */
 
 function renderIconics(root) {
-  const progress = computeProgress(state.cards, state.ownership, state.settings);
   const all = listIconicCards(state.cards);
-  const filter = state.iconicFilter || 'all';
-  const list = all.filter((c) => {
-    const owned = ownedIconicCount(getOwn(state.ownership, c.id)) > 0;
-    if (filter === 'owned') return owned;
-    if (filter === 'missing') return !owned;
-    return true;
-  });
-  const iconicPct = progress.iconicTotal
-    ? Math.round((progress.iconicOwned / progress.iconicTotal) * 100)
-    : 0;
+  const ownFilter = state.iconicFilter || 'all';
+  const sourceFilter = state.iconicSource || 'all';
+  const betaOwned = all.filter(
+    (c) => (getOwn(state.ownership, c.id).beta_iconic_copies || 0) > 0,
+  ).length;
+  const retailOwned = all.filter(
+    (c) => (getOwn(state.ownership, c.id).retail_iconic_copies || 0) > 0,
+  ).length;
+  const eitherOwned = all.filter(
+    (c) => ownedIconicCount(getOwn(state.ownership, c.id)) > 0,
+  ).length;
+  const totalSlots = all.length * 2;
+  const slotOwned = betaOwned + retailOwned;
+  const pct = totalSlots ? Math.round((slotOwned / totalSlots) * 100) : 0;
+
+  const laneCount = (o, source) =>
+    source === 'beta' ? o.beta_iconic_copies || 0 : o.retail_iconic_copies || 0;
+
+  const filterLane = (source) =>
+    all.filter((c) => {
+      const n = laneCount(getOwn(state.ownership, c.id), source);
+      if (ownFilter === 'owned') return n > 0;
+      if (ownFilter === 'missing') return n <= 0;
+      return true;
+    });
+
+  const betaList = filterLane('beta');
+  const retailList = filterLane('retail');
+  const showBeta = sourceFilter === 'all' || sourceFilter === 'beta';
+  const showRetail = sourceFilter === 'all' || sourceFilter === 'retail';
+
+  const tileHtml = (c, source) => {
+    const o = getOwn(state.ownership, c.id);
+    const n = laneCount(o, source);
+    const owned = n > 0;
+    const label = ICONIC_SOURCE_LABELS[source];
+    const title = ICONIC_SOURCE_TITLES[source];
+    const art = imageForCard(c.id, { iconic: true }) || imageForCard(c.id, { iconic: false });
+    const artUrl = art?.url || '';
+    const band = c.band || '';
+    return `
+      <article class="iconic-tile ${owned ? 'owned' : 'missing'} band-${band}" data-card-id="${c.id}">
+        <button type="button" class="iconic-tile-art" data-open="${c.id}" title="${escapeHtml(c.name)} (${escapeHtml(title)})">
+          ${
+            artUrl
+              ? `<img src="${artUrl}" alt="${escapeHtml(c.name)} (${escapeHtml(label)})" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+              : `<span class="iconic-tile-ph">No art</span>`
+          }
+          <span class="iconic-tile-badge">${owned ? `×${n}${label}` : label}</span>
+        </button>
+        <div class="iconic-tile-meta">
+          <span class="iconic-tile-num">${escapeHtml(c.number)}</span>
+          <span class="iconic-tile-name">${escapeHtml(c.name)}</span>
+          <span class="iconic-tile-sub">${escapeHtml(c.rarity)} · ${escapeHtml(band)} · ${escapeHtml(label)}${n > 1 ? ` ×${n}` : ''}</span>
+          <button type="button" class="iconic-btn ${owned ? 'on' : ''}" data-toggle-a="${c.id}" data-iconic-source="${source}" title="Toggle ${escapeHtml(title)} (0↔1; open card for more copies)">${escapeHtml(label)}</button>
+        </div>
+      </article>`;
+  };
+
+  const sectionHtml = (source, cards, headerClass) => {
+    const label = source === 'beta' ? 'Beta Iconics · Aβ' : 'Retail Iconics · AR';
+    const hint =
+      source === 'beta'
+        ? 'Welcome to Night City Beta Iconic A printings'
+        : 'Retail / kit Iconic A printings';
+    const ownedN = source === 'beta' ? betaOwned : retailOwned;
+    return `
+      <div class="band-header ${headerClass}">${escapeHtml(label)} · ${ownedN}/${all.length} · showing ${cards.length}</div>
+      <p class="hint">${escapeHtml(hint)}</p>
+      ${
+        cards.length
+          ? `<div class="iconic-grid">${cards.map((c) => tileHtml(c, source)).join('')}</div>`
+          : `<p class="hint">No Iconics in this filter.</p>`
+      }`;
+  };
 
   root.innerHTML = `
     <section class="panel">
       <header class="panel-head">
         <div>
-          <p class="eyebrow">Iconic alt arts · MS01</p>
-          <h2>${progress.iconicOwned} / ${progress.iconicTotal} Iconics</h2>
-          <p class="muted">${iconicPct}% complete · ${list.length} shown · tap A for 0↔1 · open card to set A copy count</p>
+          <p class="eyebrow">Iconic alt arts · MS01 · Aβ / AR</p>
+          <h2>${slotOwned} / ${totalSlots} Iconic printings</h2>
+          <p class="muted">${pct}% of Aβ+AR slots · Aβ ${betaOwned}/${all.length} · AR ${retailOwned}/${all.length} · ${eitherOwned} identities with any A · tap ${ICONIC_SOURCE_LABELS.beta}/${ICONIC_SOURCE_LABELS.retail} for 0↔1</p>
         </div>
         <div class="progress-track iconic-head-track">
-          <div class="progress-fill" style="width:${iconicPct}%;background:var(--cp-danger)"></div>
+          <div class="progress-fill" style="width:${pct}%;background:var(--cp-danger)"></div>
         </div>
       </header>
+      <p class="hint no-print"><strong>Aβ</strong> = Beta Iconic · <strong>AR</strong> = Retail Iconic. Same art pool, separate ownership lanes (they share the Iconic binder pocket). Open a card for multi-copy counts.</p>
       <div class="toolbar no-print">
-        <div class="seg" role="group" aria-label="Iconic filter">
+        <div class="seg" role="group" aria-label="Iconic ownership filter">
           ${['all', 'owned', 'missing']
             .map(
               (f) =>
-                `<button type="button" class="seg-btn ${filter === f ? 'on' : ''}" data-iconic-filter="${f}">${
+                `<button type="button" class="seg-btn ${ownFilter === f ? 'on' : ''}" data-iconic-filter="${f}">${
                   f === 'all' ? 'All' : f === 'owned' ? 'Owned' : 'Missing'
                 }</button>`,
             )
             .join('')}
         </div>
+        <div class="seg" role="group" aria-label="Iconic source filter">
+          ${[
+            ['all', 'Beta + Retail'],
+            ['beta', 'Beta Aβ'],
+            ['retail', 'Retail AR'],
+          ]
+            .map(
+              ([f, label]) =>
+                `<button type="button" class="seg-btn ${sourceFilter === f ? 'on' : ''}" data-iconic-source-filter="${f}">${label}</button>`,
+            )
+            .join('')}
+        </div>
       </div>
-      <div class="iconic-grid">
-        ${list
-          .map((c) => {
-            const o = getOwn(state.ownership, c.id);
-            const aOwned = ownedIconicCount(o) > 0;
-            const art = imageForCard(c.id, { iconic: true }) || imageForCard(c.id, { iconic: false });
-            const artUrl = art?.url || '';
-            const band = c.band || '';
-            return `
-              <article class="iconic-tile ${aOwned ? 'owned' : 'missing'} band-${band}" data-card-id="${c.id}">
-                <button type="button" class="iconic-tile-art" data-open="${c.id}" title="${escapeHtml(c.name)}">
-                  ${
-                    artUrl
-                      ? `<img src="${artUrl}" alt="${escapeHtml(c.name)} (Iconic)" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
-                      : `<span class="iconic-tile-ph">No art</span>`
-                  }
-                  <span class="iconic-tile-badge">IO</span>
-                </button>
-                <div class="iconic-tile-meta">
-                  <span class="iconic-tile-num">${escapeHtml(c.number)}</span>
-                  <span class="iconic-tile-name">${escapeHtml(c.name)}</span>
-                  <span class="iconic-tile-sub">${escapeHtml(c.rarity)} · ${escapeHtml(band)}${o.iconic_copies > 1 ? ` · ×${o.iconic_copies}A` : ''}</span>
-                  <button type="button" class="iconic-btn ${aOwned ? 'on' : ''}" data-toggle-a="${c.id}" title="Toggle Beta Iconic Aβ (0↔1; use card detail for AR / more copies)">Aβ</button>
-                </div>
-              </article>`;
-          })
-          .join('')}
-      </div>
-      ${list.length === 0 ? `<p class="hint">No Iconics in this filter.</p>` : ''}
+      ${showBeta ? sectionHtml('beta', betaList, 'yellow') : ''}
+      ${showRetail ? sectionHtml('retail', retailList, 'blue') : ''}
+      ${!showBeta && !showRetail ? `<p class="hint">No Iconics in this filter.</p>` : ''}
     </section>
   `;
 
   root.querySelectorAll('[data-iconic-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.iconicFilter = btn.dataset.iconicFilter;
+      renderView();
+    });
+  });
+  root.querySelectorAll('[data-iconic-source-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.iconicSource = btn.dataset.iconicSourceFilter;
       renderView();
     });
   });
@@ -2074,7 +2135,7 @@ function renderIconics(root) {
   root.querySelectorAll('[data-toggle-a]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      toggleIconic(btn.dataset.toggleA);
+      toggleIconic(btn.dataset.toggleA, btn.dataset.iconicSource || 'beta');
     });
   });
 }
