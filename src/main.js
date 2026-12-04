@@ -171,6 +171,7 @@ const state = {
   binderPage: 1,
   modalCardId: null,
   modalPreferIconic: false,
+  modalIconicSource: 'beta',
   busy: false,
   sellerStock: {
     updatedAt: null,
@@ -194,9 +195,10 @@ const state = {
   stockRefreshing: false,
 };
 
-function openCardModal(cardId, { preferIconic = false } = {}) {
+function openCardModal(cardId, { preferIconic = false, iconicSource = 'beta' } = {}) {
   state.modalCardId = cardId;
   state.modalPreferIconic = Boolean(preferIconic);
+  state.modalIconicSource = iconicSource === 'retail' ? 'retail' : 'beta';
   renderModal();
 }
 
@@ -2033,12 +2035,14 @@ function renderIconics(root) {
     const owned = n > 0;
     const label = ICONIC_SOURCE_LABELS[source];
     const title = ICONIC_SOURCE_TITLES[source];
-    const art = imageForCard(c.id, { iconic: true }) || imageForCard(c.id, { iconic: false });
+    const art =
+      imageForCard(c.id, { iconic: true, iconicSource: source }) ||
+      imageForCard(c.id, { iconic: false });
     const artUrl = art?.url || '';
     const band = c.band || '';
     return `
       <article class="iconic-tile ${owned ? 'owned' : 'missing'} band-${band}" data-card-id="${c.id}">
-        <button type="button" class="iconic-tile-art" data-open="${c.id}" title="${escapeHtml(c.name)} (${escapeHtml(title)})">
+        <button type="button" class="iconic-tile-art" data-open="${c.id}" data-iconic-source="${source}" title="${escapeHtml(c.name)} (${escapeHtml(title)})">
           ${
             artUrl
               ? `<img src="${artUrl}" alt="${escapeHtml(c.name)} (${escapeHtml(label)})" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
@@ -2084,7 +2088,7 @@ function renderIconics(root) {
           <div class="progress-fill" style="width:${pct}%;background:var(--cp-danger)"></div>
         </div>
       </header>
-      <p class="hint no-print"><strong>Aβ</strong> = Beta Iconic · <strong>AR</strong> = Retail Iconic. Same art pool, separate ownership lanes (they share the Iconic binder pocket). Open a card for multi-copy counts.</p>
+      <p class="hint no-print"><strong>Aβ</strong> = Beta Iconic · <strong>AR</strong> = Retail Iconic. Artwork follows the printing source when available; retail falls back to Beta Iconic, then base. Open a card for multi-copy counts.</p>
       <div class="toolbar no-print">
         <div class="seg" role="group" aria-label="Iconic ownership filter">
           ${['all', 'owned', 'missing']
@@ -2129,7 +2133,10 @@ function renderIconics(root) {
   });
   root.querySelectorAll('[data-open]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      openCardModal(btn.dataset.open, { preferIconic: true });
+      openCardModal(btn.dataset.open, {
+        preferIconic: true,
+        iconicSource: btn.dataset.iconicSource,
+      });
     });
   });
   root.querySelectorAll('[data-toggle-a]').forEach((btn) => {
@@ -2941,13 +2948,16 @@ function renderWanted(root) {
               .map(({ card, edition, own, offers }) => {
                 const preferIconic =
                   edition === 'beta_iconic' || edition === 'retail_iconic';
-                const thumb = imageForCard(card.id, { iconic: preferIconic });
+                const iconicSource = edition === 'retail_iconic' ? 'retail' : 'beta';
+                const thumb =
+                  imageForCard(card.id, { iconic: preferIconic, iconicSource }) ||
+                  (preferIconic ? imageForCard(card.id, { iconic: false }) : null);
                 const need = WANTED_EDITION_LABELS[edition] || edition;
                 const showOffers =
                   f.seller !== 'all'
                     ? offers.filter((o) => o.seller_id === f.seller)
                     : offers;
-                return `<tr data-open-wanted="${card.id}" data-prefer-iconic="${preferIconic ? '1' : '0'}">
+                return `<tr data-open-wanted="${card.id}" data-prefer-iconic="${preferIconic ? '1' : '0'}" data-iconic-source="${iconicSource}">
                   <td class="wanted-thumb">
                     ${
                       thumb?.url
@@ -2956,7 +2966,7 @@ function renderWanted(root) {
                     }
                   </td>
                   <td>
-                    <button type="button" class="linkish wanted-name" data-open-wanted="${card.id}" data-prefer-iconic="${preferIconic ? '1' : '0'}">${escapeHtml(card.name)}</button><br/>
+                    <button type="button" class="linkish wanted-name" data-open-wanted="${card.id}" data-prefer-iconic="${preferIconic ? '1' : '0'}" data-iconic-source="${iconicSource}">${escapeHtml(card.name)}</button><br/>
                     <span class="muted" style="font-family:var(--font-mono);font-size:0.75rem">${escapeHtml(card.number)} · ${escapeHtml(card.rarity)}</span>
                   </td>
                   <td><span class="wanted-need" data-ed="${edition}" title="${escapeHtml(WANTED_EDITION_TITLES[edition] || '')}">${need}</span></td>
@@ -3000,6 +3010,7 @@ function renderWanted(root) {
       e.preventDefault();
       openCardModal(el.dataset.openWanted, {
         preferIconic: el.dataset.preferIconic === '1',
+        iconicSource: el.dataset.iconicSource,
       });
     });
   });
@@ -3121,7 +3132,7 @@ function relatedPrintings(cards, card) {
  * Clickable thumbs for this card's base / Iconic A plus other character printings.
  * Same-card art switches the hero image; other cards open their detail modal.
  */
-function htmlModalVariantStrip(card, arts, { showIconicArt, related }) {
+function htmlModalVariantStrip(card, arts, { showIconicArt, related, iconicSource }) {
   const tiles = [];
   if (arts.base?.url) {
     tiles.push({
@@ -3134,17 +3145,18 @@ function htmlModalVariantStrip(card, arts, { showIconicArt, related }) {
     });
   }
   if (card.has_iconic && arts.iconic?.url) {
+    const iconicLabel = iconicSource === 'retail' ? 'Retail Iconic AR' : 'Beta Iconic Aβ';
     tiles.push({
       kind: 'art',
       art: 'iconic',
-      label: 'Iconic A',
+      label: iconicLabel,
       url: arts.iconic.url,
       on: showIconicArt,
-      title: `${card.name} · Iconic A`,
+      title: `${card.name} · ${iconicLabel}`,
     });
   }
   for (const x of related) {
-    const xa = imagesForCard(x.id);
+    const xa = imagesForCard(x.id, { iconicSource });
     if (xa.base?.url) {
       tiles.push({
         kind: 'card',
@@ -3203,7 +3215,8 @@ function renderModal() {
   }
   const o = getOwn(state.ownership, c.id);
   const p = state.prices[c.id] || {};
-  const arts = imagesForCard(c.id);
+  const iconicSource = state.modalIconicSource || 'beta';
+  const arts = imagesForCard(c.id, { iconicSource });
   const canIconic = Boolean(c.has_iconic && arts.iconic);
   const showIconicArt = Boolean(canIconic && state.modalPreferIconic);
   const art = showIconicArt ? arts.iconic : arts.base;
@@ -3218,7 +3231,11 @@ function renderModal() {
     : [];
   const related = relatedPrintings(state.cards, c);
   const binderLocs = binderLocationsForCard(state.cards, c);
-  const variantStrip = htmlModalVariantStrip(c, arts, { showIconicArt, related });
+  const variantStrip = htmlModalVariantStrip(c, arts, {
+    showIconicArt,
+    related,
+    iconicSource,
+  });
   const gaps = editionGaps(o, c);
   const offerIndex = indexOffers(state.sellerStock.listings);
   const wantedBits = [];
@@ -3256,7 +3273,7 @@ function renderModal() {
             ${variantStrip}
           </div>
           <div class="modal-body">
-            <p class="eyebrow">${escapeHtml(c.id)}${art?.tcgNumber ? ` · ${escapeHtml(art.tcgNumber)}` : ''}${showIconicArt ? ' · Iconic A' : art ? ' · base' : ''}</p>
+            <p class="eyebrow">${escapeHtml(c.id)}${art?.tcgNumber ? ` · ${escapeHtml(art.tcgNumber)}` : ''}${showIconicArt ? ` · ${iconicSource === 'retail' ? 'Retail Iconic AR' : 'Beta Iconic Aβ'}` : art ? ' · base' : ''}</p>
             <h3>${escapeHtml(c.name)}</h3>
             <p class="muted">${c.type} · ${c.rarity}${c.eurodollars != null ? ` · E$${c.eurodollars}` : ''} · ${slotLabel(c)}</p>
             ${
@@ -3348,6 +3365,7 @@ function renderModal() {
   const close = () => {
     state.modalCardId = null;
     state.modalPreferIconic = false;
+    state.modalIconicSource = 'beta';
     renderModal();
   };
   document.querySelector('#modal-bg')?.addEventListener('click', (e) => {
@@ -3365,6 +3383,7 @@ function renderModal() {
     btn.addEventListener('click', () => {
       openCardModal(btn.dataset.openVariant, {
         preferIconic: btn.dataset.preferIconic === '1',
+        iconicSource,
       });
     });
   });

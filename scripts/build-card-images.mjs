@@ -200,17 +200,39 @@ for (const card of showcase.filter((c) => c.id.startsWith('BOXTOPPERS-BETA'))) {
   });
 }
 
-// --- Retail box toppers: ripperdeck art (TCGPlayer set not in extras dump) ---
-async function mapRetailToppersFromRipperdeck() {
+// --- Retail Iconics + box toppers: ripperdeck art (not in TCGPlayer dumps) ---
+async function mapRetailArtFromRipperdeck() {
   const retail = showcase.filter((c) => c.id.startsWith('BOXTOPPERS-RETAIL'));
-  if (!retail.length) return;
   try {
     const res = await fetch('https://ripperdeck.gg/api/cards', {
       headers: { Accept: 'application/json', 'User-Agent': 'NightCityBinder/1.0' },
     });
     if (!res.ok) throw new Error(String(res.status));
     const rows = await res.json();
-    const pool = (Array.isArray(rows) ? rows : []).filter(
+    const catalog = Array.isArray(rows) ? rows : [];
+    const retailIconics = catalog.filter(
+      (r) =>
+        r.set_code === 'welcometonightcityretail' &&
+        /^iconic_/i.test(r.rarity || '') &&
+        r.image_url,
+    );
+    for (const row of retailIconics) {
+      const matches = byNorm.get(normNameForIconic(row.name)) || [];
+      for (const card of matches) {
+        images[card.id] = images[card.id] || {};
+        images[card.id].retailIconic = {
+          url: row.image_url,
+          urlHi: row.image_url,
+          tcgNumber: row.card_number,
+          tcgName: row.name,
+          rarity: row.rarity,
+          setName: row.set_name,
+          source: 'ripperdeck',
+        };
+      }
+    }
+
+    const pool = catalog.filter(
       (r) => r.set_code === 'boxtoppersretail',
     );
     for (const card of retail) {
@@ -235,7 +257,7 @@ async function mapRetailToppersFromRipperdeck() {
   }
 }
 
-await mapRetailToppersFromRipperdeck();
+await mapRetailArtFromRipperdeck();
 
 // --- Night City Brawl Season 1: prefer night-city-brawl-season-1 products ---
 const brawlExtras = extras.filter((e) => /night-city-brawl/i.test(e.setName || ''));
@@ -257,12 +279,14 @@ const missingBase = ms01.filter((c) => !images[c.id]?.base);
 const missingShowcase = showcase.filter((c) => !images[c.id]?.base);
 const missingNcb = ncb.filter((c) => !images[c.id]?.base);
 const iconicCount = Object.values(images).filter((v) => v.iconic).length;
+const retailIconicCount = Object.values(images).filter((v) => v.retailIconic).length;
 
 console.log(
   JSON.stringify(
     {
       ms01Base: ms01.length - missingBase.length,
       iconic: iconicCount,
+      retailIconic: retailIconicCount,
       showcase: showcase.length - missingShowcase.length,
       ncb: ncb.length - missingNcb.length,
       missingBase: missingBase.map((c) => c.id),
@@ -297,7 +321,9 @@ if (missingBase.length) {
 }
 
 mkdirSync(join(root, 'public/data'), { recursive: true });
+mkdirSync(join(root, 'docs/data'), { recursive: true });
 const out = join(root, 'data/card-images.json');
 writeFileSync(out, JSON.stringify(images, null, 2));
 copyFileSync(out, join(root, 'public/data/card-images.json'));
-console.log('Wrote data/card-images.json + public/data/card-images.json');
+copyFileSync(out, join(root, 'docs/data/card-images.json'));
+console.log('Wrote data/card-images.json + public/data/card-images.json + docs/data/card-images.json');

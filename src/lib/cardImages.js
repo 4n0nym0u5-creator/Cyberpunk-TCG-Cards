@@ -4,7 +4,7 @@ let map = null;
 let loadPromise = null;
 
 /** Bump when card-images.json mapping changes so Pages/CDN clients refetch. */
-const CARD_IMAGES_VERSION = '2026-10-31-gorilla-arms-pr';
+const CARD_IMAGES_VERSION = '2026-12-04-retail-iconics';
 
 export async function loadCardImages() {
   if (map) return map;
@@ -38,23 +38,29 @@ function resolveEntry(entry) {
   };
 }
 
-/** Prefer Iconic art when requested and we have that printing; never fall back to Iconic for base. */
-export function imageForCard(cardId, { iconic = false } = {}) {
+/**
+ * Prefer Iconic art when requested and we have that printing.
+ * Retail falls back to Beta Iconic; callers may then fall back to base.
+ */
+export function imageForCard(cardId, { iconic = false, iconicSource = 'beta' } = {}) {
   const entry = map?.[cardId];
   if (!entry) return null;
   if (iconic) {
-    if (entry.iconic) return resolveEntry(entry.iconic);
-    return null;
+    const iconicEntry =
+      iconicSource === 'retail' ? entry.retailIconic || entry.iconic : entry.iconic;
+    return resolveEntry(iconicEntry) || null;
   }
   return resolveEntry(entry.base) || null;
 }
 
 /** Base + Iconic entries when both exist (for detail views). */
-export function imagesForCard(cardId) {
+export function imagesForCard(cardId, { iconicSource = 'beta' } = {}) {
   const entry = map?.[cardId];
   if (!entry) return { base: null, iconic: null };
+  const iconicEntry =
+    iconicSource === 'retail' ? entry.retailIconic || entry.iconic : entry.iconic;
   return {
     base: resolveEntry(entry.base) || null,
-    iconic: resolveEntry(entry.iconic) || null,
+    iconic: resolveEntry(iconicEntry) || null,
   };
 }
