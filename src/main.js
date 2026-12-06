@@ -1279,7 +1279,7 @@ function opsRevealSpec(key) {
         },
         {
           title: 'Kickstarter promos',
-          subtitle: `${promoOwned} / ${promos.length} owned · Lucy / Rebecca / Minotaur shipped with KS fulfillment (Wave 2 / toppers)`,
+          subtitle: `${promoOwned} / ${promos.length} owned · David / Lucy 004a·004b / Rebecca / Minotaur (KS Wave 2 + stretch)`,
           cards: promos,
         },
       ],
@@ -3135,7 +3135,7 @@ function renderWanted(root) {
           ? `<p class="hint deck-wanted-focus no-print">Filtered to deck gaps: <strong>${escapeHtml(state.wantedFocusLabel || `${focusIds.length} cards`)}</strong> · under-playset on · <button type="button" class="btn ghost" id="clear-wanted-focus">Clear deck filter</button></p>`
           : ''
       }
-      <p class="hint no-print">Shortfalls for <strong>β</strong>, <strong>R</strong>, <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (Night City Brawl), <strong>Aβ</strong>/<strong>AR</strong> Iconics, <strong>B</strong>-stamp, <strong>W</strong> (WTNC) stamp, and <strong>KS</strong> promos (Lucy / Rebecca). Default is missing (0). Under playset / under 6 expand partial stacks. <strong>Refresh stock</strong> pulls live AU singles (cached ~12h).</p>
+      <p class="hint no-print">Shortfalls for <strong>β</strong>, <strong>R</strong>, <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (Night City Brawl), <strong>Aβ</strong>/<strong>AR</strong> Iconics, <strong>B</strong>-stamp, <strong>W</strong> (WTNC) stamp, and <strong>KS</strong> promos (David / Lucy / Rebecca). Default is missing (0). Under playset / under 6 expand partial stacks. <strong>Refresh stock</strong> pulls live AU singles (cached ~12h).</p>
       <div class="toolbar wanted-filters no-print">
         <input type="search" id="wanted-q" placeholder="Search name, number…" value="${escapeHtml(f.q)}" />
         <select id="wanted-edition">

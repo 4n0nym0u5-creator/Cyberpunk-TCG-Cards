@@ -467,7 +467,7 @@ export function editionGaps(own, card = null, { threshold = 1 } = {}) {
     retail_iconic: hasIconic && (o.retail_iconic_copies || 0) < t,
     bstamp: Boolean(card?.has_bstamp) && (o.bstamp_copies || 0) < t,
     prstamp: Boolean(card?.has_prstamp) && (o.prstamp_copies || 0) < t,
-    // KS lane is Lucy / Rebecca only (Minotaur is NCB + starter)
+    // KS lane is PRM01 Stretch / Wave 2 promos (Minotaur is NCB + starter)
     ks_promo: ks && !ncb && (o.beta_copies || 0) + (o.retail_copies || 0) < t,
   };
 }

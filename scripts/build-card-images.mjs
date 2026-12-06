@@ -143,11 +143,15 @@ function isBoxTopperCard(cardId) {
   return String(cardId).startsWith('BOXTOPPERS-');
 }
 
+function isPrm01Card(cardId) {
+  return String(cardId).startsWith('PRM01-');
+}
+
 // --- Showcase: base (+ Iconic for starter Legends with alts) ---
 for (const card of showcase) {
-  if (isBoxTopperCard(card.id)) continue; // handled below
+  if (isBoxTopperCard(card.id) || isPrm01Card(card.id)) continue; // handled below
   const key = normName(
-    card.name.replace(/\s*\((Judge Promo|Pre-release)\)\s*/i, ''),
+    card.name.replace(/\s*\((Judge Promo|Pre-release|Foil|Alt)\)\s*/i, ''),
   );
   const candidates = extras.filter((e) => normName(e.name) === key);
   if (!candidates.length) continue;
@@ -181,6 +185,33 @@ for (const card of showcase) {
       });
     }
   }
+}
+
+// --- Set 1 / KS promos (PRM01): TCGPlayer when listed, else Ripperdeck ---
+const PRM01_TCGPLAYER = {
+  'PRM01-005': 715251, // Rebecca · Narupiti
+  'PRM01-006': 719653, // Misty
+  'PRM01-007': 715255, // Rebecca · Pandart
+  'PRM01-008': 715247, // Adam Smasher: Ender of Legends
+};
+for (const card of showcase.filter((c) => isPrm01Card(c.id))) {
+  const productId = PRM01_TCGPLAYER[card.id];
+  if (!productId) continue;
+  const row =
+    extras.find((e) => e.productId === productId) || {
+      productId,
+      number: card.number,
+      name: card.name,
+      rarity: 'Nova Rare',
+      setName: 'set-1-promos',
+    };
+  images[card.id] = images[card.id] || {};
+  images[card.id].base = img(productId, {
+    tcgNumber: row.number,
+    tcgName: row.name,
+    rarity: row.rarity,
+    setName: row.setName,
+  });
 }
 
 // --- Beta box toppers: TCGPlayer box-toppers-beta by collector number ---
@@ -258,6 +289,47 @@ async function mapRetailArtFromRipperdeck() {
 }
 
 await mapRetailArtFromRipperdeck();
+
+// --- PRM01 Lucy / David (no reliable TCGPlayer listing yet) via Ripperdeck ---
+async function mapPrm01ArtFromRipperdeck() {
+  const needed = showcase.filter(
+    (c) => isPrm01Card(c.id) && !images[c.id]?.base,
+  );
+  if (!needed.length) return;
+  try {
+    const res = await fetch('https://ripperdeck.gg/api/cards', {
+      headers: { Accept: 'application/json', 'User-Agent': 'NightCityBinder/1.0' },
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const rows = await res.json();
+    const catalog = Array.isArray(rows) ? rows : [];
+    const prm = catalog.filter(
+      (r) =>
+        String(r.set_code || '').toUpperCase() === 'PRM01' && r.image_url,
+    );
+    for (const card of needed) {
+      const num = String(card.number || '').toLowerCase();
+      const best =
+        prm.find((r) => String(r.card_number || '').toLowerCase() === num) ||
+        prm.find((r) => normName(r.name) === normName(card.name.replace(/\s*\((Foil|Alt)\)\s*/i, '')));
+      if (!best?.image_url) continue;
+      images[card.id] = images[card.id] || {};
+      images[card.id].base = {
+        url: best.image_url,
+        urlHi: best.image_url,
+        tcgNumber: best.card_number,
+        tcgName: best.name,
+        rarity: best.rarity || 'Nova Rare',
+        setName: 'PRM01',
+        source: 'ripperdeck',
+      };
+    }
+  } catch (err) {
+    console.warn('PRM01 art fetch failed:', err.message || err);
+  }
+}
+
+await mapPrm01ArtFromRipperdeck();
 
 // --- Night City Brawl Season 1: prefer night-city-brawl-season-1 products ---
 const brawlExtras = extras.filter((e) => /night-city-brawl/i.test(e.setName || ''));

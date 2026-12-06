@@ -135,6 +135,15 @@ function readLocalMap() {
     for (const [id, row] of Object.entries(raw)) {
       map[id] = normalizeOwn(row);
     }
+    // Legacy Lucy promo id N001 → official PRM01-004a (non-foil)
+    if (map.N001 && !map['PRM01-004a']) {
+      map['PRM01-004a'] = map.N001;
+      delete map.N001;
+      writeLocalMap(map);
+    } else if (map.N001) {
+      delete map.N001;
+      writeLocalMap(map);
+    }
     return map;
   } catch {
     return {};
@@ -396,7 +405,7 @@ export async function upsertOwnership(userId, cardId, patch) {
       );
     if (fk) {
       const migrateErr = new Error(
-        `Card ${cardId} is missing from Supabase cards — ownership saved locally only. Re-run the NCB card seed / setup SQL.`,
+        `Card ${cardId} is missing from Supabase cards — ownership saved locally only. Re-run the card seed / setup SQL (or migration 018 for Showdown).`,
       );
       migrateErr.code = 'CARD_FK_MISSING';
       throw migrateErr;

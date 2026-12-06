@@ -2961,12 +2961,12 @@
     "artist": "Fabrizio De Tommaso"
   },
   {
-    "id": "N001",
-    "number": "N001",
-    "name": "Lucyna Kushinada: Fresh Beginnings",
+    "id": "PRM01-003",
+    "number": "003",
+    "name": "David Martinez: Built Different",
     "type": "Legend",
     "eurodollars": null,
-    "rarity": "Promo",
+    "rarity": "Nova",
     "zone": "X",
     "zone_slot": null,
     "sheet": null,
@@ -2977,13 +2977,55 @@
     "has_bstamp": false,
     "has_prstamp": false,
     "set_code": "showcase",
-    "notes": "Promo — not part of MS01 140",
+    "notes": "KS $15M stretch · foil Nova Rare · all pledge tiers",
     "sort_order": 141,
     "artist": null
   },
   {
+    "id": "PRM01-004a",
+    "number": "004a",
+    "name": "Lucyna Kushinada: Fresh Beginnings",
+    "type": "Legend",
+    "eurodollars": null,
+    "rarity": "Nova",
+    "zone": "X",
+    "zone_slot": null,
+    "sheet": null,
+    "face": null,
+    "row_pos": null,
+    "band": null,
+    "has_iconic": true,
+    "has_bstamp": false,
+    "has_prstamp": false,
+    "set_code": "showcase",
+    "notes": "Non-foil Nova · newsletter + KS Wave 2 reward (replaces legacy N001)",
+    "sort_order": 142,
+    "artist": null
+  },
+  {
+    "id": "PRM01-004b",
+    "number": "004b",
+    "name": "Lucyna Kushinada: Fresh Beginnings (Foil)",
+    "type": "Legend",
+    "eurodollars": null,
+    "rarity": "Nova",
+    "zone": "X",
+    "zone_slot": null,
+    "sheet": null,
+    "face": null,
+    "row_pos": null,
+    "band": null,
+    "has_iconic": true,
+    "has_bstamp": false,
+    "has_prstamp": false,
+    "set_code": "showcase",
+    "notes": "Foil Nova · KS pre-launch follow/save + Wave 2 reward",
+    "sort_order": 143,
+    "artist": null
+  },
+  {
     "id": "PRM01-005",
-    "number": "PRM01-005",
+    "number": "005",
     "name": "Rebecca: Having a Moment",
     "type": "Legend",
     "eurodollars": null,
@@ -2998,9 +3040,72 @@
     "has_bstamp": false,
     "has_prstamp": false,
     "set_code": "showcase",
-    "notes": "Nova Rare KS / Set 1 promo — chase card, not MS01 set number",
-    "sort_order": 142,
+    "notes": "Convention demo + WeirdCrew digital con · Narupiti Harunsong art",
+    "sort_order": 144,
     "artist": "Narupiti Harunsong"
+  },
+  {
+    "id": "PRM01-006",
+    "number": "006",
+    "name": "Misty Olszewski: Mender of Broken Spirits",
+    "type": "Unit",
+    "eurodollars": null,
+    "rarity": "Nova",
+    "zone": "X",
+    "zone_slot": null,
+    "sheet": null,
+    "face": null,
+    "row_pos": null,
+    "band": null,
+    "has_iconic": false,
+    "has_bstamp": false,
+    "has_prstamp": false,
+    "set_code": "showcase",
+    "notes": "Edgerunner Open ticket promo · Set 1 Promos",
+    "sort_order": 145,
+    "artist": null
+  },
+  {
+    "id": "PRM01-007",
+    "number": "007",
+    "name": "Rebecca: Having a Moment (Alt)",
+    "type": "Legend",
+    "eurodollars": null,
+    "rarity": "Nova",
+    "zone": "X",
+    "zone_slot": null,
+    "sheet": null,
+    "face": null,
+    "row_pos": null,
+    "band": null,
+    "has_iconic": true,
+    "has_bstamp": false,
+    "has_prstamp": false,
+    "set_code": "showcase",
+    "notes": "Set 1 Promos alt art · Pandart Studio (CDPR Moment box)",
+    "sort_order": 146,
+    "artist": null
+  },
+  {
+    "id": "PRM01-008",
+    "number": "008",
+    "name": "Adam Smasher: Ender of Legends",
+    "type": "Legend",
+    "eurodollars": null,
+    "rarity": "Nova",
+    "zone": "X",
+    "zone_slot": null,
+    "sheet": null,
+    "face": null,
+    "row_pos": null,
+    "band": null,
+    "has_iconic": true,
+    "has_bstamp": false,
+    "has_prstamp": false,
+    "set_code": "showcase",
+    "notes": "Set 1 Promos Nova · promo printing of MS01-001",
+    "sort_order": 147,
+    "artist": null
   },
   {
     "id": "BOXTOPPERS-BETA-B001",
@@ -3020,7 +3125,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Beta box topper Nova Rare · random in KS Beta Booster Display",
-    "sort_order": 143,
+    "sort_order": 148,
     "artist": null
   },
   {
@@ -3041,7 +3146,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Beta box topper Nova Rare · random in KS Beta Booster Display",
-    "sort_order": 144,
+    "sort_order": 149,
     "artist": null
   },
   {
@@ -3062,7 +3167,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Beta box topper Nova Rare · random in KS Beta Booster Display",
-    "sort_order": 145,
+    "sort_order": 150,
     "artist": null
   },
   {
@@ -3083,7 +3188,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Beta box topper Nova Rare · random in KS Beta Booster Display",
-    "sort_order": 146,
+    "sort_order": 151,
     "artist": null
   },
   {
@@ -3104,7 +3209,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Beta box topper Nova Rare · random in KS Beta Booster Display",
-    "sort_order": 147,
+    "sort_order": 152,
     "artist": null
   },
   {
@@ -3125,7 +3230,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Beta box topper Nova Rare · random in KS Beta Booster Display",
-    "sort_order": 148,
+    "sort_order": 153,
     "artist": null
   },
   {
@@ -3146,7 +3251,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Retail box topper Nova Rare · random in retail Booster Display",
-    "sort_order": 149,
+    "sort_order": 154,
     "artist": null
   },
   {
@@ -3167,7 +3272,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Retail box topper Nova Rare · random in retail Booster Display",
-    "sort_order": 150,
+    "sort_order": 155,
     "artist": null
   },
   {
@@ -3188,7 +3293,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Retail box topper Nova Rare · random in retail Booster Display",
-    "sort_order": 151,
+    "sort_order": 156,
     "artist": null
   },
   {
@@ -3209,7 +3314,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Retail box topper Nova Rare · random in retail Booster Display",
-    "sort_order": 152,
+    "sort_order": 157,
     "artist": null
   },
   {
@@ -3230,7 +3335,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Retail box topper Nova Rare · random in retail Booster Display",
-    "sort_order": 153,
+    "sort_order": 158,
     "artist": null
   },
   {
@@ -3251,7 +3356,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Retail box topper Nova Rare · random in retail Booster Display",
-    "sort_order": 154,
+    "sort_order": 159,
     "artist": null
   },
   {
@@ -3272,7 +3377,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive",
-    "sort_order": 155,
+    "sort_order": 160,
     "artist": "Envar"
   },
   {
@@ -3293,7 +3398,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive — Vault back (not Legend)",
-    "sort_order": 156,
+    "sort_order": 161,
     "artist": "Mooncolony"
   },
   {
@@ -3314,7 +3419,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive",
-    "sort_order": 157,
+    "sort_order": 162,
     "artist": "Envar"
   },
   {
@@ -3335,7 +3440,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive",
-    "sort_order": 158,
+    "sort_order": 163,
     "artist": "Envar"
   },
   {
@@ -3356,7 +3461,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive — Vault back (not Legend)",
-    "sort_order": 159,
+    "sort_order": 164,
     "artist": "Federico Sabbatini"
   },
   {
@@ -3377,7 +3482,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive",
-    "sort_order": 160,
+    "sort_order": 165,
     "artist": "ADIA"
   },
   {
@@ -3398,7 +3503,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive",
-    "sort_order": 161,
+    "sort_order": 166,
     "artist": "Bad Moon Studio"
   },
   {
@@ -3419,7 +3524,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive",
-    "sort_order": 162,
+    "sort_order": 167,
     "artist": "ADIA"
   },
   {
@@ -3440,7 +3545,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Starter deck exclusive — Vault back (not Legend)",
-    "sort_order": 163,
+    "sort_order": 168,
     "artist": "Ilya Kuvshinov"
   },
   {
@@ -3461,7 +3566,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Promo stamp of MS01-053 — Vault back (not Legend)",
-    "sort_order": 164,
+    "sort_order": 169,
     "artist": "Luca Claretti"
   },
   {
@@ -3482,7 +3587,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Promo stamp of MS01-082 — Vault back (not Legend)",
-    "sort_order": 165,
+    "sort_order": 170,
     "artist": "Olgierd Ciszak"
   },
   {
@@ -3503,7 +3608,7 @@
     "has_prstamp": false,
     "set_code": "showcase",
     "notes": "Promo stamp of MS01-111 — Vault back (not Legend)",
-    "sort_order": 166,
+    "sort_order": 171,
     "artist": "Łukasz Wiktorzak"
   },
   {
@@ -3524,7 +3629,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-012 reprint",
-    "sort_order": 167,
+    "sort_order": 172,
     "artist": null
   },
   {
@@ -3545,7 +3650,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · exclusive (KS / Embracing Power)",
-    "sort_order": 168,
+    "sort_order": 173,
     "artist": "CD Projekt Red"
   },
   {
@@ -3566,7 +3671,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-026 reprint",
-    "sort_order": 169,
+    "sort_order": 174,
     "artist": null
   },
   {
@@ -3587,7 +3692,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-048 reprint",
-    "sort_order": 170,
+    "sort_order": 175,
     "artist": null
   },
   {
@@ -3608,7 +3713,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-053 reprint",
-    "sort_order": 171,
+    "sort_order": 176,
     "artist": null
   },
   {
@@ -3629,7 +3734,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-062 reprint",
-    "sort_order": 172,
+    "sort_order": 177,
     "artist": null
   },
   {
@@ -3650,7 +3755,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-066 reprint",
-    "sort_order": 173,
+    "sort_order": 178,
     "artist": null
   },
   {
@@ -3671,7 +3776,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-067 reprint",
-    "sort_order": 174,
+    "sort_order": 179,
     "artist": null
   },
   {
@@ -3692,7 +3797,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-076 reprint",
-    "sort_order": 175,
+    "sort_order": 180,
     "artist": null
   },
   {
@@ -3713,7 +3818,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-082 reprint",
-    "sort_order": 176,
+    "sort_order": 181,
     "artist": null
   },
   {
@@ -3734,7 +3839,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-092 reprint",
-    "sort_order": 177,
+    "sort_order": 182,
     "artist": null
   },
   {
@@ -3755,7 +3860,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-098 reprint",
-    "sort_order": 178,
+    "sort_order": 183,
     "artist": null
   },
   {
@@ -3776,7 +3881,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-104 reprint",
-    "sort_order": 179,
+    "sort_order": 184,
     "artist": null
   },
   {
@@ -3797,7 +3902,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-112 reprint",
-    "sort_order": 180,
+    "sort_order": 185,
     "artist": null
   },
   {
@@ -3818,7 +3923,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-118 reprint",
-    "sort_order": 181,
+    "sort_order": 186,
     "artist": null
   },
   {
@@ -3839,7 +3944,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-128 reprint",
-    "sort_order": 182,
+    "sort_order": 187,
     "artist": null
   },
   {
@@ -3860,7 +3965,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-129 reprint",
-    "sort_order": 183,
+    "sort_order": 188,
     "artist": null
   },
   {
@@ -3881,7 +3986,7 @@
     "has_prstamp": false,
     "set_code": "NCB",
     "notes": "NCB Season 1 Nova · MS01-132 reprint",
-    "sort_order": 184,
+    "sort_order": 189,
     "artist": null
   },
   {
@@ -3902,7 +4007,7 @@
     "has_prstamp": false,
     "set_code": "NCS",
     "notes": "Showdown S1 participation · non-foil alt · MS01-095 reprint",
-    "sort_order": 185,
+    "sort_order": 190,
     "artist": null
   },
   {
@@ -3923,7 +4028,7 @@
     "has_prstamp": false,
     "set_code": "NCS",
     "notes": "Showdown S1 Top 8 · foil alt · MS01-041 reprint",
-    "sort_order": 186,
+    "sort_order": 191,
     "artist": null
   },
   {
@@ -3944,7 +4049,7 @@
     "has_prstamp": false,
     "set_code": "NCS",
     "notes": "Showdown S1 Top 4 · foil alt · MS01-095 reprint",
-    "sort_order": 187,
+    "sort_order": 192,
     "artist": null
   },
   {
@@ -3965,7 +4070,7 @@
     "has_prstamp": false,
     "set_code": "NCS",
     "notes": "Showdown S1 champion stamp · foil · MS01-041 reprint",
-    "sort_order": 188,
+    "sort_order": 193,
     "artist": null
   },
   {
@@ -3986,7 +4091,7 @@
     "has_prstamp": false,
     "set_code": "NCS",
     "notes": "Showdown S1 Judge / staff stamp · foil · MS01-095 reprint",
-    "sort_order": 189,
+    "sort_order": 194,
     "artist": null
   }
 ]

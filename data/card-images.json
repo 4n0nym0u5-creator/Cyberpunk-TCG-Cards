@@ -1953,17 +1953,6 @@
       "rarity": "Uncommon"
     }
   },
-  "PRM01-005": {
-    "base": {
-      "productId": 715251,
-      "url": "https://product-images.tcgplayer.com/fit-in/437x437/715251.jpg",
-      "urlHi": "https://product-images.tcgplayer.com/715251.jpg",
-      "tcgNumber": "005",
-      "tcgName": "Rebecca - Having A Moment",
-      "rarity": "Nova Rare",
-      "setName": "set-1-promos"
-    }
-  },
   "SD01-001": {
     "base": {
       "productId": 714140,
@@ -2139,6 +2128,50 @@
       "setName": "night-city-brawl-season-1"
     }
   },
+  "PRM01-005": {
+    "base": {
+      "productId": 715251,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/715251.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/715251.jpg",
+      "tcgNumber": "005",
+      "tcgName": "Rebecca - Having A Moment",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "PRM01-006": {
+    "base": {
+      "productId": 719653,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/719653.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/719653.jpg",
+      "tcgNumber": "006",
+      "tcgName": "Misty Olszewski - Mender of Broken Spirits",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "PRM01-007": {
+    "base": {
+      "productId": 715255,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/715255.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/715255.jpg",
+      "tcgNumber": "007",
+      "tcgName": "Rebecca - Having A Moment (007)",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "PRM01-008": {
+    "base": {
+      "productId": 715247,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/715247.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/715247.jpg",
+      "tcgNumber": "008",
+      "tcgName": "Adam Smasher - Ender of Legends",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
   "BOXTOPPERS-BETA-B001": {
     "base": {
       "productId": 715185,
@@ -2268,6 +2301,39 @@
       "tcgName": "V - Corporate Exile",
       "rarity": "nova_rare",
       "setName": "box-toppers-retail",
+      "source": "ripperdeck"
+    }
+  },
+  "PRM01-003": {
+    "base": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-327e8f40-89c0-4311-ab47-bb3f021c417e-a0ba53d1282daedec816de8152f3748f18740328762109be5ba22dd5b8e1de8c.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-327e8f40-89c0-4311-ab47-bb3f021c417e-a0ba53d1282daedec816de8152f3748f18740328762109be5ba22dd5b8e1de8c.webp",
+      "tcgNumber": "003",
+      "tcgName": "David Martinez - Built Different",
+      "rarity": "nova_rare",
+      "setName": "PRM01",
+      "source": "ripperdeck"
+    }
+  },
+  "PRM01-004a": {
+    "base": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9b4231da-b5e9-44ee-9de9-75ba6a6e6de6-2568cf0ed7726840c1f8f07b763605613adff5b330bab094e5357fbe43b402af.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9b4231da-b5e9-44ee-9de9-75ba6a6e6de6-2568cf0ed7726840c1f8f07b763605613adff5b330bab094e5357fbe43b402af.webp",
+      "tcgNumber": "004a",
+      "tcgName": "Lucyna Kushinada - Fresh Beginnings",
+      "rarity": "nova_rare",
+      "setName": "PRM01",
+      "source": "ripperdeck"
+    }
+  },
+  "PRM01-004b": {
+    "base": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-0cf807a8-4131-426a-a67d-4d03e372b05e-3ffc23effde44303bfe297a1f5d0845323b4ab5dc0d653947d47fd4d262bb9c1.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-0cf807a8-4131-426a-a67d-4d03e372b05e-3ffc23effde44303bfe297a1f5d0845323b4ab5dc0d653947d47fd4d262bb9c1.webp",
+      "tcgNumber": "004b",
+      "tcgName": "Lucyna Kushinada - Fresh Beginnings",
+      "rarity": "nova_rare",
+      "setName": "PRM01",
       "source": "ripperdeck"
     }
   },

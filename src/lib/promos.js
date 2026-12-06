@@ -16,7 +16,7 @@ import { isNcsCard, listNcsCards } from './nightCityShowdown.js';
 /** @typedef {'ks' | 'topper_beta' | 'topper_retail' | 'starter' | 'brawl' | 'showdown'} PromoGroup */
 
 export const PROMO_GROUP_LABELS = {
-  ks: 'Kickstarter / Set 1 promos',
+  ks: 'Kickstarter / Set 1 Promos',
   topper_beta: 'Beta box toppers',
   topper_retail: 'Retail box toppers',
   starter: 'Starter exclusives',
@@ -41,7 +41,6 @@ export function isPromoCard(cardOrId) {
   if (typeof cardOrId === 'string') {
     if (isJudgePromoId(cardOrId)) return false;
     return (
-      cardOrId.startsWith('N001') ||
       cardOrId.startsWith('PRM') ||
       cardOrId.startsWith('BOXTOPPERS') ||
       cardOrId.startsWith('SD0') ||

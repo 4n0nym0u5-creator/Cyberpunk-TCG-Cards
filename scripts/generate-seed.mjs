@@ -96,8 +96,9 @@ on conflict (id) do update set
   artist = excluded.artist,
   sort_order = excluded.sort_order;
 
--- Retired showcase rows (Gorilla Arms WTNC now stamps MS01-060 like Mantis B)
-delete from public.cards where id in ('PRERELEASERETAIL-011');
+-- Retired showcase rows (Gorilla Arms WTNC now stamps MS01-060 like Mantis B;
+-- legacy Lucy N001 replaced by PRM01-004a / PRM01-004b)
+delete from public.cards where id in ('PRERELEASERETAIL-011', 'N001');
 
 -- Placeholder USD prices — refresh with: npm run prices
 insert into public.card_prices (card_id, variant, usd, updated_at)

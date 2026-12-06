@@ -40,10 +40,16 @@ export const BETA_BOX_LEGEND_IDS = [
  * (not sealed inside the Beta Box pack insert, but KS-adjacent chase cards).
  */
 export const BETA_BOX_PROMO_IDS = [
-  'N001', // Lucyna Kushinada: Fresh Beginnings (pre-launch foil Lucy)
-  'PRM01-005', // Rebecca: Having a Moment
+  'PRM01-003', // David Martinez: Built Different (KS $15M stretch)
+  'PRM01-004a', // Lucyna non-foil (newsletter + KS Wave 2)
+  'PRM01-004b', // Lucyna foil (KS follow/save + Wave 2)
+  'PRM01-005', // Rebecca: Having a Moment (WeirdCrew digital con)
   'NIGHTCITYBRAWL-S1-00', // Minotaur (NCB Season 1 Nova · BRAWL ownership)
 ];
+
+/** Legacy Lucy id from early catalog — map ownership → PRM01-004a. */
+export const LEGACY_LUCY_PROMO_ID = 'N001';
+export const LUCY_NONFOIL_PROMO_ID = 'PRM01-004a';
 
 /** Six Beta Booster Display Nova Rare box toppers (alt-art · β001–β006). */
 export const BOX_TOPPER_BETA_IDS = [
