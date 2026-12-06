@@ -1,7 +1,8 @@
 /**
  * Showcase extras gallery — KS Lucy & Rebecca, Beta/Retail box-topper Nova Rares,
- * Judge stamps, starter-deck exclusives, Night City Brawl Season 1, and Night City
- * Showdown Season 1. Not MS01 (Legends live under Legends / Vault).
+ * starter-deck exclusives, Night City Brawl Season 1, and Night City Showdown
+ * Season 1. Not MS01 (Legends live under Legends / Vault).
+ * JUDGEPROMOS-001..003 stay in the catalog / Vault but are omitted here.
  */
 
 import { ownsCard } from '../stats.js';
@@ -12,13 +13,12 @@ import {
 } from './nightCityBrawl.js';
 import { isNcsCard, listNcsCards } from './nightCityShowdown.js';
 
-/** @typedef {'ks' | 'topper_beta' | 'topper_retail' | 'judge' | 'starter' | 'brawl' | 'showdown'} PromoGroup */
+/** @typedef {'ks' | 'topper_beta' | 'topper_retail' | 'starter' | 'brawl' | 'showdown'} PromoGroup */
 
 export const PROMO_GROUP_LABELS = {
   ks: 'Kickstarter / Set 1 promos',
   topper_beta: 'Beta box toppers',
   topper_retail: 'Retail box toppers',
-  judge: 'Judge promos',
   starter: 'Starter exclusives',
   brawl: 'Night City Brawl · Season 1',
   showdown: 'Night City Showdown · Season 1',
@@ -28,24 +28,28 @@ export const PROMO_GROUP_ORDER = [
   'ks',
   'topper_beta',
   'topper_retail',
-  'judge',
   'starter',
   'brawl',
   'showdown',
 ];
 
+function isJudgePromoId(id) {
+  return String(id || '').startsWith('JUDGEPROMO');
+}
+
 export function isPromoCard(cardOrId) {
   if (typeof cardOrId === 'string') {
+    if (isJudgePromoId(cardOrId)) return false;
     return (
       cardOrId.startsWith('N001') ||
       cardOrId.startsWith('PRM') ||
       cardOrId.startsWith('BOXTOPPERS') ||
-      cardOrId.startsWith('JUDGEPROMO') ||
       cardOrId.startsWith('SD0') ||
       cardOrId.startsWith('NIGHTCITYBRAWL') ||
       cardOrId.startsWith('NIGHTCITYSHOWDOWN')
     );
   }
+  if (isJudgePromoId(cardOrId?.id)) return false;
   return (
     cardOrId?.set_code === 'showcase' ||
     cardOrId?.set_code === 'NCB' ||
@@ -60,15 +64,14 @@ export function promoGroup(card) {
   if (isNcbCard(card) || card?.set_code === 'NCB') return 'brawl';
   if (id.startsWith('BOXTOPPERS-BETA')) return 'topper_beta';
   if (id.startsWith('BOXTOPPERS-RETAIL')) return 'topper_retail';
-  if (id.startsWith('JUDGEPROMO')) return 'judge';
   if (id.startsWith('SD0')) return 'starter';
   return 'ks';
 }
 
-/** Showcase exclusives only (no NCB / NCS). */
+/** Showcase exclusives for Promos (no NCB / NCS / Judge Promos set). */
 export function listShowcasePromoCards(cards) {
   return cards
-    .filter((c) => c.set_code === 'showcase')
+    .filter((c) => c.set_code === 'showcase' && !isJudgePromoId(c.id))
     .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 }
 

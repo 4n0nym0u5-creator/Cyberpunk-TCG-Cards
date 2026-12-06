@@ -163,7 +163,7 @@ const state = {
   legendFilter: 'all', // all | owned | missing
   legendBand: 'all', // all | red | yellow | green | blue
   promoFilter: 'all', // all | owned | missing
-  promoGroup: 'all', // all | ks | topper_beta | topper_retail | judge | starter | brawl | showdown
+  promoGroup: 'all', // all | ks | topper_beta | topper_retail | starter | brawl | showdown
   deckCardQ: '',
   deckTag: '', // exact classification tag filter when set
   opsReveal: null, // dash keys | band id — see OPS_DASH_KEYS
@@ -1147,7 +1147,7 @@ function opsRevealSpec(key) {
       sections: [
         {
           title: 'Showcase exclusives',
-          subtitle: `${showcase.filter((c) => promoOwned(getOwn(state.ownership, c.id), c)).length} / ${showcase.length} owned · KS / toppers / Judge / starters`,
+          subtitle: `${showcase.filter((c) => promoOwned(getOwn(state.ownership, c.id), c)).length} / ${showcase.length} owned · KS / toppers / starters`,
           cards: showcase,
         },
         {
@@ -1877,7 +1877,7 @@ function renderDashboard(root) {
       </div>
       ${
         state.settings.completion_mode === 'everything_beta'
-          ? `<p class="hint">Everything Beta includes showcase promos, Nova toppers, starter exclusives, Night City Brawl, and Night City Showdown. Stamped Nova Rares: Mantis B and Gorilla Arms W on their MS01 cards (Vault). Rebecca is showcase; Minotaur / NCB live under Promos → Brawl; Showdown prizes under Promos → Showdown.</p>`
+          ? `<p class="hint">Everything Beta includes showcase promos, Nova toppers, starter exclusives, Night City Brawl, and Night City Showdown. Stamped Nova Rares: Mantis B and Gorilla Arms W on their MS01 cards (Vault). Rebecca is showcase; Minotaur / NCB live under Promos → Brawl; Showdown prizes under Promos → Showdown. Standalone Judge Promos set cards are omitted from Promos.</p>`
           : `<p class="hint">Colour tree bands: <span style="color:var(--tree-red)">Red 001–035</span> · <span style="color:var(--tree-yellow)">Yellow 036–070</span> · <span style="color:var(--tree-green)">Green 071–105</span> · <span style="color:var(--tree-blue)">Blue 106–140</span>. Inside each: Legends → Units → Gear → Programs.</p>`
       }
     </section>
@@ -2117,6 +2117,7 @@ function renderLegends(root) {
 function renderPromos(root) {
   const prog = promoProgress(state.cards, state.ownership, getOwn);
   const ownFilter = state.promoFilter || 'all';
+  if (state.promoGroup === 'judge') state.promoGroup = 'all';
   const groupFilter = state.promoGroup || 'all';
   const list = prog.cards.filter((c) => {
     if (groupFilter !== 'all' && promoGroup(c) !== groupFilter) return false;
@@ -2168,13 +2169,13 @@ function renderPromos(root) {
         <div>
           <p class="eyebrow">Showcase extras · not MS01</p>
           <h2>${prog.owned} / ${prog.total} promos</h2>
-          <p class="muted">${pct}% owned · ${list.length} shown · KS · toppers · Judge · starters · Brawl · Showdown</p>
+          <p class="muted">${pct}% owned · ${list.length} shown · KS · toppers · starters · Brawl · Showdown</p>
         </div>
         <div class="progress-track iconic-head-track">
           <div class="progress-fill" style="width:${pct}%;background:var(--cp-cyan)"></div>
         </div>
       </header>
-      <p class="hint no-print">KS Set 1 promos, <strong>Beta</strong> / <strong>retail</strong> Nova toppers, Judge stamps, starter exclusives, <strong>Night City Brawl</strong>, and <strong>Night City Showdown</strong> Season 1. Showcase + Showdown ownership uses β / R (+ Iconic). Brawl uses <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (starter Minotaur β/R does not count in the Brawl group).</p>
+      <p class="hint no-print">KS Set 1 promos, <strong>Beta</strong> / <strong>retail</strong> Nova toppers, starter exclusives, <strong>Night City Brawl</strong>, and <strong>Night City Showdown</strong> Season 1. Showcase + Showdown ownership uses β / R (+ Iconic). Brawl uses <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (starter Minotaur β/R does not count in the Brawl group).</p>
       <div class="toolbar no-print">
         <div class="seg" role="group" aria-label="Promo ownership filter">
           ${['all', 'owned', 'missing']
@@ -2192,7 +2193,6 @@ function renderPromos(root) {
             ['ks', 'KS / Set 1'],
             ['topper_beta', 'Beta toppers'],
             ['topper_retail', 'Retail toppers'],
-            ['judge', 'Judge'],
             ['starter', 'Starters'],
             ['brawl', 'Brawl'],
             ['showdown', 'Showdown'],
