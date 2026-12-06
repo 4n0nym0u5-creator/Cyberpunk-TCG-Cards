@@ -719,5 +719,50 @@
     "rarity": "Rare",
     "imageUrl": "https://product-images.tcgplayer.com/fit-in/437x437/717235.jpg",
     "imageUrlHi": "https://product-images.tcgplayer.com/717235.jpg"
+  },
+  {
+    "setName": "set-1-promos",
+    "productId": 733735,
+    "name": "Sandevistan",
+    "number": "001",
+    "rarity": "Nova Rare",
+    "imageUrl": "https://product-images.tcgplayer.com/fit-in/437x437/733735.jpg",
+    "imageUrlHi": "https://product-images.tcgplayer.com/733735.jpg"
+  },
+  {
+    "setName": "set-1-promos",
+    "productId": 733739,
+    "name": "Adam Smasher - Metal Over Meat",
+    "number": "002",
+    "rarity": "Nova Rare",
+    "imageUrl": "https://product-images.tcgplayer.com/fit-in/437x437/733739.jpg",
+    "imageUrlHi": "https://product-images.tcgplayer.com/733739.jpg"
+  },
+  {
+    "setName": "set-1-promos",
+    "productId": 733736,
+    "name": "Sandevistan (Top 4)",
+    "number": "003",
+    "rarity": "Nova Rare",
+    "imageUrl": "https://product-images.tcgplayer.com/fit-in/437x437/733736.jpg",
+    "imageUrlHi": "https://product-images.tcgplayer.com/733736.jpg"
+  },
+  {
+    "setName": "set-1-promos",
+    "productId": 733740,
+    "name": "Adam Smasher - Metal Over Meat (Showdown Champ)",
+    "number": "004",
+    "rarity": "Nova Rare",
+    "imageUrl": "https://product-images.tcgplayer.com/fit-in/437x437/733740.jpg",
+    "imageUrlHi": "https://product-images.tcgplayer.com/733740.jpg"
+  },
+  {
+    "setName": "judge-promos",
+    "productId": 733738,
+    "name": "Sandevistan",
+    "number": "005",
+    "rarity": "Nova Rare",
+    "imageUrl": "https://product-images.tcgplayer.com/fit-in/437x437/733738.jpg",
+    "imageUrlHi": "https://product-images.tcgplayer.com/733738.jpg"
   }
 ]

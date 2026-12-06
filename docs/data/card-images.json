@@ -2468,5 +2468,60 @@
       "rarity": "Nova Rare",
       "setName": "night-city-brawl-season-1"
     }
+  },
+  "NIGHTCITYSHOWDOWN-S1-01": {
+    "base": {
+      "productId": 733735,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/733735.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/733735.jpg",
+      "tcgNumber": "001",
+      "tcgName": "Sandevistan",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "NIGHTCITYSHOWDOWN-S1-02": {
+    "base": {
+      "productId": 733739,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/733739.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/733739.jpg",
+      "tcgNumber": "002",
+      "tcgName": "Adam Smasher - Metal Over Meat",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "NIGHTCITYSHOWDOWN-S1-03": {
+    "base": {
+      "productId": 733736,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/733736.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/733736.jpg",
+      "tcgNumber": "003",
+      "tcgName": "Sandevistan (Top 4)",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "NIGHTCITYSHOWDOWN-S1-04": {
+    "base": {
+      "productId": 733740,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/733740.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/733740.jpg",
+      "tcgNumber": "004",
+      "tcgName": "Adam Smasher - Metal Over Meat (Showdown Champ)",
+      "rarity": "Nova Rare",
+      "setName": "set-1-promos"
+    }
+  },
+  "NIGHTCITYSHOWDOWN-S1-05": {
+    "base": {
+      "productId": 733738,
+      "url": "https://product-images.tcgplayer.com/fit-in/437x437/733738.jpg",
+      "urlHi": "https://product-images.tcgplayer.com/733738.jpg",
+      "tcgNumber": "005",
+      "tcgName": "Sandevistan",
+      "rarity": "Nova Rare",
+      "setName": "judge-promos"
+    }
   }
 }

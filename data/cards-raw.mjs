@@ -313,6 +313,54 @@ const NIGHT_CITY_BRAWL = [
   ['NIGHTCITYBRAWL-S1-18', 'S1-18', 'Floor It', 'Program', 1, 'NCB Season 1 Nova · MS01-132 reprint'],
 ];
 
+/**
+ * Night City Showdown Season 1 — five prize printings (TCGPlayer Set 1 / Judge Promos).
+ * Each printing is its own card; ownership uses β / R (not Brawl stamp lanes).
+ * [id, number, name, type, eurodollars, notes]
+ */
+const NIGHT_CITY_SHOWDOWN = [
+  [
+    'NIGHTCITYSHOWDOWN-S1-01',
+    'S1-01',
+    'Sandevistan',
+    'Gear',
+    3,
+    'Showdown S1 participation · non-foil alt · MS01-095 reprint',
+  ],
+  [
+    'NIGHTCITYSHOWDOWN-S1-02',
+    'S1-02',
+    'Adam Smasher: Metal Over Meat',
+    'Unit',
+    9,
+    'Showdown S1 Top 8 · foil alt · MS01-041 reprint',
+  ],
+  [
+    'NIGHTCITYSHOWDOWN-S1-03',
+    'S1-03',
+    'Sandevistan (Top 4)',
+    'Gear',
+    3,
+    'Showdown S1 Top 4 · foil alt · MS01-095 reprint',
+  ],
+  [
+    'NIGHTCITYSHOWDOWN-S1-04',
+    'S1-04',
+    'Adam Smasher: Metal Over Meat (Showdown Champ)',
+    'Unit',
+    9,
+    'Showdown S1 champion stamp · foil · MS01-041 reprint',
+  ],
+  [
+    'NIGHTCITYSHOWDOWN-S1-05',
+    'S1-05',
+    'Sandevistan (Judge)',
+    'Gear',
+    3,
+    'Showdown S1 Judge / staff stamp · foil · MS01-095 reprint',
+  ],
+];
+
 export function buildCards() {
   const cards = [];
   let sort = 0;
@@ -400,7 +448,31 @@ export function buildCards() {
     });
   }
 
+  for (const row of NIGHT_CITY_SHOWDOWN) {
+    const [id, number, name, type, eurodollars, notes] = row;
+    cards.push({
+      id,
+      number,
+      name,
+      type,
+      eurodollars,
+      rarity: 'Nova',
+      zone: 'X',
+      zone_slot: null,
+      sheet: null,
+      face: null,
+      row_pos: null,
+      band: null,
+      has_iconic: false,
+      has_bstamp: false,
+      has_prstamp: false,
+      set_code: 'NCS',
+      notes,
+      sort_order: sort++,
+    });
+  }
+
   return cards;
 }
 
-export { MS01, SHOWCASE, NIGHT_CITY_BRAWL, hasIconic, bandFor };
+export { MS01, SHOWCASE, NIGHT_CITY_BRAWL, NIGHT_CITY_SHOWDOWN, hasIconic, bandFor };

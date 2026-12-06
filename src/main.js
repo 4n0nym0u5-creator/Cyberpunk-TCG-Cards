@@ -114,6 +114,7 @@ import {
   hasBrawlChamp,
   hasBrawlJudge,
 } from './lib/nightCityBrawl.js';
+import { NCS_SET_CODE, listNcsCards } from './lib/nightCityShowdown.js';
 import {
   promoProgress,
   promoOwned,
@@ -162,7 +163,7 @@ const state = {
   legendFilter: 'all', // all | owned | missing
   legendBand: 'all', // all | red | yellow | green | blue
   promoFilter: 'all', // all | owned | missing
-  promoGroup: 'all', // all | ks | topper_beta | topper_retail | judge | starter | brawl
+  promoGroup: 'all', // all | ks | topper_beta | topper_retail | judge | starter | brawl | showdown
   deckCardQ: '',
   deckTag: '', // exact classification tag filter when set
   opsReveal: null, // dash keys | band id — see OPS_DASH_KEYS
@@ -1136,10 +1137,11 @@ function opsRevealSpec(key) {
     const prog = promosOpsProgress();
     const showcase = listShowcasePromoCards(state.cards);
     const ncb = prog.cards.filter((c) => c.set_code === 'NCB');
+    const ncs = listNcsCards(state.cards);
     return {
       eyebrow: 'Promos gallery',
       title: `${prog.owned} / ${prog.total} promos`,
-      hint: 'Showcase + Night City Brawl · full gallery under Promos',
+      hint: 'Showcase + Night City Brawl + Showdown · full gallery under Promos',
       preferIconic: false,
       cards: [],
       sections: [
@@ -1152,6 +1154,11 @@ function opsRevealSpec(key) {
           title: 'Night City Brawl · Season 1',
           subtitle: `${ncb.filter((c) => promoOwned(getOwn(state.ownership, c.id), c)).length} / ${ncb.length} owned · BRAWL / CHAMP / JUDGE`,
           cards: ncb,
+        },
+        {
+          title: 'Night City Showdown · Season 1',
+          subtitle: `${ncs.filter((c) => promoOwned(getOwn(state.ownership, c.id), c)).length} / ${ncs.length} owned · participation / Top 8 / Top 4 / Champ / Judge`,
+          cards: ncs,
         },
       ],
     };
@@ -1753,7 +1760,7 @@ function renderDashboard(root) {
       <button type="button" class="stat-card stat-card-link ${reveal === 'promos' ? 'open' : ''}" data-ops-reveal="promos" aria-expanded="${reveal === 'promos'}" title="Reveal Promos gallery pool">
         <h3>Promos</h3>
         <div class="value">${promos.owned}<span style="font-size:1rem;color:var(--cp-muted)"> / ${promos.total}</span></div>
-        <div class="sub">${promosPct}% · showcase + Brawl · tap to reveal</div>
+        <div class="sub">${promosPct}% · showcase + Brawl + Showdown · tap to reveal</div>
         <div class="progress-track"><div class="progress-fill" style="width:${promosPct}%;background:var(--cp-cyan)"></div></div>
       </button>
       <button type="button" class="stat-card stat-card-link ${reveal === 'starters' ? 'open' : ''}" data-ops-reveal="starters" aria-expanded="${reveal === 'starters'}" title="Reveal Kickstarter starter deck lists">
@@ -1870,7 +1877,7 @@ function renderDashboard(root) {
       </div>
       ${
         state.settings.completion_mode === 'everything_beta'
-          ? `<p class="hint">Everything Beta includes showcase promos, Nova toppers, starter exclusives, and Night City Brawl. Stamped Nova Rares: Mantis B and Gorilla Arms W on their MS01 cards (Vault). Rebecca is showcase; Minotaur / NCB live under Promos → Brawl.</p>`
+          ? `<p class="hint">Everything Beta includes showcase promos, Nova toppers, starter exclusives, Night City Brawl, and Night City Showdown. Stamped Nova Rares: Mantis B and Gorilla Arms W on their MS01 cards (Vault). Rebecca is showcase; Minotaur / NCB live under Promos → Brawl; Showdown prizes under Promos → Showdown.</p>`
           : `<p class="hint">Colour tree bands: <span style="color:var(--tree-red)">Red 001–035</span> · <span style="color:var(--tree-yellow)">Yellow 036–070</span> · <span style="color:var(--tree-green)">Green 071–105</span> · <span style="color:var(--tree-blue)">Blue 106–140</span>. Inside each: Legends → Units → Gear → Programs.</p>`
       }
     </section>
@@ -1890,7 +1897,9 @@ function renderDashboard(root) {
     state.binderMode = home;
     if (
       home === 'vault' &&
-      (next.set_code === 'showcase' || next.set_code === 'NCB')
+      (next.set_code === 'showcase' ||
+        next.set_code === 'NCB' ||
+        next.set_code === 'NCS')
     ) {
       state.binderPage = vaultPageForExtra(state.cards, next.id);
     } else if (home === 'vault' && next.type === 'Legend') {
@@ -2159,13 +2168,13 @@ function renderPromos(root) {
         <div>
           <p class="eyebrow">Showcase extras · not MS01</p>
           <h2>${prog.owned} / ${prog.total} promos</h2>
-          <p class="muted">${pct}% owned · ${list.length} shown · KS · toppers · Judge · starters · Night City Brawl</p>
+          <p class="muted">${pct}% owned · ${list.length} shown · KS · toppers · Judge · starters · Brawl · Showdown</p>
         </div>
         <div class="progress-track iconic-head-track">
           <div class="progress-fill" style="width:${pct}%;background:var(--cp-cyan)"></div>
         </div>
       </header>
-      <p class="hint no-print">KS Set 1 promos, <strong>Beta</strong> / <strong>retail</strong> Nova toppers, Judge stamps, starter exclusives, and <strong>Night City Brawl</strong> Season 1. Showcase ownership uses β / R (+ Iconic). Brawl uses <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (starter Minotaur β/R does not count in the Brawl group).</p>
+      <p class="hint no-print">KS Set 1 promos, <strong>Beta</strong> / <strong>retail</strong> Nova toppers, Judge stamps, starter exclusives, <strong>Night City Brawl</strong>, and <strong>Night City Showdown</strong> Season 1. Showcase + Showdown ownership uses β / R (+ Iconic). Brawl uses <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (starter Minotaur β/R does not count in the Brawl group).</p>
       <div class="toolbar no-print">
         <div class="seg" role="group" aria-label="Promo ownership filter">
           ${['all', 'owned', 'missing']
@@ -2186,6 +2195,7 @@ function renderPromos(root) {
             ['judge', 'Judge'],
             ['starter', 'Starters'],
             ['brawl', 'Brawl'],
+            ['showdown', 'Showdown'],
           ]
             .map(
               ([f, label]) =>
@@ -2387,6 +2397,7 @@ function checklistMatchesFilters(c, { ignoreQuery = false, ignoreTag = false } =
   if (set === 'MS01' && c.set_code !== 'MS01') return false;
   if (set === 'showcase' && c.set_code !== 'showcase') return false;
   if (set === NCB_SET_CODE && c.set_code !== NCB_SET_CODE) return false;
+  if (set === NCS_SET_CODE && c.set_code !== NCS_SET_CODE) return false;
   if (type !== 'all' && c.type !== type) return false;
   const owned = ownedBaseCount(getOwn(state.ownership, c.id));
   if (missing && owned > 0) return false;
@@ -2425,6 +2436,10 @@ function renderChecklist(root) {
     } else if (c.set_code === NCB_SET_CODE && lastSet !== NCB_SET_CODE) {
       rows.push(`<div class="band-header showcase">Night City Brawl · Season 1 Nova (18)</div>`);
       lastSet = NCB_SET_CODE;
+      lastBand = null;
+    } else if (c.set_code === NCS_SET_CODE && lastSet !== NCS_SET_CODE) {
+      rows.push(`<div class="band-header showcase">Night City Showdown · Season 1 (5)</div>`);
+      lastSet = NCS_SET_CODE;
       lastBand = null;
     } else if (c.set_code === 'MS01' && c.band && c.band !== lastBand) {
       const labels = {
@@ -2487,6 +2502,7 @@ function renderChecklist(root) {
           <option value="MS01" ${state.filter.set === 'MS01' ? 'selected' : ''}>MS01 set</option>
           <option value="showcase" ${state.filter.set === 'showcase' ? 'selected' : ''}>Showcase extras</option>
           <option value="${NCB_SET_CODE}" ${state.filter.set === NCB_SET_CODE ? 'selected' : ''}>Night City Brawl</option>
+          <option value="${NCS_SET_CODE}" ${state.filter.set === NCS_SET_CODE ? 'selected' : ''}>Night City Showdown</option>
           <option value="all" ${state.filter.set === 'all' ? 'selected' : ''}>All cards</option>
         </select>
         <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.85rem;color:var(--muted)">

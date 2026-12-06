@@ -275,9 +275,39 @@ for (const card of ncb) {
   });
 }
 
+// --- Night City Showdown Season 1: fixed TCGPlayer product map ---
+const ncs = cards.filter((c) => c.set_code === 'NCS');
+const SHOWDOWN_PRODUCTS = {
+  'NIGHTCITYSHOWDOWN-S1-01': 733735, // Sandevistan participation
+  'NIGHTCITYSHOWDOWN-S1-02': 733739, // Adam Smasher Metal Over Meat Top 8
+  'NIGHTCITYSHOWDOWN-S1-03': 733736, // Sandevistan Top 4
+  'NIGHTCITYSHOWDOWN-S1-04': 733740, // Adam Smasher Showdown Champ
+  'NIGHTCITYSHOWDOWN-S1-05': 733738, // Sandevistan Judge
+};
+for (const card of ncs) {
+  const productId = SHOWDOWN_PRODUCTS[card.id];
+  if (!productId) continue;
+  const row =
+    extras.find((e) => e.productId === productId) || {
+      productId,
+      number: String(card.number || '').replace(/^S1-0?/, '') || undefined,
+      name: card.name,
+      rarity: 'Nova Rare',
+      setName: productId === 733738 ? 'judge-promos' : 'set-1-promos',
+    };
+  images[card.id] = images[card.id] || {};
+  images[card.id].base = img(productId, {
+    tcgNumber: row.number,
+    tcgName: row.name,
+    rarity: row.rarity,
+    setName: row.setName,
+  });
+}
+
 const missingBase = ms01.filter((c) => !images[c.id]?.base);
 const missingShowcase = showcase.filter((c) => !images[c.id]?.base);
 const missingNcb = ncb.filter((c) => !images[c.id]?.base);
+const missingNcs = ncs.filter((c) => !images[c.id]?.base);
 const iconicCount = Object.values(images).filter((v) => v.iconic).length;
 const retailIconicCount = Object.values(images).filter((v) => v.retailIconic).length;
 
@@ -289,9 +319,11 @@ console.log(
       retailIconic: retailIconicCount,
       showcase: showcase.length - missingShowcase.length,
       ncb: ncb.length - missingNcb.length,
+      ncs: ncs.length - missingNcs.length,
       missingBase: missingBase.map((c) => c.id),
       missingShowcase: missingShowcase.map((c) => `${c.id} ${c.name}`),
       missingNcb: missingNcb.map((c) => `${c.id} ${c.name}`),
+      missingNcs: missingNcs.map((c) => `${c.id} ${c.name}`),
       // sanity
       adamEnder: images['MS01-001']?.base?.tcgNumber,
       adamMetal: images['MS01-041']?.base?.tcgNumber,
@@ -312,6 +344,11 @@ console.log(
 
 if (missingNcb.length) {
   console.error('FATAL: missing Night City Brawl images');
+  process.exit(1);
+}
+
+if (missingNcs.length) {
+  console.error('FATAL: missing Night City Showdown images');
   process.exit(1);
 }
 
