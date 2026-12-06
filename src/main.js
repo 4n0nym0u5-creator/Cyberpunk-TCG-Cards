@@ -174,6 +174,7 @@ const state = {
   modalCardId: null,
   modalPreferIconic: false,
   modalIconicSource: 'beta',
+  artLightboxOpen: false,
   busy: false,
   sellerStock: {
     updatedAt: null,
@@ -201,6 +202,7 @@ function openCardModal(cardId, { preferIconic = false, iconicSource = 'beta' } =
   state.modalCardId = cardId;
   state.modalPreferIconic = Boolean(preferIconic);
   state.modalIconicSource = iconicSource === 'retail' ? 'retail' : 'beta';
+  state.artLightboxOpen = false;
   renderModal();
 }
 
@@ -229,6 +231,8 @@ function escapeHtml(s) {
 
 /** True while the user must set a new password after a recovery email link. */
 let pendingPasswordRecovery = false;
+/** Aborts prior modal keydown listeners when re-rendering the detail dialog. */
+let modalKeyAbort = null;
 
 function authBlurb(mode) {
   if (mode === 'forgot') {
@@ -3453,12 +3457,16 @@ function htmlModalVariantStrip(card, arts, { showIconicArt, related, iconicSourc
 function renderModal() {
   const root = document.querySelector('#modal-root');
   if (!root) return;
+  modalKeyAbort?.abort();
+  modalKeyAbort = null;
   if (!state.modalCardId) {
+    state.artLightboxOpen = false;
     root.innerHTML = '';
     return;
   }
   const c = state.cards.find((x) => x.id === state.modalCardId);
   if (!c) {
+    state.artLightboxOpen = false;
     root.innerHTML = '';
     return;
   }
@@ -3511,19 +3519,22 @@ function renderModal() {
 
   root.innerHTML = `
     <div class="modal-backdrop" id="modal-bg">
-      <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
         <div class="modal-layout">
           <div class="modal-media">
             ${
               artUrl
-                ? `<img class="modal-art" src="${artUrl}" alt="${escapeHtml(c.name)}${showIconicArt ? ' (Iconic)' : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+                ? `<button type="button" class="modal-art-zoom" id="zoom-modal-art" title="View larger" aria-label="View larger card art">
+                    <img class="modal-art" src="${artUrl}" alt="${escapeHtml(c.name)}${showIconicArt ? ' (Iconic)' : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                    <span class="modal-art-zoom-hint">Tap to enlarge</span>
+                  </button>`
                 : ''
             }
             ${variantStrip}
           </div>
           <div class="modal-body">
             <p class="eyebrow">${escapeHtml(c.id)}${art?.tcgNumber ? ` · ${escapeHtml(art.tcgNumber)}` : ''}${showIconicArt ? ` · ${iconicSource === 'retail' ? 'Retail Iconic AR' : 'Beta Iconic Aβ'}` : art ? ' · base' : ''}</p>
-            <h3>${escapeHtml(c.name)}</h3>
+            <h3 id="modal-card-title">${escapeHtml(c.name)}</h3>
             <p class="muted">${c.type} · ${c.rarity}${c.eurodollars != null ? ` · E$${c.eurodollars}` : ''} · ${slotLabel(c)}</p>
             ${
               binderLocs.length
@@ -3609,22 +3620,57 @@ function renderModal() {
         }
       </div>
     </div>
+    ${
+      state.artLightboxOpen && artUrl
+        ? `<div class="art-lightbox" id="art-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged card art">
+            <button type="button" class="art-lightbox-close" id="art-lightbox-close" aria-label="Close enlarged art">Close</button>
+            <img class="art-lightbox-img" src="${artUrl}" alt="${escapeHtml(c.name)}${showIconicArt ? ' (Iconic)' : ''}" decoding="async" referrerpolicy="no-referrer" />
+          </div>`
+        : ''
+    }
   `;
 
   const close = () => {
     state.modalCardId = null;
     state.modalPreferIconic = false;
     state.modalIconicSource = 'beta';
+    state.artLightboxOpen = false;
+    renderModal();
+  };
+  const closeLightbox = () => {
+    state.artLightboxOpen = false;
     renderModal();
   };
   document.querySelector('#modal-bg')?.addEventListener('click', (e) => {
     if (e.target.id === 'modal-bg') close();
   });
   document.querySelector('#close-modal')?.addEventListener('click', close);
+  document.querySelector('#zoom-modal-art')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.artLightboxOpen = true;
+    renderModal();
+  });
+  document.querySelector('#art-lightbox')?.addEventListener('click', (e) => {
+    if (e.target.id === 'art-lightbox' || e.target.id === 'art-lightbox-close') {
+      closeLightbox();
+    }
+  });
+  modalKeyAbort = new AbortController();
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      if (state.artLightboxOpen) closeLightbox();
+      else close();
+    },
+    { signal: modalKeyAbort.signal },
+  );
   bindCopyControls(root, { prefix: 'mcopy' });
   document.querySelectorAll('[data-modal-art]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.modalPreferIconic = btn.dataset.modalArt === 'iconic';
+      state.artLightboxOpen = false;
       renderModal();
     });
   });
@@ -3642,6 +3688,7 @@ function renderModal() {
   });
   document.querySelector('[data-open-artist]')?.addEventListener('click', () => {
     state.modalCardId = null;
+    state.artLightboxOpen = false;
     state.view = 'dashboard';
     state.opsReveal = 'artists';
     state.opsArtist = artistName;
@@ -3656,6 +3703,7 @@ function renderModal() {
       if (!loc) return;
       state.modalCardId = null;
       state.modalPreferIconic = false;
+      state.artLightboxOpen = false;
       state.view = 'binder';
       state.binderMode = loc.binder;
       state.binderPage = loc.page;
