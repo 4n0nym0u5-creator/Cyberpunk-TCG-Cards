@@ -49,18 +49,34 @@ export function listStreetBinderCards(cards) {
 }
 
 /**
+ * Where one Street copy sits on the 3×3 page.
+ * Copies fill top-to-bottom, then the next column to the right.
+ * @param {number} globalIndex 0-based index in that column-major order
+ */
+function streetGridSlot(globalIndex) {
+  const global = Math.max(0, globalIndex);
+  const page = Math.floor(global / STREET_PAGE_POCKETS) + 1;
+  const offset = global % STREET_PAGE_POCKETS;
+  const col = Math.floor(offset / 3);
+  const row = offset % 3;
+  return {
+    page,
+    row: row + 1,
+    col: col + 1,
+    pocket: row * 3 + col + 1,
+  };
+}
+
+/**
  * 1-based Street page + pocket (1–9) where this card's first copy sits.
- * Six copies run left-to-right, top-to-bottom, then onto the next page.
+ * Six copies run top-to-bottom, then left-to-right, then onto the next page.
  */
 export function streetPageForCard(cards, cardId) {
   const list = listStreetBinderCards(cards);
   const ei = list.findIndex((c) => c.id === cardId);
   if (ei < 0) return { page: 1, pocket: 1 };
-  const global = ei * STREET_COPIES;
-  return {
-    page: Math.floor(global / STREET_PAGE_POCKETS) + 1,
-    pocket: (global % STREET_PAGE_POCKETS) + 1,
-  };
+  const slot = streetGridSlot(ei * STREET_COPIES);
+  return { page: slot.page, pocket: slot.pocket };
 }
 
 /** Last Street page that still has a card (rest = spare overflow). */
@@ -367,7 +383,7 @@ export function buildVaultFace(cards, sheet, face) {
 
 /**
  * Street 3×3 — six copies of each MS01 card, in collector order from page 1.
- * Reading order is left-to-right, top-to-bottom, then the next page.
+ * Each card fills a column top-to-bottom, then the next column to the right.
  * Starts at 6th Street Recruits. Showcase Units / Iconic A / Mantis B → Vault.
  */
 export function buildStreetFace(cards, sheet, face) {
@@ -380,13 +396,15 @@ export function buildStreetPage(cards, page) {
   const pageStart = (Math.max(1, Number(page) || 1) - 1) * STREET_PAGE_POCKETS;
   const pockets = [];
   for (let i = 0; i < STREET_PAGE_POCKETS; i += 1) {
-    const global = pageStart + i;
+    const row = Math.floor(i / 3);
+    const col = i % 3;
+    const global = pageStart + col * 3 + row;
     const card = list[Math.floor(global / STREET_COPIES)] || null;
     const copyNeed = (global % STREET_COPIES) + 1;
     pockets.push({
       index: i + 1,
-      row: Math.floor(i / 3) + 1,
-      col: (i % 3) + 1,
+      row: row + 1,
+      col: col + 1,
       card,
       kind: card ? 'copy' : null,
       copyNeed: card ? copyNeed : null,
@@ -563,8 +581,8 @@ export function renderBinder(root, state, handlers) {
       ? buildStreetPage(cards, page)
           .filter((p) => p.card)
           .reduce((groups, pocket) => {
-            const last = groups[groups.length - 1];
-            if (last && last.id === pocket.card.id) last.count += 1;
+            const existing = groups.find((group) => group.id === pocket.card.id);
+            if (existing) existing.count += 1;
             else {
               groups.push({
                 id: pocket.card.id,
@@ -684,7 +702,7 @@ export function renderBinder(root, state, handlers) {
       <p class="hint">${
         mode === 'vault'
           ? `Vault: Legends on pages 1–${legendFaces} (normal + Nova Rare B/W stamps), Iconic alts, showcase Legends, Mantis Nova B, Gorilla Arms Nova W, then showcase Units/promos through page ${lastFilled}. Pages ${lastFilled + 1}–${VAULT_PAGES} are spare overflow.`
-          : `Street: six of each MS01 Unit / Gear / Program, in collector order from the front, through page ${lastFilled}. Stamped Nova Rares (Mantis B, Gorilla Arms W), Iconic alts, and showcase live in Vault.`
+          : `Street: six of each MS01 Unit / Gear / Program, top to bottom then left to right, from the front through page ${lastFilled}. Stamped Nova Rares (Mantis B, Gorilla Arms W), Iconic alts, and showcase live in Vault.`
       }</p>    </section>
   `;
 
