@@ -750,6 +750,75 @@ export function computeBandProgress(cards, ownership) {
   });
 }
 
+/**
+ * MS01 completion split by printing lane.
+ * base: ≥1 β copy vs ≥1 R copy. playset: ×3 on that lane. iconic: Aβ vs AR.
+ */
+export function computePrintLaneProgress(cards, ownership, { mode = 'base' } = {}) {
+  const iconic = mode === 'iconic';
+  const threshold = mode === 'playset' ? 3 : 1;
+  const pool = cards.filter((c) => c.set_code === 'MS01' && (!iconic || c.has_iconic));
+
+  const rows = pool.map((card) => {
+    const o = getOwn(ownership, card.id);
+    const betaCopies = iconic ? o.beta_iconic_copies || 0 : o.beta_copies || 0;
+    const retailCopies = iconic ? o.retail_iconic_copies || 0 : o.retail_copies || 0;
+    const beta = betaCopies >= threshold;
+    const retail = retailCopies >= threshold;
+    return { card, beta, retail, betaCopies, retailCopies };
+  });
+
+  function summarize(list) {
+    let beta = 0;
+    let retail = 0;
+    let both = 0;
+    let betaOnly = 0;
+    let retailOnly = 0;
+    let neither = 0;
+    for (const row of list) {
+      if (row.beta) beta += 1;
+      if (row.retail) retail += 1;
+      if (row.beta && row.retail) both += 1;
+      else if (row.beta) betaOnly += 1;
+      else if (row.retail) retailOnly += 1;
+      else neither += 1;
+    }
+    const total = list.length;
+    const pct = (n) => (total ? Math.round((n / total) * 100) : 0);
+    return {
+      total,
+      beta,
+      retail,
+      both,
+      betaOnly,
+      retailOnly,
+      neither,
+      betaPct: pct(beta),
+      retailPct: pct(retail),
+    };
+  }
+
+  const types = ['Legend', 'Unit', 'Gear', 'Program']
+    .map((type) => ({
+      id: type,
+      label: type,
+      ...summarize(rows.filter((row) => row.card.type === type)),
+    }))
+    .filter((row) => row.total > 0);
+
+  return {
+    mode,
+    threshold,
+    rows,
+    ...summarize(rows),
+    bands: BAND_ORDER.map((meta) => ({
+      ...meta,
+      ...summarize(rows.filter((row) => row.card.band === meta.id)),
+    })),
+    types,
+  };
+}
+
 /** MS01 cards that have an Iconic alt, collector order. */
 export function listIconicCards(cards) {
   return cards

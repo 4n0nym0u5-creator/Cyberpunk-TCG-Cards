@@ -15,6 +15,7 @@ import {
   computeProgress,
   computeCollectionCount,
   computeBandProgress,
+  computePrintLaneProgress,
   BAND_ORDER,
   computeVaultProgress,
   computeValue,
@@ -169,6 +170,8 @@ const state = {
   opsReveal: null, // dash keys | band id — see OPS_DASH_KEYS
   opsArtist: null, // selected illustrator when opsReveal === 'artists'
   opsArtistQ: '',
+  opsPrintMode: 'base', // base | playset | iconic
+  opsPrintSlice: null, // { lane, band, status } | { kind, band }
   binderMode: 'vault',
   binderPage: 1,
   modalCardId: null,
@@ -1369,7 +1372,10 @@ function htmlOpsCardGrid(spec) {
     return `<p class="hint">No cards in this section.</p>`;
   }
   const qtys = spec.qtys || null;
-  const iconicSource = spec.iconicSource === 'retail' ? 'retail' : 'beta';
+  const iconicSource =
+    spec.printLane === 'retail' || spec.iconicSource === 'retail' ? 'retail' : 'beta';
+  const printLane = spec.printLane === 'retail' || spec.printLane === 'beta' ? spec.printLane : null;
+  const printIconic = spec.printMode === 'iconic';
   const stampLane = spec.stampLane === 'bstamp' || spec.stampLane === 'prstamp' ? spec.stampLane : null;
   const iconicLabel = ICONIC_SOURCE_LABELS[iconicSource];
   return `
@@ -1377,22 +1383,32 @@ function htmlOpsCardGrid(spec) {
       ${spec.cards
         .map((c) => {
           const o = getOwn(state.ownership, c.id);
-          const preferIconic = Boolean(spec.preferIconic && c.has_iconic);
+          const preferIconic = Boolean((spec.preferIconic || printIconic) && c.has_iconic);
           const stampOwned = stampLane
             ? ((stampLane === 'bstamp' ? o.bstamp_copies : o.prstamp_copies) || 0) > 0
             : false;
           const iconicOwned = preferIconic
             ? ((iconicSource === 'retail' ? o.retail_iconic_copies : o.beta_iconic_copies) || 0) > 0
             : ownedIconicCount(o) > 0;
-          const owned = preferIconic
-            ? iconicOwned
-            : stampLane
-              ? stampOwned
-              : ownsCard(o, c);
+          const laneCopies = printLane
+            ? printIconic
+              ? (printLane === 'retail' ? o.retail_iconic_copies : o.beta_iconic_copies) || 0
+              : (printLane === 'retail' ? o.retail_copies : o.beta_copies) || 0
+            : 0;
+          const owned = printLane
+            ? laneCopies >= (spec.printMode === 'playset' ? BINDER_PLAYSET : 1)
+            : preferIconic
+              ? iconicOwned
+              : stampLane
+                ? stampOwned
+                : ownsCard(o, c);
           const art = preferIconic
             ? imageForCard(c.id, { iconic: true, iconicSource }) ||
-              imageForCard(c.id, { iconic: false })
-            : imageForCard(c.id, { iconic: false });
+              imageForCard(c.id, { iconic: false, source: iconicSource })
+            : imageForCard(c.id, {
+                iconic: false,
+                source: printLane === 'retail' ? 'retail' : 'beta',
+              });
           const artUrl = art?.url || '';
           const band = c.band || '';
           const valueNote =
@@ -1412,7 +1428,7 @@ function htmlOpsCardGrid(spec) {
             c.id.startsWith('SD0') || c.id.startsWith('NIGHTCITYBRAWL') ? 'exclusive' : '';
           return `
             <article class="iconic-tile ${owned ? 'owned' : 'missing'} band-${band} ${exclusive}" data-card-id="${c.id}">
-              <button type="button" class="iconic-tile-art" data-open="${c.id}" data-iconic-source="${iconicSource}" title="${escapeHtml(c.name)}">
+              <button type="button" class="iconic-tile-art" data-open="${c.id}" data-iconic-source="${printLane || iconicSource}" data-prefer-iconic="${preferIconic ? '1' : '0'}" title="${escapeHtml(c.name)}">
                 ${
                   artUrl
                     ? `<img src="${artUrl}" alt="${escapeHtml(c.name)}${preferIconic ? ` (${escapeHtml(iconicLabel)})` : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
@@ -1556,7 +1572,8 @@ function bindOpsRevealControls(root) {
     if (openBtn && root.contains(openBtn)) {
       const revealSpec = opsRevealSpec(state.opsReveal);
       const preferIconic = Boolean(
-        state.opsReveal === 'iconics' ||
+        openBtn.dataset.preferIconic === '1' ||
+          state.opsReveal === 'iconics' ||
           state.opsReveal === 'iconics_beta' ||
           state.opsReveal === 'iconics_retail' ||
           (revealSpec?.preferIconic &&
@@ -1574,6 +1591,40 @@ function bindOpsRevealControls(root) {
     if (iconicBtn && root.contains(iconicBtn)) {
       e.preventDefault();
       toggleIconic(iconicBtn.dataset.toggleA, iconicBtn.dataset.iconicSource || 'beta');
+      return;
+    }
+
+    const printModeBtn = e.target.closest('[data-print-mode]');
+    if (printModeBtn && root.contains(printModeBtn)) {
+      state.opsPrintMode = printModeBtn.dataset.printMode || 'base';
+      state.opsPrintSlice = null;
+      renderView();
+      return;
+    }
+    const printSliceBtn = e.target.closest('[data-print-lane], [data-print-kind]');
+    if (printSliceBtn && root.contains(printSliceBtn)) {
+      const lane = printSliceBtn.dataset.printLane || null;
+      const kind = printSliceBtn.dataset.printKind || null;
+      const band = printSliceBtn.dataset.printBand || 'all';
+      const type = printSliceBtn.dataset.printType || null;
+      const status = printSliceBtn.dataset.printStatus || 'owned';
+      const prev = state.opsPrintSlice;
+      const same =
+        prev &&
+        prev.lane === lane &&
+        prev.kind === kind &&
+        prev.band === band &&
+        (prev.type || null) === type &&
+        prev.status === status;
+      const keep = printSliceBtn.dataset.printKeep === '1';
+      const opening = !prev;
+      state.opsPrintSlice = same && !keep ? null : { lane, kind, band, type, status };
+      renderView();
+      if (opening && state.opsPrintSlice) {
+        requestAnimationFrame(() => {
+          document.querySelector('#print-slice')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
       return;
     }
 
@@ -1612,6 +1663,195 @@ function bindOpsRevealControls(root) {
   if (root._opsRevealClick) root.removeEventListener('click', root._opsRevealClick);
   root._opsRevealClick = onClick;
   root.addEventListener('click', onClick);
+}
+
+function printLaneName(mode, lane) {
+  if (mode === 'iconic') return lane === 'retail' ? 'AR' : 'Aβ';
+  return lane === 'retail' ? 'Retail' : 'Beta';
+}
+
+function printSliceRows(prog, slice) {
+  if (!slice) return [];
+  return prog.rows.filter((row) => {
+    if (slice.type && row.card.type !== slice.type) return false;
+    if (slice.band && slice.band !== 'all' && row.card.band !== slice.band) return false;
+    if (slice.kind === 'both') return row.beta && row.retail;
+    if (slice.kind === 'beta-only') return row.beta && !row.retail;
+    if (slice.kind === 'retail-only') return row.retail && !row.beta;
+    if (slice.kind === 'neither') return !row.beta && !row.retail;
+    const has = slice.lane === 'retail' ? row.retail : row.beta;
+    return slice.status === 'missing' ? !has : has;
+  });
+}
+
+function printSliceTitle(prog, slice) {
+  if (!slice) return '';
+  const scope = [];
+  if (slice.band && slice.band !== 'all') {
+    scope.push(BAND_ORDER.find((b) => b.id === slice.band)?.label || slice.band);
+  }
+  if (slice.type) scope.push(slice.type);
+  const where = scope.length ? scope.join(' · ') : 'MS01';
+  if (slice.kind === 'both') return `${where} · both printings`;
+  if (slice.kind === 'beta-only') return `${where} · ${printLaneName(prog.mode, 'beta')} only`;
+  if (slice.kind === 'retail-only') return `${where} · ${printLaneName(prog.mode, 'retail')} only`;
+  if (slice.kind === 'neither') return `${where} · neither printing`;
+  const lane = printLaneName(prog.mode, slice.lane === 'retail' ? 'retail' : 'beta');
+  return `${where} · ${lane} · ${slice.status === 'missing' ? 'still needed' : 'owned'}`;
+}
+
+function htmlPrintBars(groups, { mode, slice, axis }) {
+  const betaName = printLaneName(mode, 'beta');
+  const retailName = printLaneName(mode, 'retail');
+  return groups
+    .map((group) => {
+      const betaOn =
+        slice?.lane === 'beta' &&
+        slice?.status === 'owned' &&
+        !slice?.kind &&
+        (axis === 'type' ? slice.type === group.id : slice.band === group.id && !slice.type);
+      const retailOn =
+        slice?.lane === 'retail' &&
+        slice?.status === 'owned' &&
+        !slice?.kind &&
+        (axis === 'type' ? slice.type === group.id : slice.band === group.id && !slice.type);
+      const scope =
+        axis === 'type'
+          ? `data-print-type="${group.id}" data-print-band="all"`
+          : `data-print-band="${group.id}"`;
+      const betaH = group.total ? Math.round((group.beta / group.total) * 100) : 0;
+      const retailH = group.total ? Math.round((group.retail / group.total) * 100) : 0;
+      return `
+        <div class="print-chart-group">
+          <div class="print-chart-bars">
+            <div class="print-bar-col">
+              <span class="print-bar-val">${group.beta}</span>
+              <button type="button" class="print-bar beta ${betaOn ? 'on' : ''}" data-print-lane="beta" data-print-status="owned" ${scope} aria-label="${escapeHtml(group.label)} ${betaName} ${group.beta} of ${group.total}" title="${escapeHtml(group.label)} ${betaName} ${group.beta}/${group.total} (${group.betaPct}%)">
+                <span class="print-bar-fill" style="height:${betaH}%"></span>
+              </button>
+            </div>
+            <div class="print-bar-col">
+              <span class="print-bar-val">${group.retail}</span>
+              <button type="button" class="print-bar retail ${retailOn ? 'on' : ''}" data-print-lane="retail" data-print-status="owned" ${scope} aria-label="${escapeHtml(group.label)} ${retailName} ${group.retail} of ${group.total}" title="${escapeHtml(group.label)} ${retailName} ${group.retail}/${group.total} (${group.retailPct}%)">
+                <span class="print-bar-fill" style="height:${retailH}%"></span>
+              </button>
+            </div>
+          </div>
+          <span class="print-chart-label">${escapeHtml(group.label)}</span>
+          <span class="print-chart-total">${group.total}</span>
+        </div>`;
+    })
+    .join('');
+}
+
+function htmlPrintLanePanel() {
+  const mode = ['base', 'playset', 'iconic'].includes(state.opsPrintMode) ? state.opsPrintMode : 'base';
+  const prog = computePrintLaneProgress(state.cards, state.ownership, { mode });
+  const slice = state.opsPrintSlice;
+  const betaName = printLaneName(mode, 'beta');
+  const retailName = printLaneName(mode, 'retail');
+  const hint =
+    mode === 'playset'
+      ? `MS01 cards with ×${BINDER_PLAYSET} copies on that printing. Bars count a finished playset, not a single copy.`
+      : mode === 'iconic'
+        ? 'MS01 Iconic identities. Aβ is the beta Iconic printing; AR is the retail Iconic printing.'
+        : 'MS01 identities with at least one Beta copy versus at least one Retail copy. Promos and Brawl cards stay out of this chart.';
+  const modes = [
+    { id: 'base', label: 'Identities' },
+    { id: 'playset', label: 'Playsets' },
+    { id: 'iconic', label: 'Iconics' },
+  ];
+  const split = [
+    { kind: 'beta-only', label: `${betaName} only`, n: prog.betaOnly, cls: 'beta' },
+    { kind: 'both', label: 'Both', n: prog.both, cls: 'both' },
+    { kind: 'retail-only', label: `${retailName} only`, n: prog.retailOnly, cls: 'retail' },
+    { kind: 'neither', label: 'Neither', n: prog.neither, cls: 'neither' },
+  ].filter((seg) => seg.n > 0);
+  const kpiOn = (lane) =>
+    slice?.lane === lane && slice?.status === 'owned' && slice?.band === 'all' && !slice?.type && !slice?.kind;
+  const sliceCards = printSliceRows(prog, slice).map((row) => row.card);
+  const sliceLane =
+    slice?.lane === 'retail' || slice?.kind === 'retail-only' ? 'retail' : 'beta';
+  const haveAttrs = slice
+    ? `data-print-lane="${slice.lane || ''}" data-print-kind="${slice.kind || ''}" data-print-band="${slice.band || 'all'}" data-print-type="${slice.type || ''}"`
+    : '';
+
+  return `
+    <section class="panel print-panel">
+      <header class="panel-head">
+        <div>
+          <p class="eyebrow">Printings</p>
+          <h2>Beta vs Retail</h2>
+          <p class="muted">${hint} Tap a bar to list the cards.</p>
+        </div>
+        <div class="seg no-print" role="group" aria-label="Completion measure">
+          ${modes
+            .map(
+              (item) =>
+                `<button type="button" class="seg-btn ${mode === item.id ? 'on' : ''}" data-print-mode="${item.id}">${item.label}</button>`,
+            )
+            .join('')}
+        </div>
+      </header>
+      <div class="print-kpis">
+        <button type="button" class="print-kpi beta ${kpiOn('beta') ? 'on' : ''}" data-print-lane="beta" data-print-band="all" data-print-status="owned" title="List every MS01 card you have in ${betaName}">
+          <span>${betaName}</span>
+          <strong>${prog.betaPct}%</strong>
+          <em>${prog.beta} / ${prog.total}</em>
+        </button>
+        <button type="button" class="print-kpi retail ${kpiOn('retail') ? 'on' : ''}" data-print-lane="retail" data-print-band="all" data-print-status="owned" title="List every MS01 card you have in ${retailName}">
+          <span>${retailName}</span>
+          <strong>${prog.retailPct}%</strong>
+          <em>${prog.retail} / ${prog.total}</em>
+        </button>
+      </div>
+      <div class="print-legend">
+        <span><i class="print-swatch beta"></i>${betaName}</span>
+        <span><i class="print-swatch retail"></i>${retailName}</span>
+      </div>
+      <div class="print-chart" role="group" aria-label="Completion by colour">
+        ${htmlPrintBars(prog.bands, { mode, slice, axis: 'band' })}
+      </div>
+      <h3 class="print-subhead">By type</h3>
+      <div class="print-chart print-chart-types" role="group" aria-label="Completion by card type">
+        ${htmlPrintBars(prog.types, { mode, slice, axis: 'type' })}
+      </div>
+      <h3 class="print-subhead">Overlap</h3>
+      <div class="print-split" role="group" aria-label="How Beta and Retail overlap">
+        ${split
+          .map((seg) => {
+            const on = slice?.kind === seg.kind && (!slice.band || slice.band === 'all') && !slice.type;
+            return `<button type="button" class="print-split-seg ${seg.cls} ${on ? 'on' : ''}" data-print-kind="${seg.kind}" data-print-band="all" style="flex-grow:${seg.n}" title="${escapeHtml(seg.label)} ${seg.n}">
+              <span class="print-split-n">${seg.n}</span>
+              <span class="print-split-l">${escapeHtml(seg.label)}</span>
+            </button>`;
+          })
+          .join('')}
+      </div>
+      ${
+        slice
+          ? `<div class="print-slice" id="print-slice">
+              <div class="print-slice-head">
+                <h3>${escapeHtml(printSliceTitle(prog, slice))}</h3>
+                <span class="muted">${sliceCards.length}</span>
+                ${
+                  slice.kind
+                    ? ''
+                    : `<div class="seg no-print" role="group" aria-label="Owned or missing">
+                        <button type="button" class="seg-btn ${slice.status !== 'missing' ? 'on' : ''}" ${haveAttrs} data-print-status="owned" data-print-keep="1">Have</button>
+                        <button type="button" class="seg-btn ${slice.status === 'missing' ? 'on' : ''}" ${haveAttrs} data-print-status="missing" data-print-keep="1">Need</button>
+                      </div>`
+                }
+              </div>
+              ${htmlOpsCardGrid({
+                cards: sliceCards,
+                printLane: sliceLane,
+                printMode: mode,
+              })}
+            </div>`
+          : ''
+      }
+    </section>`;
 }
 
 function renderDashboard(root) {
@@ -1802,6 +2042,8 @@ function renderDashboard(root) {
       </button>
     </section>
     ${dashReveal ? htmlOpsRevealPanel(dashReveal) : ''}
+
+    ${htmlPrintLanePanel()}
 
     <section class="panel">
       <header class="panel-head">
