@@ -1,4 +1,5 @@
 import { BETA_BOX_PROMO_IDS } from './lib/betaBox.js';
+import { streetTailEntry } from './lib/streetTail.js';
 import {
   hasBrawlChamp,
   hasBrawlJudge,
@@ -924,12 +925,13 @@ export function computeVaultProgress(cards, ownership) {
     mantisBOwned,
     gorillaWSlots,
     gorillaWOwned,
-    vaultCapacity: 144,
+    vaultCapacity: 360,
   };
 }
 
 /** Home binder: Legends + showcase + NCB + NCS → Vault; MS01 Units/Gear/Programs → Street. */
 export function cardHome(card) {
+  if (streetTailEntry(card)) return 'street';
   if (
     card?.type === 'Legend' ||
     card?.set_code === 'showcase' ||
