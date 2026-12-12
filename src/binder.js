@@ -558,6 +558,26 @@ export function renderBinder(root, state, handlers) {
     mode === 'vault'
       ? vaultZoneName(sheet, face, cards)
       : streetZoneName(sheet, face, cards);
+  const streetRun =
+    mode === 'street'
+      ? buildStreetPage(cards, page)
+          .filter((p) => p.card)
+          .reduce((groups, pocket) => {
+            const last = groups[groups.length - 1];
+            if (last && last.id === pocket.card.id) last.count += 1;
+            else {
+              groups.push({
+                id: pocket.card.id,
+                number: pocket.card.number,
+                count: 1,
+              });
+            }
+            return groups;
+          }, [])
+      : [];
+  const streetRunLabel = streetRun
+    .map((group) => `${group.number} ×${group.count}`)
+    .join(' · ');
   const eyebrow =
     mode === 'vault'
       ? `Vault · 2×2 toploader · 144 pockets · ${VAULT_PAGES} pages · cards through p${lastFilled}`
@@ -568,7 +588,7 @@ export function renderBinder(root, state, handlers) {
       <header class="panel-head">
         <div>
           <p class="eyebrow">${eyebrow}</p>
-          <h2>Page ${page}</h2>
+          <h2>Page ${page}${streetRunLabel ? ` · ${escapeHtml(streetRunLabel)}` : ''}</h2>
           <p class="muted">${escapeHtml(zone)}${
             page > lastFilled
               ? ` · spare overflow (last cards on page ${lastFilled})`
@@ -643,6 +663,11 @@ export function renderBinder(root, state, handlers) {
                     artUrl
                       ? `<img class="pocket-art" src="${artUrl}" alt="${escapeHtml(p.card.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
                       : `<span class="pocket-art-fallback" aria-hidden="true">${escapeHtml(p.card.name.slice(0, 1))}</span>`
+                  }
+                  ${
+                    p.streetPlayset
+                      ? `<span class="pocket-copy">${p.copyNeed}/${STREET_COPIES}</span>`
+                      : ''
                   }
                   <span class="pocket-overlay">
                     <span class="pocket-idx">${p.index} · ${roleLabel}</span>

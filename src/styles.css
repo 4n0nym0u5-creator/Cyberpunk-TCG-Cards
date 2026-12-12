@@ -1906,6 +1906,20 @@ button.band-stat-link {
   transition: border-color 0.15s, background 0.15s, transform 0.15s;
 }
 
+.pocket-copy {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.35rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: #111;
+  background: var(--cp-yellow);
+  padding: 0.08rem 0.32rem;
+  pointer-events: none;
+}
+
 .pocket-art {
   position: absolute;
   inset: 0;

@@ -172,7 +172,7 @@ const state = {
   opsArtistQ: '',
   opsPrintMode: 'base', // base | playset | iconic
   opsPrintSlice: null, // { lane, band, status } | { kind, band }
-  binderMode: 'vault',
+  binderMode: 'street',
   binderPage: 1,
   modalCardId: null,
   modalPreferIconic: false,
@@ -2846,12 +2846,13 @@ function renderChecklist(root) {
 function renderBinderView(root) {
   renderBinder(root, state, {
     setMode: (mode) => {
-      state.binderMode = mode === 'vault' ? 'vault' : 'street';
+      const next = mode === 'vault' ? 'vault' : 'street';
+      const enteringStreet = next === 'street' && state.binderMode !== 'street';
+      state.binderMode = next;
       const max = state.binderMode === 'vault' ? VAULT_PAGES : STREET_PAGES;
-      if (state.binderMode === 'vault') {
-        state.binderPage = Math.min(Math.max(1, state.binderPage || 1), max);
+      if (enteringStreet) {
+        state.binderPage = 1;
       } else {
-        // Street starts at page 1 (6th Street Recruits)
         state.binderPage = Math.min(max, Math.max(1, state.binderPage || 1));
       }
       renderView();
