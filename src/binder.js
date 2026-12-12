@@ -1,6 +1,11 @@
 import { getOwn, ownedBaseCount, slotLabel } from './stats.js';
 import { imageForCard } from './lib/cardImages.js';
 
+/** Copies of each Street card, in order from the front of the binder. */
+export const STREET_COPIES = 6;
+/** Pockets on one Street page (3×3). */
+export const STREET_PAGE_POCKETS = 9;
+
 /** Street: third-party 3×3 · 864 pockets · 48 double-sided sheets */
 export const STREET_SHEETS = 48;
 /** Vault: third-party 2×2 toploader · 144 pockets · 18 double-sided sheets */
@@ -44,23 +49,24 @@ export function listStreetBinderCards(cards) {
 }
 
 /**
- * 1-based Street page + top-row pocket (1–3) for a card column.
- * Each page holds 3 cards × playset rows (1/3, 2/3, 3/3).
+ * 1-based Street page + pocket (1–9) where this card's first copy sits.
+ * Six copies run left-to-right, top-to-bottom, then onto the next page.
  */
 export function streetPageForCard(cards, cardId) {
   const list = listStreetBinderCards(cards);
   const ei = list.findIndex((c) => c.id === cardId);
   if (ei < 0) return { page: 1, pocket: 1 };
-  const col = ei % 3;
+  const global = ei * STREET_COPIES;
   return {
-    page: Math.floor(ei / 3) + 1,
-    pocket: col + 1,
+    page: Math.floor(global / STREET_PAGE_POCKETS) + 1,
+    pocket: (global % STREET_PAGE_POCKETS) + 1,
   };
 }
 
 /** Last Street page that still has a card (rest = spare overflow). */
 export function streetLastFilledPage(cards) {
-  return Math.max(1, Math.ceil(listStreetBinderCards(cards).length / 3));
+  const pockets = listStreetBinderCards(cards).length * STREET_COPIES;
+  return Math.max(1, Math.ceil(pockets / STREET_PAGE_POCKETS));
 }
 
 /** Showcase Legends packed into Vault after MS01 Legends + street Iconics. */
@@ -242,7 +248,7 @@ export function binderLocationsForCard(cards, card) {
         page,
         pocket,
         role: 'street',
-        label: `Street · page ${page} · column ${pocket} · normal playset 1–3${
+        label: `Street · page ${page} · pocket ${pocket} · copies 1–${STREET_COPIES}${
           card.sheet != null && card.face ? ` · ${slotLabel(card)}` : ''
         }${card.has_bstamp || card.has_prstamp ? ' (stamped Nova Rare → Vault)' : ''}`,
       });
@@ -360,7 +366,8 @@ export function buildVaultFace(cards, sheet, face) {
 }
 
 /**
- * Street 3×3 — three MS01 cards across the top; rows below are copies 2/3 and 3/3.
+ * Street 3×3 — six copies of each MS01 card, in collector order from page 1.
+ * Reading order is left-to-right, top-to-bottom, then the next page.
  * Starts at 6th Street Recruits. Showcase Units / Iconic A / Mantis B → Vault.
  */
 export function buildStreetFace(cards, sheet, face) {
@@ -370,21 +377,21 @@ export function buildStreetFace(cards, sheet, face) {
 /** @param {number} page 1-based sequential Street page */
 export function buildStreetPage(cards, page) {
   const list = listStreetBinderCards(cards);
-  const start = (Math.max(1, Number(page) || 1) - 1) * 3;
+  const pageStart = (Math.max(1, Number(page) || 1) - 1) * STREET_PAGE_POCKETS;
   const pockets = [];
-  for (let row = 0; row < 3; row += 1) {
-    for (let col = 0; col < 3; col += 1) {
-      const card = list[start + col] || null;
-      pockets.push({
-        index: row * 3 + col + 1,
-        row: row + 1,
-        col: col + 1,
-        card,
-        kind: card ? 'copy' : null,
-        copyNeed: card ? row + 1 : null,
-        streetPlayset: Boolean(card),
-      });
-    }
+  for (let i = 0; i < STREET_PAGE_POCKETS; i += 1) {
+    const global = pageStart + i;
+    const card = list[Math.floor(global / STREET_COPIES)] || null;
+    const copyNeed = (global % STREET_COPIES) + 1;
+    pockets.push({
+      index: i + 1,
+      row: Math.floor(i / 3) + 1,
+      col: (i % 3) + 1,
+      card,
+      kind: card ? 'copy' : null,
+      copyNeed: card ? copyNeed : null,
+      streetPlayset: Boolean(card),
+    });
   }
   return pockets;
 }
@@ -409,7 +416,7 @@ export function streetZoneName(sheet, face = 'F', cards = []) {
   const typeLabel =
     types.length === 1 ? `${types[0]}s` : types.map((t) => `${t}s`).join(' / ');
   const bandLabel = bands.length ? ` · ${bands.join('/')}` : '';
-  return `MS01 ${typeLabel}${bandLabel} · playset columns`;
+  return `MS01 ${typeLabel}${bandLabel} · ×${STREET_COPIES}`;
 }
 
 export function vaultZoneName(sheet, face = 'F', cards = []) {
@@ -462,12 +469,12 @@ function pocketFilled(ownership, pocket) {
     };
   }
   if (pocket.kind === 'copy') {
-    // Street playset columns use regular copies only (Mantis B lives in Vault).
+    // Street pockets use regular copies only (Mantis B lives in Vault).
     if (pocket.streetPlayset) {
       const n = o.copies || 0;
       return {
         filled: n >= pocket.copyNeed,
-        complete: n >= 3,
+        complete: n >= STREET_COPIES,
         showIconicArt: false,
         isBstamp: false,
         isPrstamp: false,
@@ -606,7 +613,7 @@ export function renderBinder(root, state, handlers) {
                 p.kind === 'iconic'
                   ? 'A'
                   : p.kind === 'copy'
-                    ? `${p.copyNeed}/3${stampSuffix}`
+                    ? `${p.copyNeed}/${p.streetPlayset ? STREET_COPIES : 3}${stampSuffix}`
                     : p.kind === 'bstamp'
                       ? `Nova B ${p.copyNeed}/3`
                       : p.kind === 'prstamp'
@@ -652,7 +659,7 @@ export function renderBinder(root, state, handlers) {
       <p class="hint">${
         mode === 'vault'
           ? `Vault: Legends on pages 1–${legendFaces} (normal + Nova Rare B/W stamps), Iconic alts, showcase Legends, Mantis Nova B, Gorilla Arms Nova W, then showcase Units/promos through page ${lastFilled}. Pages ${lastFilled + 1}–${VAULT_PAGES} are spare overflow.`
-          : `Street: normal MS01 Units / Gear / Programs only (playset columns) through page ${lastFilled}. Stamped Nova Rares (Mantis B, Gorilla Arms W), Iconic alts, and showcase live in Vault.`
+          : `Street: six of each MS01 Unit / Gear / Program, in collector order from the front, through page ${lastFilled}. Stamped Nova Rares (Mantis B, Gorilla Arms W), Iconic alts, and showcase live in Vault.`
       }</p>    </section>
   `;
 
