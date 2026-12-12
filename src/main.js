@@ -174,7 +174,9 @@ const state = {
   modalCardId: null,
   modalPreferIconic: false,
   modalIconicSource: 'beta',
+  modalPrintSource: 'beta', // beta | retail — base printing shown in the detail popup
   artLightboxOpen: false,
+  artLightboxDetail: false,
   busy: false,
   sellerStock: {
     updatedAt: null,
@@ -202,7 +204,9 @@ function openCardModal(cardId, { preferIconic = false, iconicSource = 'beta' } =
   state.modalCardId = cardId;
   state.modalPreferIconic = Boolean(preferIconic);
   state.modalIconicSource = iconicSource === 'retail' ? 'retail' : 'beta';
+  state.modalPrintSource = iconicSource === 'retail' ? 'retail' : 'beta';
   state.artLightboxOpen = false;
+  state.artLightboxDetail = false;
   renderModal();
 }
 
@@ -3381,31 +3385,72 @@ function relatedPrintings(cards, card) {
     .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 }
 
+/** Which printing the detail popup is showing. */
+function selectedModalArt(arts) {
+  const wantRetail = state.modalPrintSource === 'retail';
+  if (state.modalPreferIconic) {
+    if (wantRetail && arts.retailIconic?.url) {
+      return { art: arts.retailIconic, key: 'retail_iconic', label: 'Retail Iconic AR' };
+    }
+    if (arts.betaIconic?.url || arts.iconic?.url) {
+      return {
+        art: arts.betaIconic || arts.iconic,
+        key: 'beta_iconic',
+        label: 'Beta Iconic Aβ',
+      };
+    }
+  }
+  if (wantRetail && arts.retail?.url) {
+    return { art: arts.retail, key: 'retail', label: 'Retail' };
+  }
+  return { art: arts.base, key: 'beta', label: arts.retail?.url ? 'Beta' : 'Base' };
+}
+
 /**
- * Clickable thumbs for this card's base / Iconic A plus other character printings.
+ * Clickable thumbs for Beta / Retail / Iconic printings plus other character cards.
  * Same-card art switches the hero image; other cards open their detail modal.
  */
-function htmlModalVariantStrip(card, arts, { showIconicArt, related, iconicSource }) {
+function htmlModalVariantStrip(card, arts, { selectedKey, related, iconicSource }) {
   const tiles = [];
   if (arts.base?.url) {
     tiles.push({
       kind: 'art',
-      art: 'base',
-      label: 'Base',
+      art: 'beta',
+      label: arts.retail?.url ? 'Beta' : 'Base',
       url: arts.base.url,
-      on: !showIconicArt,
-      title: `${card.name} · base`,
+      on: selectedKey === 'beta',
+      title: `${card.name} · Beta`,
     });
   }
-  if (card.has_iconic && arts.iconic?.url) {
-    const iconicLabel = iconicSource === 'retail' ? 'Retail Iconic AR' : 'Beta Iconic Aβ';
+  if (arts.retail?.url) {
     tiles.push({
       kind: 'art',
-      art: 'iconic',
-      label: iconicLabel,
-      url: arts.iconic.url,
-      on: showIconicArt,
-      title: `${card.name} · ${iconicLabel}`,
+      art: 'retail',
+      label: 'Retail',
+      url: arts.retail.url,
+      on: selectedKey === 'retail',
+      title: `${card.name} · Retail`,
+    });
+  }
+  if (card.has_iconic && (arts.betaIconic?.url || arts.iconic?.url)) {
+    const iconic = arts.betaIconic || arts.iconic;
+    tiles.push({
+      kind: 'art',
+      art: 'beta_iconic',
+      label: 'Aβ',
+      url: iconic.url,
+      on: selectedKey === 'beta_iconic',
+      title: `${card.name} · Beta Iconic Aβ`,
+    });
+  }
+  if (card.has_iconic && arts.retailIconic?.url) {
+    tiles.push({
+      kind: 'art',
+      art: 'retail_iconic',
+      label: 'AR',
+      url: arts.retailIconic.url,
+      on: selectedKey === 'retail_iconic',
+      title: `${card.name} · Retail Iconic AR`,
     });
   }
   for (const x of related) {
@@ -3474,9 +3519,8 @@ function renderModal() {
   const p = state.prices[c.id] || {};
   const iconicSource = state.modalIconicSource || 'beta';
   const arts = imagesForCard(c.id, { iconicSource });
-  const canIconic = Boolean(c.has_iconic && arts.iconic);
-  const showIconicArt = Boolean(canIconic && state.modalPreferIconic);
-  const art = showIconicArt ? arts.iconic : arts.base;
+  const selected = selectedModalArt(arts);
+  const art = selected.art;
   const artUrl = art?.urlHi || art?.url || '';
   const charLabel = c.name.split(':')[0].trim() || c.name;
   const tcgUrl = art?.productId
@@ -3489,7 +3533,7 @@ function renderModal() {
   const related = relatedPrintings(state.cards, c);
   const binderLocs = binderLocationsForCard(state.cards, c);
   const variantStrip = htmlModalVariantStrip(c, arts, {
-    showIconicArt,
+    selectedKey: selected.key,
     related,
     iconicSource,
   });
@@ -3524,8 +3568,8 @@ function renderModal() {
           <div class="modal-media">
             ${
               artUrl
-                ? `<button type="button" class="modal-art-zoom" id="zoom-modal-art" title="View larger" aria-label="View larger card art">
-                    <img class="modal-art" src="${artUrl}" alt="${escapeHtml(c.name)}${showIconicArt ? ' (Iconic)' : ''}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                ? `<button type="button" class="modal-art-zoom" id="zoom-modal-art" title="View larger" aria-label="View larger ${escapeHtml(selected.label)} card art">
+                    <img class="modal-art" src="${artUrl}" alt="${escapeHtml(c.name)} (${escapeHtml(selected.label)})" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                     <span class="modal-art-zoom-hint">Tap to enlarge</span>
                   </button>`
                 : ''
@@ -3533,7 +3577,7 @@ function renderModal() {
             ${variantStrip}
           </div>
           <div class="modal-body">
-            <p class="eyebrow">${escapeHtml(c.id)}${art?.tcgNumber ? ` · ${escapeHtml(art.tcgNumber)}` : ''}${showIconicArt ? ` · ${iconicSource === 'retail' ? 'Retail Iconic AR' : 'Beta Iconic Aβ'}` : art ? ' · base' : ''}</p>
+            <p class="eyebrow">${escapeHtml(c.id)}${art?.tcgNumber ? ` · ${escapeHtml(art.tcgNumber)}` : ''}${art ? ` · ${escapeHtml(selected.label)}` : ''}</p>
             <h3 id="modal-card-title">${escapeHtml(c.name)}</h3>
             <p class="muted">${c.type} · ${c.rarity}${c.eurodollars != null ? ` · E$${c.eurodollars}` : ''} · ${slotLabel(c)}</p>
             ${
@@ -3622,9 +3666,10 @@ function renderModal() {
     </div>
     ${
       state.artLightboxOpen && artUrl
-        ? `<div class="art-lightbox" id="art-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged card art">
+        ? `<div class="art-lightbox ${state.artLightboxDetail ? 'is-detail' : ''}" id="art-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged card art">
             <button type="button" class="art-lightbox-close" id="art-lightbox-close" aria-label="Close enlarged art">Close</button>
-            <img class="art-lightbox-img" src="${artUrl}" alt="${escapeHtml(c.name)}${showIconicArt ? ' (Iconic)' : ''}" decoding="async" referrerpolicy="no-referrer" />
+            <p class="art-lightbox-hint">${state.artLightboxDetail ? 'Click the card to fit the screen' : 'Click the card for a closer look'}</p>
+            <img class="art-lightbox-img ${state.artLightboxDetail ? 'is-detail' : ''}" id="art-lightbox-img" src="${artUrl}" alt="${escapeHtml(c.name)} (${escapeHtml(selected.label)})" decoding="async" referrerpolicy="no-referrer" />
           </div>`
         : ''
     }
@@ -3634,11 +3679,14 @@ function renderModal() {
     state.modalCardId = null;
     state.modalPreferIconic = false;
     state.modalIconicSource = 'beta';
+    state.modalPrintSource = 'beta';
     state.artLightboxOpen = false;
+    state.artLightboxDetail = false;
     renderModal();
   };
   const closeLightbox = () => {
     state.artLightboxOpen = false;
+    state.artLightboxDetail = false;
     renderModal();
   };
   document.querySelector('#modal-bg')?.addEventListener('click', (e) => {
@@ -3648,9 +3696,15 @@ function renderModal() {
   document.querySelector('#zoom-modal-art')?.addEventListener('click', (e) => {
     e.stopPropagation();
     state.artLightboxOpen = true;
+    state.artLightboxDetail = false;
     renderModal();
   });
   document.querySelector('#art-lightbox')?.addEventListener('click', (e) => {
+    if (e.target.id === 'art-lightbox-img') {
+      state.artLightboxDetail = !state.artLightboxDetail;
+      renderModal();
+      return;
+    }
     if (e.target.id === 'art-lightbox' || e.target.id === 'art-lightbox-close') {
       closeLightbox();
     }
@@ -3661,6 +3715,11 @@ function renderModal() {
     (e) => {
       if (e.key !== 'Escape') return;
       e.preventDefault();
+      if (state.artLightboxDetail) {
+        state.artLightboxDetail = false;
+        renderModal();
+        return;
+      }
       if (state.artLightboxOpen) closeLightbox();
       else close();
     },
@@ -3669,8 +3728,13 @@ function renderModal() {
   bindCopyControls(root, { prefix: 'mcopy' });
   document.querySelectorAll('[data-modal-art]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.modalPreferIconic = btn.dataset.modalArt === 'iconic';
+      const kind = btn.dataset.modalArt;
+      const iconic = kind === 'beta_iconic' || kind === 'retail_iconic' || kind === 'iconic';
+      state.modalPreferIconic = iconic;
+      state.modalPrintSource = kind === 'retail' || kind === 'retail_iconic' ? 'retail' : 'beta';
+      state.modalIconicSource = kind === 'retail_iconic' ? 'retail' : 'beta';
       state.artLightboxOpen = false;
+      state.artLightboxDetail = false;
       renderModal();
     });
   });

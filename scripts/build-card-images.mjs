@@ -241,6 +241,30 @@ async function mapRetailArtFromRipperdeck() {
     if (!res.ok) throw new Error(String(res.status));
     const rows = await res.json();
     const catalog = Array.isArray(rows) ? rows : [];
+    const retailBases = catalog.filter(
+      (r) =>
+        r.set_code === 'welcometonightcityretail' &&
+        !/^iconic_/i.test(r.rarity || '') &&
+        r.image_url,
+    );
+    const ms01ByNumber = new Map(
+      ms01.map((c) => [String(c.number || '').toLowerCase(), c]),
+    );
+    for (const row of retailBases) {
+      const card = ms01ByNumber.get(String(row.card_number || '').toLowerCase());
+      if (!card) continue;
+      images[card.id] = images[card.id] || {};
+      images[card.id].retail = {
+        url: row.image_url,
+        urlHi: row.image_url,
+        tcgNumber: row.card_number,
+        tcgName: row.name,
+        rarity: row.rarity,
+        setName: row.set_name || 'welcometonightcityretail',
+        source: 'ripperdeck',
+      };
+    }
+
     const retailIconics = catalog.filter(
       (r) =>
         r.set_code === 'welcometonightcityretail' &&
@@ -382,13 +406,17 @@ const missingNcb = ncb.filter((c) => !images[c.id]?.base);
 const missingNcs = ncs.filter((c) => !images[c.id]?.base);
 const iconicCount = Object.values(images).filter((v) => v.iconic).length;
 const retailIconicCount = Object.values(images).filter((v) => v.retailIconic).length;
+const retailBaseCount = ms01.filter((c) => images[c.id]?.retail).length;
+const missingRetail = ms01.filter((c) => !images[c.id]?.retail);
 
 console.log(
   JSON.stringify(
     {
       ms01Base: ms01.length - missingBase.length,
       iconic: iconicCount,
+      retailBase: retailBaseCount,
       retailIconic: retailIconicCount,
+      missingRetail: missingRetail.map((c) => c.id),
       showcase: showcase.length - missingShowcase.length,
       ncb: ncb.length - missingNcb.length,
       ncs: ncs.length - missingNcs.length,

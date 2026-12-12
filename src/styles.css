@@ -2598,17 +2598,46 @@ button.band-stat-link {
   cursor: zoom-out;
 }
 
+.art-lightbox-hint {
+  position: absolute;
+  top: 0.95rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cp-yellow);
+  pointer-events: none;
+}
+
+.art-lightbox.is-detail {
+  overflow: auto;
+  place-items: start center;
+  cursor: default;
+}
+
 .art-lightbox-img {
   display: block;
-  max-width: min(96vw, 720px);
-  max-height: min(92vh, 1000px);
+  max-width: min(96vw, 920px);
+  max-height: min(92vh, 1280px);
   width: auto;
   height: auto;
   object-fit: contain;
   border: 1px solid rgba(252, 238, 10, 0.35);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
-  cursor: default;
+  cursor: zoom-in;
   background: #0a0a0a;
+}
+
+.art-lightbox-img.is-detail {
+  max-width: none;
+  max-height: none;
+  width: min(1500px, 150vw);
+  height: auto;
+  cursor: zoom-out;
+  margin: 3.2rem auto 1.5rem;
 }
 
 .art-lightbox-close {

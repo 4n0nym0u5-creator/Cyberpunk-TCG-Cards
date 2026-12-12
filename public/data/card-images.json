@@ -7,6 +7,15 @@
       "tcgNumber": "B122",
       "tcgName": "Mox Inciters",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-122-21c05a79f7795a3ea433c5bdaef493844c5ac98758259c2aa422123e76f10e16.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-122-21c05a79f7795a3ea433c5bdaef493844c5ac98758259c2aa422123e76f10e16.webp",
+      "tcgNumber": "122",
+      "tcgName": "Mox Inciters",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-117": {
@@ -17,6 +26,15 @@
       "tcgNumber": "B117",
       "tcgName": "Lizzy Wizzy - Delicate Weapon",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-117-4b09cc00067bbd9737814b5b5636518ad2fab857e9c529505aed69cbbf78e3a9.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-117-4b09cc00067bbd9737814b5b5636518ad2fab857e9c529505aed69cbbf78e3a9.webp",
+      "tcgNumber": "117",
+      "tcgName": "Lizzy Wizzy - Delicate Weapon",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-053": {
@@ -27,6 +45,15 @@
       "tcgNumber": "B053",
       "tcgName": "Secondhand Bombus",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-053-330f622d862d5729b1730740ae5843fe96111f95993fd7807a907c986491d526.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-053-330f622d862d5729b1730740ae5843fe96111f95993fd7807a907c986491d526.webp",
+      "tcgNumber": "053",
+      "tcgName": "Secondhand Bombus",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-014": {
@@ -37,6 +64,15 @@
       "tcgNumber": "B014",
       "tcgName": "Meredith Stout - Stone Cold Corpo",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-014-fbf90c91b430f05c50a30406180890e43349b0c35ea123976aa6d800a2b9c4b0.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-014-fbf90c91b430f05c50a30406180890e43349b0c35ea123976aa6d800a2b9c4b0.webp",
+      "tcgNumber": "014",
+      "tcgName": "Meredith Stout - Stone Cold Corpo",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-134": {
@@ -47,6 +83,15 @@
       "tcgNumber": "B134",
       "tcgName": "Nocturne OP55 N1",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-70c7f11e-e41d-44f2-b5cd-e8568915d6ac-928e291e877b5609fadd2c3f475d06d03b516e82aa0c69ca46a13a992238da9d.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-70c7f11e-e41d-44f2-b5cd-e8568915d6ac-928e291e877b5609fadd2c3f475d06d03b516e82aa0c69ca46a13a992238da9d.webp",
+      "tcgNumber": "134",
+      "tcgName": "Nocturne OP55 N1",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-011": {
@@ -66,6 +111,15 @@
       "tcgName": "Johnny Silverhand - Never Stop Fighting (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-011-53837fd88622addc266c7ac361a25ff531a7855e045ef1b72f3d961a474e54b6.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-011-53837fd88622addc266c7ac361a25ff531a7855e045ef1b72f3d961a474e54b6.webp",
+      "tcgNumber": "011",
+      "tcgName": "Johnny Silverhand - Never Stop Fighting",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-41e87b8f-9d0a-4955-a9ec-d1f2fd49f532-9bcd406f0c8c76bb0878e5ff26340d1ba7264cb7567105e2f2fa456f86a945f9.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-41e87b8f-9d0a-4955-a9ec-d1f2fd49f532-9bcd406f0c8c76bb0878e5ff26340d1ba7264cb7567105e2f2fa456f86a945f9.webp",
@@ -84,6 +138,15 @@
       "tcgNumber": "B135",
       "tcgName": "Pyramid Song",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3b1d0570-bb8e-4ea5-9ec7-c698d9c9f94d-7764244436a6487d21f9ca9e76c14982210924249c11d0c79c36bdabd310dd45.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3b1d0570-bb8e-4ea5-9ec7-c698d9c9f94d-7764244436a6487d21f9ca9e76c14982210924249c11d0c79c36bdabd310dd45.webp",
+      "tcgNumber": "135",
+      "tcgName": "Pyramid Song",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-086": {
@@ -94,6 +157,15 @@
       "tcgNumber": "B086",
       "tcgName": "Pepe Najarro - Working Doubles",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-086-8bae333dd70cca45c6ace82f99ece50bc4623cf261912e127d1f18253925f5a9.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-086-8bae333dd70cca45c6ace82f99ece50bc4623cf261912e127d1f18253925f5a9.webp",
+      "tcgNumber": "086",
+      "tcgName": "Pepe Najarro - Working Doubles",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-064": {
@@ -104,6 +176,15 @@
       "tcgNumber": "B064",
       "tcgName": "Zetatech Faceplate",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-064-88026670e190165039cf92baf240ce485a4fe335a8b8a2fd47bc65163113ffce.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-064-88026670e190165039cf92baf240ce485a4fe335a8b8a2fd47bc65163113ffce.webp",
+      "tcgNumber": "064",
+      "tcgName": "Zetatech Faceplate",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-022": {
@@ -114,6 +195,15 @@
       "tcgNumber": "B022",
       "tcgName": "Yorinobu Arasaka - Steel Dragon",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-022-4ce701ceba2804285dd28495c5e7dfa71178156ef1544ddb823bda9c69bc2416.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-022-4ce701ceba2804285dd28495c5e7dfa71178156ef1544ddb823bda9c69bc2416.webp",
+      "tcgNumber": "022",
+      "tcgName": "Yorinobu Arasaka - Steel Dragon",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-098": {
@@ -124,6 +214,15 @@
       "tcgNumber": "B098",
       "tcgName": "(Don't Fear) The Reaper",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-e96d3167-5115-4c82-9b35-546cba0aaead-be264d092973dbed93e71172513a2334a2faea6d0f989e7b6dc367377eccf9c0.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-e96d3167-5115-4c82-9b35-546cba0aaead-be264d092973dbed93e71172513a2334a2faea6d0f989e7b6dc367377eccf9c0.webp",
+      "tcgNumber": "098",
+      "tcgName": "(Don't Fear) The Reaper",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-006": {
@@ -134,6 +233,15 @@
       "tcgNumber": "B006",
       "tcgName": "6th Street Recruits",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-006-008cd40ccaec7a3e1c046affe18ded966ecf5208051be9de9e8971dee67da552.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-006-008cd40ccaec7a3e1c046affe18ded966ecf5208051be9de9e8971dee67da552.webp",
+      "tcgNumber": "006",
+      "tcgName": "6th Street Recruits",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-101": {
@@ -144,6 +252,15 @@
       "tcgNumber": "B101",
       "tcgName": "Peace Offering",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8570122a-52aa-4a6b-8d72-4c8848df0f9b-5e16b554906b589845ff9d71181aa8907a1481d74670221e19b8bc3d2c02fbea.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8570122a-52aa-4a6b-8d72-4c8848df0f9b-5e16b554906b589845ff9d71181aa8907a1481d74670221e19b8bc3d2c02fbea.webp",
+      "tcgNumber": "101",
+      "tcgName": "Peace Offering",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-137": {
@@ -154,6 +271,15 @@
       "tcgNumber": "B137",
       "tcgName": "Three Mouths, One Desire",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-573a88e9-ac01-4402-8e3d-2420dc4ca949-7974b44acc8cfb2d107a8c18435662fa9b936b3baa8f5d588bd0800316bcae5b.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-573a88e9-ac01-4402-8e3d-2420dc4ca949-7974b44acc8cfb2d107a8c18435662fa9b936b3baa8f5d588bd0800316bcae5b.webp",
+      "tcgNumber": "137",
+      "tcgName": "Three Mouths, One Desire",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-138": {
@@ -173,6 +299,15 @@
       "tcgName": "Towerfall (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-15920617-a06f-4302-9dfb-c85d3470c7eb-3b5e6d963be7c9f5459858c8aa27795af331404884628907cce6f03be2e8fa77.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-15920617-a06f-4302-9dfb-c85d3470c7eb-3b5e6d963be7c9f5459858c8aa27795af331404884628907cce6f03be2e8fa77.webp",
+      "tcgNumber": "138",
+      "tcgName": "Towerfall",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-b4ff8d51-99e1-4d6f-b8b7-c98d59283400-ebeb33816f8fb187069a0c11fe0524e82dfa175021112481b21197f090a84b59.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-b4ff8d51-99e1-4d6f-b8b7-c98d59283400-ebeb33816f8fb187069a0c11fe0524e82dfa175021112481b21197f090a84b59.webp",
@@ -191,6 +326,15 @@
       "tcgNumber": "B123",
       "tcgName": "Placide - Voodoo Sentinel",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-123-b2937b8a7d153325ca6f9bf2a94d9bc4f4355d61feb4f754b0a7b2f9677b22a2.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-123-b2937b8a7d153325ca6f9bf2a94d9bc4f4355d61feb4f754b0a7b2f9677b22a2.webp",
+      "tcgNumber": "123",
+      "tcgName": "Placide - Voodoo Sentinel",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-093": {
@@ -210,6 +354,15 @@
       "tcgName": "Overwatch - Panam's Gift (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-093-5c0dd02cb208ac868db6809b3263049c8da7e0b82640a23c1bc06df4c9a0c4fc.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-093-5c0dd02cb208ac868db6809b3263049c8da7e0b82640a23c1bc06df4c9a0c4fc.webp",
+      "tcgNumber": "093",
+      "tcgName": "Overwatch - Panam's Gift",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-768ac843-133b-4c01-b4d9-c1bc9c28470d-a9622258741da562652ba2633c4733c22a465d888297f5aaca3d87bc63db091e.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-768ac843-133b-4c01-b4d9-c1bc9c28470d-a9622258741da562652ba2633c4733c22a465d888297f5aaca3d87bc63db091e.webp",
@@ -228,6 +381,15 @@
       "tcgNumber": "B048",
       "tcgName": "Jackie Welles - Ride or Die Choom",
       "rarity": "Epic"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-048-8cf3b4f6c95b88e5340d4714ed828822765bcad35bc127b7b7b8e81719f1daa5.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-048-8cf3b4f6c95b88e5340d4714ed828822765bcad35bc127b7b7b8e81719f1daa5.webp",
+      "tcgNumber": "048",
+      "tcgName": "Jackie Welles - Ride or Die Choom",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-139": {
@@ -238,6 +400,15 @@
       "tcgNumber": "B139",
       "tcgName": "Trust No One",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-70a2a18e-05c2-4a49-9236-e33b2c9819a5-c7c6d2fd005a3a50164fb9b3c2b64b2e89008eeea652b76c695abcaddcb8b4b7.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-70a2a18e-05c2-4a49-9236-e33b2c9819a5-c7c6d2fd005a3a50164fb9b3c2b64b2e89008eeea652b76c695abcaddcb8b4b7.webp",
+      "tcgNumber": "139",
+      "tcgName": "Trust No One",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-029": {
@@ -248,6 +419,15 @@
       "tcgNumber": "B029",
       "tcgName": "Bonnie and Clyde",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-029-281ab8e46b297cbb4bfac4319f2a5ebed625ca4d5efc239f90a33b9ecdd7f3b7.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-029-281ab8e46b297cbb4bfac4319f2a5ebed625ca4d5efc239f90a33b9ecdd7f3b7.webp",
+      "tcgNumber": "029",
+      "tcgName": "Bonnie and Clyde",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-100": {
@@ -258,6 +438,15 @@
       "tcgNumber": "B100",
       "tcgName": "Memory Relapse",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ef9f2959-de87-4a54-be45-5c9dcc507aba-3d18a49646a9be020019bfb11bcbb13d750014ea650414b0938daf96c5131fdd.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ef9f2959-de87-4a54-be45-5c9dcc507aba-3d18a49646a9be020019bfb11bcbb13d750014ea650414b0938daf96c5131fdd.webp",
+      "tcgNumber": "100",
+      "tcgName": "Memory Relapse",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-043": {
@@ -268,6 +457,15 @@
       "tcgNumber": "B043",
       "tcgName": "Augmented Negotiators",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-043-3eb60b79bbbefd6f35f18acc5cddaabe115f342216f67b682c5e92a99ea21d8f.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-043-3eb60b79bbbefd6f35f18acc5cddaabe115f342216f67b682c5e92a99ea21d8f.webp",
+      "tcgNumber": "043",
+      "tcgName": "Augmented Negotiators",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-131": {
@@ -278,6 +476,15 @@
       "tcgNumber": "B131",
       "tcgName": "Chrome Reverie",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-131-c3dd3e5e73c881fa53b47c0ae5160c8d16104aa071fb18266e7db024819b4f3a.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-131-c3dd3e5e73c881fa53b47c0ae5160c8d16104aa071fb18266e7db024819b4f3a.webp",
+      "tcgNumber": "131",
+      "tcgName": "Chrome Reverie",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-133": {
@@ -288,6 +495,15 @@
       "tcgNumber": "B133",
       "tcgName": "Les Elemens",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-14a0b813-d5e3-46e6-a001-aebbd3a95f11-7b93460322de0778b3c44f4234107e9c96aebba1f84debdabbe769bd0e24b3f6.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-14a0b813-d5e3-46e6-a001-aebbd3a95f11-7b93460322de0778b3c44f4234107e9c96aebba1f84debdabbe769bd0e24b3f6.webp",
+      "tcgNumber": "133",
+      "tcgName": "Les Élémens",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-102": {
@@ -298,6 +514,15 @@
       "tcgNumber": "B102",
       "tcgName": "Synapse Burnout",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-4277845b-1209-46df-8353-8fd36f56148a-a89dd82c0d4b76712261da4bbf21ab2f76b51018266cec46ea77b36fb1f28a50.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-4277845b-1209-46df-8353-8fd36f56148a-a89dd82c0d4b76712261da4bbf21ab2f76b51018266cec46ea77b36fb1f28a50.webp",
+      "tcgNumber": "102",
+      "tcgName": "Synapse Burnout",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-059": {
@@ -308,6 +533,15 @@
       "tcgNumber": "B059",
       "tcgName": "Adrenaline Converter",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-059-e9d74b3ae76cea60cdb48faea9fa9899862a9fc71539661e02a95848240ab9ec.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-059-e9d74b3ae76cea60cdb48faea9fa9899862a9fc71539661e02a95848240ab9ec.webp",
+      "tcgNumber": "059",
+      "tcgName": "Adrenaline Converter",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-025": {
@@ -318,6 +552,15 @@
       "tcgNumber": "B025",
       "tcgName": "Mantis Blades",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-025-6a0e07e766855b331e92ef68d3f766efa50254f6bc4b321f3deca8f043c31456.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-025-6a0e07e766855b331e92ef68d3f766efa50254f6bc4b321f3deca8f043c31456.webp",
+      "tcgNumber": "025",
+      "tcgName": "Mantis Blades",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-052": {
@@ -328,6 +571,15 @@
       "tcgNumber": "B052",
       "tcgName": "Rockn' Rockerboy",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-052-a416d7734ed33b5eb7b01dcf5e98bf29f26d09e8ef8c6e9277395abd007cdea0.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-052-a416d7734ed33b5eb7b01dcf5e98bf29f26d09e8ef8c6e9277395abd007cdea0.webp",
+      "tcgNumber": "052",
+      "tcgName": "Rockn' Rockerboy",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-026": {
@@ -338,6 +590,15 @@
       "tcgNumber": "B026",
       "tcgName": "Satori - Sword of Saburo",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-026-291832f42ed8c58ac1dfed9e6fe7869a26b3bb3713062518afc2a68371d016c4.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-026-291832f42ed8c58ac1dfed9e6fe7869a26b3bb3713062518afc2a68371d016c4.webp",
+      "tcgNumber": "026",
+      "tcgName": "Satori - Sword of Saburo",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-060": {
@@ -348,6 +609,15 @@
       "tcgNumber": "B060",
       "tcgName": "Gorilla Arms",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-060-1a786ce69db47be96401f3e3f59582f206c743cb8d837fcb6bcb8e8b4988d800.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-060-1a786ce69db47be96401f3e3f59582f206c743cb8d837fcb6bcb8e8b4988d800.webp",
+      "tcgNumber": "060",
+      "tcgName": "Gorilla Arms",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-063": {
@@ -367,6 +637,15 @@
       "tcgName": "The Relic - Experimental Biochip (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-063-fa91c11b9d41fa21d436a8a4db77bb9b11dd94f39fcd30fdf9d5571e4aba4f28.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-063-fa91c11b9d41fa21d436a8a4db77bb9b11dd94f39fcd30fdf9d5571e4aba4f28.webp",
+      "tcgNumber": "063",
+      "tcgName": "The Relic - Experimental Biochip",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-12ff7ae7-9d19-42ec-af5d-45ea0b720d41-138b39de1e3c404c79ad4ce488e8dfa21e5ed1187304ae99f2a4c1cf92498b39.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-12ff7ae7-9d19-42ec-af5d-45ea0b720d41-138b39de1e3c404c79ad4ce488e8dfa21e5ed1187304ae99f2a4c1cf92498b39.webp",
@@ -385,6 +664,15 @@
       "tcgNumber": "B068",
       "tcgName": "Live with the Aftermath",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-068-e2d92b29d522c6f7b10ccf03bc86aa6c45c9e945378591c087c39069bbcdea63.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-068-e2d92b29d522c6f7b10ccf03bc86aa6c45c9e945378591c087c39069bbcdea63.webp",
+      "tcgNumber": "068",
+      "tcgName": "Live with the Aftermath",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-106": {
@@ -403,6 +691,15 @@
       "tcgNumber": "B155",
       "tcgName": "Alt Cunningham - Soulkiller Architect (ILegend)",
       "rarity": "Iconic Legend"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-106-0758b167ba2905177d716aa64d6f9141c2aa132b14f562ce6fe56a9d8e6425e5.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-106-0758b167ba2905177d716aa64d6f9141c2aa132b14f562ce6fe56a9d8e6425e5.webp",
+      "tcgNumber": "106",
+      "tcgName": "Alt Cunningham - Soulkiller Architect",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-1d4ce13a-20de-4f4f-8145-0c8e9892f52c-cf7d33fe9dc6328419bbfe04730e89622848f2ce1e6edd2fe20dff0a627d30f7.webp",
@@ -431,6 +728,15 @@
       "tcgName": "Judy Alvarez - Braindance Maestro (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8d0ad645-ac9a-4ecb-93d0-4c2061a4c477-0ad677c937b09a2b51cdf921e638cbfe99e17c0ae933c08666a13f7a5cdb1500.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8d0ad645-ac9a-4ecb-93d0-4c2061a4c477-0ad677c937b09a2b51cdf921e638cbfe99e17c0ae933c08666a13f7a5cdb1500.webp",
+      "tcgNumber": "108",
+      "tcgName": "Judy Álvarez - Braindance Maestro",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9c8b2cab-c07e-44e7-bcfd-277100688d17-de09deadcdaf7c94aa14a65d36655fb61b3bbde87da911a38e16617cfb199f4e.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9c8b2cab-c07e-44e7-bcfd-277100688d17-de09deadcdaf7c94aa14a65d36655fb61b3bbde87da911a38e16617cfb199f4e.webp",
@@ -449,6 +755,15 @@
       "tcgNumber": "B020",
       "tcgName": "V - Roamer of the Badlands",
       "rarity": "Epic"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-020-2188430f93841be5bce26aa52c552aeaf0fa29118380831ff8c908d73d16ba18.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-020-2188430f93841be5bce26aa52c552aeaf0fa29118380831ff8c908d73d16ba18.webp",
+      "tcgNumber": "020",
+      "tcgName": "V - Roamer of the Badlands",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-118": {
@@ -459,6 +774,15 @@
       "tcgNumber": "B118",
       "tcgName": "Maman Brigitte - Spirit of Death",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-118-550422df6c73c0bb683d9158582f2101cc59ae91ba2eafb1361e78d4a398f84b.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-118-550422df6c73c0bb683d9158582f2101cc59ae91ba2eafb1361e78d4a398f84b.webp",
+      "tcgNumber": "118",
+      "tcgName": "Maman Brigitte - Spirit of Death",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-085": {
@@ -478,6 +802,15 @@
       "tcgName": "Panam Palmer - Strength Through Family (ISecret)",
       "rarity": "Iconic Secret"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9231f9ff-1ba5-4c4f-bd78-70e0780b58e5-4e375fbe4b8bcac7827f36686f355744f8a924ab4c442238386e75bf5a90bfd8.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9231f9ff-1ba5-4c4f-bd78-70e0780b58e5-4e375fbe4b8bcac7827f36686f355744f8a924ab4c442238386e75bf5a90bfd8.webp",
+      "tcgNumber": "085",
+      "tcgName": "Panam Palmer - Strength Through Family",
+      "rarity": "secret",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5632d773-b6c8-402d-a162-364767d3d21e-95e808a102143f90e4284f293a32788648d38ae5d0cfac1e4e5088f341e1c551.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5632d773-b6c8-402d-a162-364767d3d21e-95e808a102143f90e4284f293a32788648d38ae5d0cfac1e4e5088f341e1c551.webp",
@@ -496,6 +829,15 @@
       "tcgNumber": "B030",
       "tcgName": "Carnage at the Colosseum",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-030-b6ef9d755a2f338c9092d8fed3d19ec5891004c0565bc8571aca23e39a0fb8e2.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-030-b6ef9d755a2f338c9092d8fed3d19ec5891004c0565bc8571aca23e39a0fb8e2.webp",
+      "tcgNumber": "030",
+      "tcgName": "Carnage at the Colosseum",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-066": {
@@ -506,6 +848,15 @@
       "tcgNumber": "B066",
       "tcgName": "Bootleg Black Sapphire Show",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-066-b2f3140399fa41bcf920bb576b6689c84a39218ab4706184b3531aae396592fd.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-066-b2f3140399fa41bcf920bb576b6689c84a39218ab4706184b3531aae396592fd.webp",
+      "tcgNumber": "066",
+      "tcgName": "Bootleg Black Sapphire Show",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-031": {
@@ -516,6 +867,15 @@
       "tcgNumber": "B031",
       "tcgName": "Detonate",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-031-93b40ec24fee0bc7c857c7c82330f79f154e5f5413c03ecc3028bed0e55dea58.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-031-93b40ec24fee0bc7c857c7c82330f79f154e5f5413c03ecc3028bed0e55dea58.webp",
+      "tcgNumber": "031",
+      "tcgName": "Detonate",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-072": {
@@ -534,6 +894,15 @@
       "tcgNumber": "B151",
       "tcgName": "Hanako Arasaka - Daughter of the Emperor (ILegend)",
       "rarity": "Iconic Legend"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-072-5e7834d575597758f6a2b75c4b1e92d739282098883a840ad4b3378b5ec98b1a.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-072-5e7834d575597758f6a2b75c4b1e92d739282098883a840ad4b3378b5ec98b1a.webp",
+      "tcgNumber": "072",
+      "tcgName": "Hanako Arasaka - Daughter of the Emperor",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-79307857-811d-4436-b1d9-1190d9376ea0-fdbd8aeda20757c6548b46e989481cfbe76dcb01b2fd28fed20ac8c63df60827.webp",
@@ -562,6 +931,15 @@
       "tcgName": "Hanako Arasaka - In a Gilded Cage (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-046-799ef5247ce8fbd103476757add820855a00b537962569665c8d3af4127f07e2.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-046-799ef5247ce8fbd103476757add820855a00b537962569665c8d3af4127f07e2.webp",
+      "tcgNumber": "046",
+      "tcgName": "Hanako Arasaka - In a Gilded Cage",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-1a13a5a8-c1d4-4d36-88be-7a6e3cb78c90-28910282e557fb4dec785738567d73d533d85514f3bd5e160084c71f670291c1.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-1a13a5a8-c1d4-4d36-88be-7a6e3cb78c90-28910282e557fb4dec785738567d73d533d85514f3bd5e160084c71f670291c1.webp",
@@ -580,6 +958,15 @@
       "tcgNumber": "B094",
       "tcgName": "Riot Shield",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ce570725-0de7-438a-a9c8-33074a7180ba-bd9bb684889fa76ce4e597a1468fb24da57a8223741933fd9a0a00cef4afd01a.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ce570725-0de7-438a-a9c8-33074a7180ba-bd9bb684889fa76ce4e597a1468fb24da57a8223741933fd9a0a00cef4afd01a.webp",
+      "tcgNumber": "094",
+      "tcgName": "Riot Shield",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-035": {
@@ -590,6 +977,15 @@
       "tcgNumber": "B035",
       "tcgName": "Shattered Memories",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-035-d7635220903294c7c35a6cca1a74d918aaba2c8a8bab78c588d4f3429a82febe.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-035-d7635220903294c7c35a6cca1a74d918aaba2c8a8bab78c588d4f3429a82febe.webp",
+      "tcgNumber": "035",
+      "tcgName": "Shattered Memories",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-007": {
@@ -600,6 +996,15 @@
       "tcgNumber": "B007",
       "tcgName": "Animals Wrecker",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-007-09925df4901027ee54e7671c8c17701dc8e6bae204760519b444e431243785ff.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-007-09925df4901027ee54e7671c8c17701dc8e6bae204760519b444e431243785ff.webp",
+      "tcgNumber": "007",
+      "tcgName": "Animals Wrecker",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-041": {
@@ -619,6 +1024,15 @@
       "tcgName": "Adam Smasher - Metal Over Meat (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-041-48aa00ef7ce5335d20ec9d3464dbdb8f2691aac769cfa5741ca307d9ad96230f.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-041-48aa00ef7ce5335d20ec9d3464dbdb8f2691aac769cfa5741ca307d9ad96230f.webp",
+      "tcgNumber": "041",
+      "tcgName": "Adam Smasher - Metal Over Meat",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-726b13d2-0d74-42db-a5e9-b8b852224a16-01f0425fcdfb91d51e9c227c36da59464edc1b31a7976f341de4afc7686ea3e6.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-726b13d2-0d74-42db-a5e9-b8b852224a16-01f0425fcdfb91d51e9c227c36da59464edc1b31a7976f341de4afc7686ea3e6.webp",
@@ -637,6 +1051,15 @@
       "tcgNumber": "B034",
       "tcgName": "Over the Edge",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-034-cb769ffd9e7c16443d534ffc03b825bd701cfe606d19fa9f21be7569dea99e34.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-034-cb769ffd9e7c16443d534ffc03b825bd701cfe606d19fa9f21be7569dea99e34.webp",
+      "tcgNumber": "034",
+      "tcgName": "Over the Edge",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-126": {
@@ -656,6 +1079,15 @@
       "tcgName": "Rogue Amendiares - Queen of the Afterlife (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3193a6bd-3e99-4501-9c5c-8d5ea32c779c-a125064f871beffd36c0b504bc999a6766e0074136936918ba920c0889c77874.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3193a6bd-3e99-4501-9c5c-8d5ea32c779c-a125064f871beffd36c0b504bc999a6766e0074136936918ba920c0889c77874.webp",
+      "tcgNumber": "126",
+      "tcgName": "Rogue Amendiares - Queen of the Afterlife",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9f251692-ea15-45d9-8fa3-5833453502c6-633cb1b41b53ec1bc3c2899d842f8192aa7709dfb2a6dcf9af83472ce527a1ee.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-9f251692-ea15-45d9-8fa3-5833453502c6-633cb1b41b53ec1bc3c2899d842f8192aa7709dfb2a6dcf9af83472ce527a1ee.webp",
@@ -674,6 +1106,15 @@
       "tcgNumber": "B103",
       "tcgName": "Take Control",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-103-f485158e507b7914f2add2da6dd6f03ff04e3be1d35ea8d4530a94072593a575.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-103-f485158e507b7914f2add2da6dd6f03ff04e3be1d35ea8d4530a94072593a575.webp",
+      "tcgNumber": "103",
+      "tcgName": "Take Control",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-119": {
@@ -684,6 +1125,15 @@
       "tcgNumber": "B119",
       "tcgName": "Misty Olszewski - Mender of Broken Spirits",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-119-8614a4fce3e6f8b152d72506c9f46976ca8750effdb1cd04412d04b90e2ac402.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-119-8614a4fce3e6f8b152d72506c9f46976ca8750effdb1cd04412d04b90e2ac402.webp",
+      "tcgNumber": "119",
+      "tcgName": "Misty Olszewski - Mender of Broken Spirits",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-116": {
@@ -703,6 +1153,15 @@
       "tcgName": "Judy Alvarez - Nothing to Doubt (ISecret)",
       "rarity": "Iconic Secret"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-dcfe8370-9abf-4395-b50b-efea505609ba-e1cbaf4ef61a50cfdb88db9d68a44af5936d65eff6890999f22ea20821364808.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-dcfe8370-9abf-4395-b50b-efea505609ba-e1cbaf4ef61a50cfdb88db9d68a44af5936d65eff6890999f22ea20821364808.webp",
+      "tcgNumber": "116",
+      "tcgName": "Judy Álvarez - Nothing to Doubt",
+      "rarity": "secret",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-fe26a4ff-1076-4371-8ab5-3f31d0319a3f-8509946df15a2717c1d176dbdd7ce8add116dff349e0173d0f0304e14a481040.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-fe26a4ff-1076-4371-8ab5-3f31d0319a3f-8509946df15a2717c1d176dbdd7ce8add116dff349e0173d0f0304e14a481040.webp",
@@ -721,6 +1180,15 @@
       "tcgNumber": "B124",
       "tcgName": "Psycho Squad",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-124-61fbdd94e8df902f7b8bb29adc2c9e83781acaf9b3973a7d81f5bd72e5d3208c.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-124-61fbdd94e8df902f7b8bb29adc2c9e83781acaf9b3973a7d81f5bd72e5d3208c.webp",
+      "tcgNumber": "124",
+      "tcgName": "Psycho Squad",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-042": {
@@ -740,6 +1208,15 @@
       "tcgName": "Alt Cunningham - Mother of Daemons (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-042-4364d72e60240c641947ca5efdb12a6664d2004c7ade2ae55c29936d3313300c.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-042-4364d72e60240c641947ca5efdb12a6664d2004c7ade2ae55c29936d3313300c.webp",
+      "tcgNumber": "042",
+      "tcgName": "Alt Cunningham - Mother of Daemons",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-7b20d318-5d0c-41fd-8a50-2b53b944e9bc-ac103774a36073d289fc5d7c60d9cc9585a71d53152149d372db20f614ed394c.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-7b20d318-5d0c-41fd-8a50-2b53b944e9bc-ac103774a36073d289fc5d7c60d9cc9585a71d53152149d372db20f614ed394c.webp",
@@ -758,6 +1235,15 @@
       "tcgNumber": "B070",
       "tcgName": "The Heist",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-070-5fe6d06313404189fd422855b277a515c8d49fb8af2771ac830dfb1d03b71004.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-070-5fe6d06313404189fd422855b277a515c8d49fb8af2771ac830dfb1d03b71004.webp",
+      "tcgNumber": "070",
+      "tcgName": "The Heist",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-115": {
@@ -768,6 +1254,15 @@
       "tcgNumber": "B115",
       "tcgName": "Jacked-In Voodoo Boy",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8e2f2d0c-0e92-4744-a510-a9c7ac371d81-fed0a695607da58b4c48db9b694b9d4694dd83b06ad60e82e9334b6515c8faed.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8e2f2d0c-0e92-4744-a510-a9c7ac371d81-fed0a695607da58b4c48db9b694b9d4694dd83b06ad60e82e9334b6515c8faed.webp",
+      "tcgNumber": "115",
+      "tcgName": "Jacked-In Voodoo Boy",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-091": {
@@ -778,6 +1273,15 @@
       "tcgNumber": "B091",
       "tcgName": "Valentino Street Racer",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-091-feec233c020904704dcde3b04ccb4a1fa6d17db2c228f5e845237e92489086d8.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-091-feec233c020904704dcde3b04ccb4a1fa6d17db2c228f5e845237e92489086d8.webp",
+      "tcgNumber": "091",
+      "tcgName": "Valentino Street Racer",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-001": {
@@ -797,6 +1301,15 @@
       "tcgName": "Adam Smasher - Ender of Legends (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-001-557393b5a85f265ed7579dcedc167b0f51e30c8fdad1a8821281ee427d1d4c81.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-001-557393b5a85f265ed7579dcedc167b0f51e30c8fdad1a8821281ee427d1d4c81.webp",
+      "tcgNumber": "001",
+      "tcgName": "Adam Smasher - Ender of Legends",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-828f575e-012d-4287-8b35-b0d8e5a4464c-f71129fcef0e589043667b0498dc2c7f8e33cd3c58583911feacf992d18d5f86.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-828f575e-012d-4287-8b35-b0d8e5a4464c-f71129fcef0e589043667b0498dc2c7f8e33cd3c58583911feacf992d18d5f86.webp",
@@ -815,6 +1328,15 @@
       "tcgNumber": "B057",
       "tcgName": "Viktor Vektor - Drop Your Illusions",
       "rarity": "Epic"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-057-24991bd3305b873e57355000605e6571d47fd6c3da8fdac3f5c75936c6779e31.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-057-24991bd3305b873e57355000605e6571d47fd6c3da8fdac3f5c75936c6779e31.webp",
+      "tcgNumber": "057",
+      "tcgName": "Viktor Vektor - Drop Your Illusions",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-033": {
@@ -825,6 +1347,15 @@
       "tcgNumber": "B033",
       "tcgName": "Industrial Assembly",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-033-3a12515bfac996b0477121d7ced29d647426100adf8ebab25ca7a99c710aeb43.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-033-3a12515bfac996b0477121d7ced29d647426100adf8ebab25ca7a99c710aeb43.webp",
+      "tcgNumber": "033",
+      "tcgName": "Industrial Assembly",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-088": {
@@ -844,6 +1375,15 @@
       "tcgName": "Sandayu Oda - Hanako's Guardian (IO)",
       "rarity": "Iconic Other"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-088-687e55238f128c659198e2ae0143f6e71fa9730243909f385810f8d988c4fbdb.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-088-687e55238f128c659198e2ae0143f6e71fa9730243909f385810f8d988c4fbdb.webp",
+      "tcgNumber": "088",
+      "tcgName": "Sandayu Oda - Hanako's Guardian",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-6ceb8ace-8b73-4b12-ba75-ee867b936e5c-36a6d31bbd82c6f5e681f78268dbb51462d0c2f66c34e0409f334df722be6a48.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-6ceb8ace-8b73-4b12-ba75-ee867b936e5c-36a6d31bbd82c6f5e681f78268dbb51462d0c2f66c34e0409f334df722be6a48.webp",
@@ -862,6 +1402,15 @@
       "tcgNumber": "B027",
       "tcgName": "All is Lost",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-027-62977a269ac2a8a46028160fd1eb6d37929ecefbde119d295d14c22f1837aad6.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-027-62977a269ac2a8a46028160fd1eb6d37929ecefbde119d295d14c22f1837aad6.webp",
+      "tcgNumber": "027",
+      "tcgName": "All is Lost",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-132": {
@@ -872,6 +1421,15 @@
       "tcgNumber": "B132",
       "tcgName": "Floor It",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-132-2cdcff3f8c986afccc3348bace6725853a56e7f7073bdeba6ab114439718d9bb.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-132-2cdcff3f8c986afccc3348bace6725853a56e7f7073bdeba6ab114439718d9bb.webp",
+      "tcgNumber": "132",
+      "tcgName": "Floor It",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-125": {
@@ -882,6 +1440,15 @@
       "tcgNumber": "B125",
       "tcgName": "Rita Wheeler - No Stupid Questions",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5d795b32-9ad8-4c94-abd4-d01e389db389-ce7130a0586b1f4c4b4090d4efadebd7e85a33dbc23cdbad98976b32366c2f80.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5d795b32-9ad8-4c94-abd4-d01e389db389-ce7130a0586b1f4c4b4090d4efadebd7e85a33dbc23cdbad98976b32366c2f80.webp",
+      "tcgNumber": "125",
+      "tcgName": "Rita Wheeler - No Stupid Questions",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-062": {
@@ -892,6 +1459,15 @@
       "tcgNumber": "B062",
       "tcgName": "Mandibular Upgrade",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-062-4738ec9ef7a3dc7eeeb8ac819d49c54550ce3b957bedd9d64f0698abc39038a2.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-062-4738ec9ef7a3dc7eeeb8ac819d49c54550ce3b957bedd9d64f0698abc39038a2.webp",
+      "tcgNumber": "062",
+      "tcgName": "Mandibular Upgrade",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-069": {
@@ -902,6 +1478,15 @@
       "tcgNumber": "B069",
       "tcgName": "Safety Override",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-069-dfcd7c6360db58a03d7bc54e89c45a55fcb25defb9eecf4303257996ccaccf51.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-069-dfcd7c6360db58a03d7bc54e89c45a55fcb25defb9eecf4303257996ccaccf51.webp",
+      "tcgNumber": "069",
+      "tcgName": "Safety Override",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-039": {
@@ -921,6 +1506,15 @@
       "tcgName": "River Ward - Detective on the Hunt (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-039-221ac17b55a54a5ac10d60dc4b8c8c5d5f9c4437fb2f96e3a8086e78efd2a8d8.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-039-221ac17b55a54a5ac10d60dc4b8c8c5d5f9c4437fb2f96e3a8086e78efd2a8d8.webp",
+      "tcgNumber": "039",
+      "tcgName": "River Ward - Detective on the Hunt",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ef33c0b9-0e13-438e-952b-5d834485b0aa-e044bbc65500ca56796f7e9fe4006a74c22e1eaf4b0cf4d839356f1fc75bf883.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ef33c0b9-0e13-438e-952b-5d834485b0aa-e044bbc65500ca56796f7e9fe4006a74c22e1eaf4b0cf4d839356f1fc75bf883.webp",
@@ -939,6 +1533,15 @@
       "tcgNumber": "B056",
       "tcgName": "Trauma Team Operatives",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-056-c37ff430f8cda5779261d127d2db23a160b948d6ef489da869dad7771d029282.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-056-c37ff430f8cda5779261d127d2db23a160b948d6ef489da869dad7771d029282.webp",
+      "tcgNumber": "056",
+      "tcgName": "Trauma Team Operatives",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-120": {
@@ -949,6 +1552,15 @@
       "tcgNumber": "B120",
       "tcgName": "Modded Kusanagi",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-120-e17c013c6cdbe85d11fa9c8060b53210da717f249c3ca484ec443a39c0ad5892.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-120-e17c013c6cdbe85d11fa9c8060b53210da717f249c3ca484ec443a39c0ad5892.webp",
+      "tcgNumber": "120",
+      "tcgName": "Modded Kusanagi",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-107": {
@@ -967,6 +1579,15 @@
       "tcgNumber": "B156",
       "tcgName": "Evelyn Parker - Beautiful Enigma (ILegend)",
       "rarity": "Iconic Legend"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-107-a8942dc5aeb5ccc5c6b085cd4bb580694fd34b92b8e645f5cf68988fd650d76a.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-107-a8942dc5aeb5ccc5c6b085cd4bb580694fd34b92b8e645f5cf68988fd650d76a.webp",
+      "tcgNumber": "107",
+      "tcgName": "Evelyn Parker - Beautiful Enigma",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-56628f3e-fb9d-4e9f-a525-360b08118cfd-1ba5abdb482b627dfbb39c41f45fb377c9a3807e1be378b3c7515c366c736667.webp",
@@ -995,6 +1616,15 @@
       "tcgName": "V - Streetkid (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c2d0e2a7-470f-4498-b6d5-5df1e3ecc3ef-37314d24cdd388d6bbaa9552cee81d206765e416f1c0a5cc54edb472bd5dd213.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c2d0e2a7-470f-4498-b6d5-5df1e3ecc3ef-37314d24cdd388d6bbaa9552cee81d206765e416f1c0a5cc54edb472bd5dd213.webp",
+      "tcgNumber": "005b",
+      "tcgName": "V - Streetkid",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-837d354a-a1c8-4df0-b4ac-4db43730187a-20e92fed4aaa974fe458c0380cfc085672e2c98029129920dcbbd66f7c864013.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-837d354a-a1c8-4df0-b4ac-4db43730187a-20e92fed4aaa974fe458c0380cfc085672e2c98029129920dcbbd66f7c864013.webp",
@@ -1013,6 +1643,15 @@
       "tcgNumber": "B050",
       "tcgName": "MaxTac Suppression Team",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-050-1e9c35739351786c5efe65de5bd2591d0752ab2040d2d3be67ec858b2e8f1609.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-050-1e9c35739351786c5efe65de5bd2591d0752ab2040d2d3be67ec858b2e8f1609.webp",
+      "tcgNumber": "050",
+      "tcgName": "MaxTac Suppression Team",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-099": {
@@ -1023,6 +1662,15 @@
       "tcgNumber": "B099",
       "tcgName": "Fool on the Hill",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-7751b719-978b-44b1-a82f-b2881d3a416e-fa1078e0d94cba7420fc44041fdfbbca47d0cb68058005ca0e49804ccb5fecd1.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-7751b719-978b-44b1-a82f-b2881d3a416e-fa1078e0d94cba7420fc44041fdfbbca47d0cb68058005ca0e49804ccb5fecd1.webp",
+      "tcgNumber": "099",
+      "tcgName": "Fool on the Hill",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-075": {
@@ -1042,6 +1690,15 @@
       "tcgName": "Panam Palmer - Nomad Cavalry (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-075-cd95d6cdbdbb32ed6d797d21a045e7bd7e1ff69ed2147798b177ff8c7252d528.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-075-cd95d6cdbdbb32ed6d797d21a045e7bd7e1ff69ed2147798b177ff8c7252d528.webp",
+      "tcgNumber": "075",
+      "tcgName": "Panam Palmer - Nomad Cavalry",
+      "rarity": "epic",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-4337408e-5b98-4860-88f1-5d8ce63cf136-ff44c7e86fb35c9ada5a6310d70aab6a8b0662770746641989f35b06d1712e3f.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-4337408e-5b98-4860-88f1-5d8ce63cf136-ff44c7e86fb35c9ada5a6310d70aab6a8b0662770746641989f35b06d1712e3f.webp",
@@ -1060,6 +1717,15 @@
       "tcgNumber": "B058",
       "tcgName": "Viktor Vektor - You Might Feel a Little Pinch",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-058-751e94f07b8fdf72d74fabbd04f3d03893ccafb5727e3dd18ae2d6dc38dc36e8.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-058-751e94f07b8fdf72d74fabbd04f3d03893ccafb5727e3dd18ae2d6dc38dc36e8.webp",
+      "tcgNumber": "058",
+      "tcgName": "Viktor Vektor - You Might Feel a Little Pinch",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-083": {
@@ -1070,6 +1736,15 @@
       "tcgNumber": "B083",
       "tcgName": "Nadia - Fighting Through Grief",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-083-cf7d4afdaf80d39aaf2e9cea138d604b4f6e9221901e9a41df8d59202a9e26d5.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-083-cf7d4afdaf80d39aaf2e9cea138d604b4f6e9221901e9a41df8d59202a9e26d5.webp",
+      "tcgNumber": "083",
+      "tcgName": "Nadia - Fighting Through Grief",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-054": {
@@ -1080,6 +1755,15 @@
       "tcgNumber": "B054",
       "tcgName": "Sketchy Ripper",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-054-9476ca11e85ad01513857537d9e21682ee251a22ae96979bb26d9d647768dd72.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-054-9476ca11e85ad01513857537d9e21682ee251a22ae96979bb26d9d647768dd72.webp",
+      "tcgNumber": "054",
+      "tcgName": "Sketchy Ripper",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-111": {
@@ -1090,6 +1774,15 @@
       "tcgNumber": "B111",
       "tcgName": "Delamain - Rideshare AI",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c7eba3a0-63cb-4311-988e-d487a7c0841a-8c03d08aeeb674d929445f2a184188e8b497c6e9f54af718a3c45fc382904287.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c7eba3a0-63cb-4311-988e-d487a7c0841a-8c03d08aeeb674d929445f2a184188e8b497c6e9f54af718a3c45fc382904287.webp",
+      "tcgNumber": "111",
+      "tcgName": "Delamain - Rideshare AI",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-129": {
@@ -1100,6 +1793,15 @@
       "tcgNumber": "B129",
       "tcgName": "NetWatch Netdriver",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-07f119d6-8fb2-4b23-9862-818a7e941010-0c61ab83d7314139812eb87319fa30ce6630a84f07d32ce199560a905d1f55aa.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-07f119d6-8fb2-4b23-9862-818a7e941010-0c61ab83d7314139812eb87319fa30ce6630a84f07d32ce199560a905d1f55aa.webp",
+      "tcgNumber": "129",
+      "tcgName": "NetWatch Netdriver",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-089": {
@@ -1110,6 +1812,15 @@
       "tcgNumber": "B089",
       "tcgName": "Saul Bright - Stormrider",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-089-1ef1a485c3af584544369b29fb8876ddc3a5f208714c3086621a88c59b7b8052.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-089-1ef1a485c3af584544369b29fb8876ddc3a5f208714c3086621a88c59b7b8052.webp",
+      "tcgNumber": "089",
+      "tcgName": "Saul Bright - Stormrider",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-038": {
@@ -1129,6 +1840,15 @@
       "tcgName": "Muamar Reyes - El Capitan (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-038-ee18cec3d73cb66e967d80a057c85f34485375d62d5eded34d360f660f99ba89.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-038-ee18cec3d73cb66e967d80a057c85f34485375d62d5eded34d360f660f99ba89.webp",
+      "tcgNumber": "038",
+      "tcgName": "Muamar Reyes - El Capitán",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c3dd649e-92ce-4cc1-8c14-63dda16f5fc1-64996bcdb3f62e63d972ddd28df7780bee92736379f458f7c576f70a30d4b4a6.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c3dd649e-92ce-4cc1-8c14-63dda16f5fc1-64996bcdb3f62e63d972ddd28df7780bee92736379f458f7c576f70a30d4b4a6.webp",
@@ -1147,6 +1867,15 @@
       "tcgNumber": "B028",
       "tcgName": "Appetite for Destruction",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-028-b249a6f9b3159aadb2d9471ef9f196aa6f02ebaf6d2572121da39934284eed82.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-028-b249a6f9b3159aadb2d9471ef9f196aa6f02ebaf6d2572121da39934284eed82.webp",
+      "tcgNumber": "028",
+      "tcgName": "Appetite for Destruction",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-002": {
@@ -1165,6 +1894,15 @@
       "tcgNumber": "B142",
       "tcgName": "Dexter DeShawn - Off the Grid (ILegend)",
       "rarity": "Iconic Legend"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-002-23c309c6f192e478b8eac24eef96cb5560ac5704a75fa9cfd8e63e384261874b.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-002-23c309c6f192e478b8eac24eef96cb5560ac5704a75fa9cfd8e63e384261874b.webp",
+      "tcgNumber": "002",
+      "tcgName": "Dexter DeShawn - Off the Grid",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3723dc4c-52e1-4091-80c6-38c4175f7145-1276969ee2bb3045f14a4df442d0b733c58a7de1b4312ecbbddcad25533482b0.webp",
@@ -1193,6 +1931,15 @@
       "tcgName": "Padre - Man of the Cross (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c7f0583f-2493-4e1f-9967-977bc0c6fa15-d384b6ea0772adaa876f74718c377781e94933e9bf8971ccd0bac893875ea469.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-c7f0583f-2493-4e1f-9967-977bc0c6fa15-d384b6ea0772adaa876f74718c377781e94933e9bf8971ccd0bac893875ea469.webp",
+      "tcgNumber": "074",
+      "tcgName": "Padre - Man of the Cross",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-18c39784-9fb7-4d72-acd4-35eaff669cd6-95369f5beb2d5b6ab44d4591e91546827c32f35820d1da3419f7f7ebcd5dce31.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-18c39784-9fb7-4d72-acd4-35eaff669cd6-95369f5beb2d5b6ab44d4591e91546827c32f35820d1da3419f7f7ebcd5dce31.webp",
@@ -1211,6 +1958,15 @@
       "tcgNumber": "B016",
       "tcgName": "Royce - Don't Call Me Simon",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-016-8fb9c78fbd849346811159d9061f34a0632379f3fa7fb0c81ffccef64d15077c.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-016-8fb9c78fbd849346811159d9061f34a0632379f3fa7fb0c81ffccef64d15077c.webp",
+      "tcgNumber": "016",
+      "tcgName": "Royce - Don't Call Me Simon",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-128": {
@@ -1221,6 +1977,15 @@
       "tcgNumber": "B128",
       "tcgName": "Dying Night - V's Pistol",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-128-f91b454fa07ee8621d1a40c302744aada685e89923940a19dbf1aba8b123616e.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-128-f91b454fa07ee8621d1a40c302744aada685e89923940a19dbf1aba8b123616e.webp",
+      "tcgNumber": "128",
+      "tcgName": "Dying Night - V's Pistol",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-024": {
@@ -1231,6 +1996,15 @@
       "tcgNumber": "B024",
       "tcgName": "Deadman Transmitter",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-024-441afa96a7df87b821930c29ed78f3ca9af1ee595c42cb1fad0195c49d53dcc7.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-024-441afa96a7df87b821930c29ed78f3ca9af1ee595c42cb1fad0195c49d53dcc7.webp",
+      "tcgNumber": "024",
+      "tcgName": "Deadman Transmitter",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-109": {
@@ -1250,6 +2024,15 @@
       "tcgName": "Sasha Yakovleva - Won't Let You Down (ISecret)",
       "rarity": "Iconic Secret"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-2647f881-5a7e-4ffb-b231-6574dc531f43-66c6aeb0b33758d89d837ae7d1f2511ea993786ed556054da4b010e161345d61.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-2647f881-5a7e-4ffb-b231-6574dc531f43-66c6aeb0b33758d89d837ae7d1f2511ea993786ed556054da4b010e161345d61.webp",
+      "tcgNumber": "109",
+      "tcgName": "Sasha Yakovleva - Won't Let You Down",
+      "rarity": "secret",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-307de3c6-6bbd-4e44-8dde-07f4fac45db0-0097a27bcda669a73b03c91b0f3fc8e8422156d809c4b1d0f484aa7bfb162554.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-307de3c6-6bbd-4e44-8dde-07f4fac45db0-0097a27bcda669a73b03c91b0f3fc8e8422156d809c4b1d0f484aa7bfb162554.webp",
@@ -1268,6 +2051,15 @@
       "tcgNumber": "B013",
       "tcgName": "La Llorona - Ghost of the Past",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-013-8f03cfd646b0a7c7993d2da55d70318fb9ff53f94724b939c879e290eebd30fd.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-013-8f03cfd646b0a7c7993d2da55d70318fb9ff53f94724b939c879e290eebd30fd.webp",
+      "tcgNumber": "013",
+      "tcgName": "La Llorona - Ghost of the Past",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-003": {
@@ -1286,6 +2078,15 @@
       "tcgNumber": "B168",
       "tcgName": "Johnny Silverhand - Rocking Renegade (ISecret)",
       "rarity": "Iconic Secret"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-003-e31d0c7f3407ff254da0093e36ff5cc2259219603181801ed3766b8941092a3e.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-003-e31d0c7f3407ff254da0093e36ff5cc2259219603181801ed3766b8941092a3e.webp",
+      "tcgNumber": "003",
+      "tcgName": "Johnny Silverhand - Rocking Renegade",
+      "rarity": "secret",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-cb12d8c4-64b1-4e53-898e-8fd46aeac6bf-aa5d4acf306efe06c7b1fe6d947f61bbc7fe91cfb96bd64afb9cd481e4b29015.webp",
@@ -1314,6 +2115,15 @@
       "tcgName": "Rogue Amendiares - Preem Solo (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-040-1b9a47dd8fb25b5459549717c6a0c157a7454fbcb110fb48e60fa5b82ff4180e.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-040-1b9a47dd8fb25b5459549717c6a0c157a7454fbcb110fb48e60fa5b82ff4180e.webp",
+      "tcgNumber": "040",
+      "tcgName": "Rogue Amendiares - Preem Solo",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-cdccc52f-197e-4ba1-8bd9-f40a16ed5f58-981f16cce8d2dca8a2f39edff4f29f358920b1061cd45140188d988000fc686a.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-cdccc52f-197e-4ba1-8bd9-f40a16ed5f58-981f16cce8d2dca8a2f39edff4f29f358920b1061cd45140188d988000fc686a.webp",
@@ -1332,6 +2142,15 @@
       "tcgNumber": "B095",
       "tcgName": "Sandevistan",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-095-5db768955b6ecd1952e3feee637915cf7c57a8998990bd553b1b9c0a7d718caa.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-095-5db768955b6ecd1952e3feee637915cf7c57a8998990bd553b1b9c0a7d718caa.webp",
+      "tcgNumber": "095",
+      "tcgName": "Sandevistan",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-036": {
@@ -1351,6 +2170,15 @@
       "tcgName": "Dum Dum - Maelstrom Triggerman (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-036-97986650ebea5904117aa127aae51410e34200dc24dff71ae11510b0ffbf6f7d.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-036-97986650ebea5904117aa127aae51410e34200dc24dff71ae11510b0ffbf6f7d.webp",
+      "tcgNumber": "036",
+      "tcgName": "Dum Dum - Maelstrom Triggerman",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-21716e98-de73-4769-aa28-3474841c0f46-dd8589d3f3847edb93c7278d33cf2b6c942eef88ef3ef0915a0f1740c65a05e9.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-21716e98-de73-4769-aa28-3474841c0f46-dd8589d3f3847edb93c7278d33cf2b6c942eef88ef3ef0915a0f1740c65a05e9.webp",
@@ -1369,6 +2197,15 @@
       "tcgNumber": "B019",
       "tcgName": "Swordwise Huscle",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-019-56e2d08f209c45bbdb65d722f4fb079159f15df247638adba667fb806fc678b0.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-019-56e2d08f209c45bbdb65d722f4fb079159f15df247638adba667fb806fc678b0.webp",
+      "tcgNumber": "019",
+      "tcgName": "Swordwise Huscle",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-067": {
@@ -1379,6 +2216,15 @@
       "tcgNumber": "B067",
       "tcgName": "Cyberpsychosis",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-067-b76ceb91d6b6349e66035a250d0007627495a35fe77daeed20d90ab8372438ff.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-067-b76ceb91d6b6349e66035a250d0007627495a35fe77daeed20d90ab8372438ff.webp",
+      "tcgNumber": "067",
+      "tcgName": "Cyberpsychosis",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-009": {
@@ -1389,6 +2235,15 @@
       "tcgNumber": "B009",
       "tcgName": "El Sombreron - La Venganza Lenta",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-009-6440933b8d6cec0212fc3c242dc7ea39b8d719e18c2cc12919f263264d0e58a5.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-009-6440933b8d6cec0212fc3c242dc7ea39b8d719e18c2cc12919f263264d0e58a5.webp",
+      "tcgNumber": "009",
+      "tcgName": "El Sombrerón - La Venganza Lenta",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-073": {
@@ -1407,6 +2262,15 @@
       "tcgNumber": "B152",
       "tcgName": "Jackie Welles - Mama's Favorite (ILegend)",
       "rarity": "Iconic Legend"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-073-c879e8b45e36ce24597c185f04222c6e1ab4379775663065f9be6309de2d4b0d.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-073-c879e8b45e36ce24597c185f04222c6e1ab4379775663065f9be6309de2d4b0d.webp",
+      "tcgNumber": "073",
+      "tcgName": "Jackie Welles - Mama's Favorite",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-60a2f877-f004-43c0-a7a8-9e54258caf31-20aea82c82829f978ea4b437dd7ecb5c81dd78f8850bb8455b03642c89fe6da5.webp",
@@ -1435,6 +2299,15 @@
       "tcgName": "Wakako Okada - Peace and Harmony (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8f7a7d0b-5935-4732-a9ba-76b19467d5a0-5876d37713265e2e6a5747a7269dbc6518ee50aec2041ad1472774be8699b2e0.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8f7a7d0b-5935-4732-a9ba-76b19467d5a0-5876d37713265e2e6a5747a7269dbc6518ee50aec2041ad1472774be8699b2e0.webp",
+      "tcgNumber": "110",
+      "tcgName": "Wakako Okada - Peace and Harmony",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-94a8e8c1-f953-4ca8-b124-99c7350663b4-adf8c3c948b0c1bdc6aea19d96def5a1e676d264f64ceff82a86589cf1eaf127.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-94a8e8c1-f953-4ca8-b124-99c7350663b4-adf8c3c948b0c1bdc6aea19d96def5a1e676d264f64ceff82a86589cf1eaf127.webp",
@@ -1462,6 +2335,15 @@
       "tcgName": "V - Streetkid (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-005a-ee37fcc0cd458e9ba14dd593c602a24001bc3eed83f9de40acd3bcdcf70406ff.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-005a-ee37fcc0cd458e9ba14dd593c602a24001bc3eed83f9de40acd3bcdcf70406ff.webp",
+      "tcgNumber": "005a",
+      "tcgName": "V - Streetkid",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-837d354a-a1c8-4df0-b4ac-4db43730187a-20e92fed4aaa974fe458c0380cfc085672e2c98029129920dcbbd66f7c864013.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-837d354a-a1c8-4df0-b4ac-4db43730187a-20e92fed4aaa974fe458c0380cfc085672e2c98029129920dcbbd66f7c864013.webp",
@@ -1480,6 +2362,15 @@
       "tcgNumber": "B065",
       "tcgName": "Afterparty at Lizzie's",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-065-b5a66edce5b7f3017b0d44da633194ae041fdd25a1f588547a04b994038972ca.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-065-b5a66edce5b7f3017b0d44da633194ae041fdd25a1f588547a04b994038972ca.webp",
+      "tcgNumber": "065",
+      "tcgName": "Afterparty at Lizzie's",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-021": {
@@ -1490,6 +2381,15 @@
       "tcgNumber": "B021",
       "tcgName": "Valentino Guerrera",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-021-4a269c1eebb8be0b0d0ba6d5e5f3dc03f920561f7c6abd5e3fb833d7bce4f385.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-021-4a269c1eebb8be0b0d0ba6d5e5f3dc03f920561f7c6abd5e3fb833d7bce4f385.webp",
+      "tcgNumber": "021",
+      "tcgName": "Valentino Guerrera",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-018": {
@@ -1500,6 +2400,15 @@
       "tcgNumber": "B018",
       "tcgName": "Screw - Lovelorn Fool",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-018-63346430d216d68117c60e06437dc34635967e3653f137dfaa8e91132043897e.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-018-63346430d216d68117c60e06437dc34635967e3653f137dfaa8e91132043897e.webp",
+      "tcgNumber": "018",
+      "tcgName": "Screw - Lovelorn Fool",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-049": {
@@ -1510,6 +2419,15 @@
       "tcgNumber": "B049",
       "tcgName": "Maelstrom Goons",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-049-cc8c7b9a0470ac533124302b1dae3786fb9cb8141f3770a5b571a4212adb5d59.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-049-cc8c7b9a0470ac533124302b1dae3786fb9cb8141f3770a5b571a4212adb5d59.webp",
+      "tcgNumber": "049",
+      "tcgName": "Maelstrom Goons",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-061": {
@@ -1520,6 +2438,15 @@
       "tcgNumber": "B061",
       "tcgName": "Kiroshi Optics",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-061-75e23a6cd2f5625fe45696657924391a704a84620b8776aea97bb2239b32c98b.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-061-75e23a6cd2f5625fe45696657924391a704a84620b8776aea97bb2239b32c98b.webp",
+      "tcgNumber": "061",
+      "tcgName": "Kiroshi Optics",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-136": {
@@ -1530,6 +2457,15 @@
       "tcgNumber": "B136",
       "tcgName": "Reboot Optics",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-fb096d3f-48eb-47c0-a065-81b39691e12f-cdb5a01cb50091c0a3968d0862e30a089c18bc48fdcc848a7cddc3387c1d9ac4.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-fb096d3f-48eb-47c0-a065-81b39691e12f-cdb5a01cb50091c0a3968d0862e30a089c18bc48fdcc848a7cddc3387c1d9ac4.webp",
+      "tcgNumber": "136",
+      "tcgName": "Reboot Optics",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-104": {
@@ -1540,6 +2476,15 @@
       "tcgNumber": "B104",
       "tcgName": "We Gotta Live Together",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-63821536-cdf5-4347-812a-0bf72d727596-fe1254fbe37bba58bfd0a155619e6f40aef1fbbea68052690c05630266cbd61d.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-63821536-cdf5-4347-812a-0bf72d727596-fe1254fbe37bba58bfd0a155619e6f40aef1fbbea68052690c05630266cbd61d.webp",
+      "tcgNumber": "104",
+      "tcgName": "We Gotta Live Together",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-078": {
@@ -1550,6 +2495,15 @@
       "tcgNumber": "B078",
       "tcgName": "Field Operator",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-078-9adf192d6b4183216160216b478c8ead1262eb0caf5ce9f11f48e1f8af1472c3.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-078-9adf192d6b4183216160216b478c8ead1262eb0caf5ce9f11f48e1f8af1472c3.webp",
+      "tcgNumber": "078",
+      "tcgName": "Field Operator",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-140": {
@@ -1560,6 +2514,15 @@
       "tcgNumber": "B140",
       "tcgName": "Unlikely Bond",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-b21f86a3-cb77-44a3-bf94-4c5e068ac2c8-8d942300eeda52ec523d7bc89cf52d6e588be71456789ab5f5cd178d090e92f6.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-b21f86a3-cb77-44a3-bf94-4c5e068ac2c8-8d942300eeda52ec523d7bc89cf52d6e588be71456789ab5f5cd178d090e92f6.webp",
+      "tcgNumber": "140",
+      "tcgName": "Unlikely Bond",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-004": {
@@ -1578,6 +2541,15 @@
       "tcgNumber": "B143",
       "tcgName": "Royce - Psycho on the Edge (ILegend)",
       "rarity": "Iconic Legend"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-004-4964c603b1808a83af8f8829157f83c836375963d2dc2fcca7bad58ba7ca71d4.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-004-4964c603b1808a83af8f8829157f83c836375963d2dc2fcca7bad58ba7ca71d4.webp",
+      "tcgNumber": "004",
+      "tcgName": "Royce - Psycho on the Edge",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-181a18f4-f6ba-4b23-bc56-ca43bd7d0843-b83c72a7a4d4b305bdd0a064f6857f50d92fbce1426050ec08f082b44be984d2.webp",
@@ -1606,6 +2578,15 @@
       "tcgName": "Goro Takemura - Vengeful Bodyguard (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-071-f6a182599e2c5a72064064dc5ac2b5510b0bdf4b6e5a37922aa44a85d81c7130.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-071-f6a182599e2c5a72064064dc5ac2b5510b0bdf4b6e5a37922aa44a85d81c7130.webp",
+      "tcgNumber": "071",
+      "tcgName": "Goro Takemura - Vengeful Bodyguard",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-a420db68-9911-42d8-a56c-7bb7d7e9849f-67098de9ea12b59ad0c7d37407a66daf723c295ef58c5ac7455721958f9379b2.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-a420db68-9911-42d8-a56c-7bb7d7e9849f-67098de9ea12b59ad0c7d37407a66daf723c295ef58c5ac7455721958f9379b2.webp",
@@ -1624,6 +2605,15 @@
       "tcgNumber": "B044",
       "tcgName": "Caliber - Totentanz's Top Dog",
       "rarity": "Rare"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-044-20b8c5b01950a8c7e85f062e0bc8891d12f159cbc980662a58587c34fa55aba0.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-044-20b8c5b01950a8c7e85f062e0bc8891d12f159cbc980662a58587c34fa55aba0.webp",
+      "tcgNumber": "044",
+      "tcgName": "Caliber - Totentanz's Top Dog",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-037": {
@@ -1643,6 +2633,15 @@
       "tcgName": "Kerry Eurodyne - Axe, Attitude, Audience (ILegend)",
       "rarity": "Iconic Legend"
     },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-037-32f5b850d3e784e614ad96cb468ca3a6886469d70e231072afc149e5ca0be0e8.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-037-32f5b850d3e784e614ad96cb468ca3a6886469d70e231072afc149e5ca0be0e8.webp",
+      "tcgNumber": "037",
+      "tcgName": "Kerry Eurodyne - Axe, Attitude, Audience",
+      "rarity": "rare",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
+    },
     "retailIconic": {
       "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ad827e14-e431-4412-a6c0-b54168d45ab3-0520983bd5c1ee9b399f3b73fd8ae86b4a1fe2adca3bc1a0360c95cc8bbb208b.webp",
       "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-ad827e14-e431-4412-a6c0-b54168d45ab3-0520983bd5c1ee9b399f3b73fd8ae86b4a1fe2adca3bc1a0360c95cc8bbb208b.webp",
@@ -1661,6 +2660,15 @@
       "tcgNumber": "B079",
       "tcgName": "Maelstrom Zealots",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-43e5568f-a609-4eff-8502-e81ba9134d2c-fb67db5a03e35e3bc6bb7abbb17ef0a61054175edc227c577ce7c80e6182d36c.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-43e5568f-a609-4eff-8502-e81ba9134d2c-fb67db5a03e35e3bc6bb7abbb17ef0a61054175edc227c577ce7c80e6182d36c.webp",
+      "tcgNumber": "079",
+      "tcgName": "Maelstrom Zealots",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-023": {
@@ -1671,6 +2679,15 @@
       "tcgNumber": "B023",
       "tcgName": "Arasaka Emergency Radioport",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-023-ac37e1f12931dbd051be7c937a92009c3e444a4cd0a678fadc80452899f1d739.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-023-ac37e1f12931dbd051be7c937a92009c3e444a4cd0a678fadc80452899f1d739.webp",
+      "tcgNumber": "023",
+      "tcgName": "Arasaka Emergency Radioport",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-032": {
@@ -1681,6 +2698,15 @@
       "tcgNumber": "B032",
       "tcgName": "Gunpoint Diplomacy",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-032-173ddbb4ac47939b4553599852bfc3708fb36e42ad514f4833d14c299b3e735f.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-032-173ddbb4ac47939b4553599852bfc3708fb36e42ad514f4833d14c299b3e735f.webp",
+      "tcgNumber": "032",
+      "tcgName": "Gunpoint Diplomacy",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-113": {
@@ -1691,6 +2717,15 @@
       "tcgNumber": "B113",
       "tcgName": "Evelyn Parker - Scheming Siren",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-113-67a8e1d8262e264dd1e67ee7217cc243a7c846ff277302bfb57fcdbc884c8db9.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-113-67a8e1d8262e264dd1e67ee7217cc243a7c846ff277302bfb57fcdbc884c8db9.webp",
+      "tcgNumber": "113",
+      "tcgName": "Evelyn Parker - Scheming Siren",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-076": {
@@ -1701,6 +2736,15 @@
       "tcgNumber": "B076",
       "tcgName": "Corpo Security",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-076-c4809896ce704266dcb8266d2bc9190b95f84103f9b90d562e3f7ff2cb6f20c1.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-076-c4809896ce704266dcb8266d2bc9190b95f84103f9b90d562e3f7ff2cb6f20c1.webp",
+      "tcgNumber": "076",
+      "tcgName": "Corpo Security",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-105": {
@@ -1711,6 +2755,15 @@
       "tcgNumber": "B105",
       "tcgName": "Wild in the Streets",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-54f0308f-8fb2-4861-a414-c15ca24426c3-6e88c416eea4cfe321b85edf0d3cd7ba0305835e1d01c30833500baee627fde4.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-54f0308f-8fb2-4861-a414-c15ca24426c3-6e88c416eea4cfe321b85edf0d3cd7ba0305835e1d01c30833500baee627fde4.webp",
+      "tcgNumber": "105",
+      "tcgName": "Wild in the Streets",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-012": {
@@ -1721,6 +2774,15 @@
       "tcgNumber": "B012",
       "tcgName": "Kerry Eurodyne - The Last Rockerboy",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-012-2e5932d85deba6adb88109abe58568e7763cd0caa2ea8ffc7aec722407bcb337.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-012-2e5932d85deba6adb88109abe58568e7763cd0caa2ea8ffc7aec722407bcb337.webp",
+      "tcgNumber": "012",
+      "tcgName": "Kerry Eurodyne - The Last Rockerboy",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-114": {
@@ -1731,6 +2793,15 @@
       "tcgNumber": "B114",
       "tcgName": "Hacked Corpo",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-7dc71978-0995-4b93-9ba3-83d1118c3c4b-7ebf9bb105de36fbd0f4c4330d89bc1281cbe75e956b36ab2b452a06dcad0790.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-7dc71978-0995-4b93-9ba3-83d1118c3c4b-7ebf9bb105de36fbd0f4c4330d89bc1281cbe75e956b36ab2b452a06dcad0790.webp",
+      "tcgNumber": "114",
+      "tcgName": "Hacked Corpo",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-047": {
@@ -1741,6 +2812,15 @@
       "tcgNumber": "B047",
       "tcgName": "Heywood Ripperdoc",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-047-fb9c222a36b930930bb00c83f5761f0b0a4055e0c8e35cc69877a3979516b31f.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-047-fb9c222a36b930930bb00c83f5761f0b0a4055e0c8e35cc69877a3979516b31f.webp",
+      "tcgNumber": "047",
+      "tcgName": "Heywood Ripperdoc",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-082": {
@@ -1751,6 +2831,15 @@
       "tcgNumber": "B082",
       "tcgName": "MaxTac Squadron",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-22b276f4-7cf6-4b14-a220-8368a0839287-8854e1842e83cd5d16ef0ea369dc2149bb82b2c04c8526481a5fb5d372172426.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-22b276f4-7cf6-4b14-a220-8368a0839287-8854e1842e83cd5d16ef0ea369dc2149bb82b2c04c8526481a5fb5d372172426.webp",
+      "tcgNumber": "082",
+      "tcgName": "MaxTac Squadron",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-045": {
@@ -1761,6 +2850,15 @@
       "tcgNumber": "B045",
       "tcgName": "Gilded Maton",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-045-c77e17972cc122434c8c8ab9d01b3b61baf6f465d079bb6a94fda3ce2a72f76a.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-045-c77e17972cc122434c8c8ab9d01b3b61baf6f465d079bb6a94fda3ce2a72f76a.webp",
+      "tcgNumber": "045",
+      "tcgName": "Gilded Matón",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-015": {
@@ -1771,6 +2869,15 @@
       "tcgNumber": "B015",
       "tcgName": "Octant",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-015-364c230fc8b35c6608bc698c39479390c68a85fe616fae59e288c42085aaf3bc.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-015-364c230fc8b35c6608bc698c39479390c68a85fe616fae59e288c42085aaf3bc.webp",
+      "tcgNumber": "015",
+      "tcgName": "Octant",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-010": {
@@ -1781,6 +2888,15 @@
       "tcgNumber": "B010",
       "tcgName": "Japantown Jonin",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-010-57fd904d0d4c09137bcee5c45dcc49784d9ca164a743941a2a3ec1ccc11dc5c1.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-010-57fd904d0d4c09137bcee5c45dcc49784d9ca164a743941a2a3ec1ccc11dc5c1.webp",
+      "tcgNumber": "010",
+      "tcgName": "Japantown Jonin",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-017": {
@@ -1791,6 +2907,15 @@
       "tcgNumber": "B017",
       "tcgName": "Ruthless Lowlife",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-017-11c95f6e90e9659ad5381b866ff88c53d256a9d2d82f4bf06e68a9d56cd11ab9.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-017-11c95f6e90e9659ad5381b866ff88c53d256a9d2d82f4bf06e68a9d56cd11ab9.webp",
+      "tcgNumber": "017",
+      "tcgName": "Ruthless Lowlife",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-121": {
@@ -1801,6 +2926,15 @@
       "tcgNumber": "B121",
       "tcgName": "Modded Muramasa",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3bd6767b-ef0c-47dd-9f47-d00112a74111-e210cb7e4c4338971fbfc5b9412245d24e21e5f4415e8694759a423eb7741e51.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-3bd6767b-ef0c-47dd-9f47-d00112a74111-e210cb7e4c4338971fbfc5b9412245d24e21e5f4415e8694759a423eb7741e51.webp",
+      "tcgNumber": "121",
+      "tcgName": "Modded Muramasa",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-096": {
@@ -1811,6 +2945,15 @@
       "tcgNumber": "B096",
       "tcgName": "Zetatech Berserk",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8b8bcfcd-37c8-4bca-8c25-17a3b3363349-b999e245d36a3209ac539f0286b3922cefa477621997b8a77305d1a0125dd295.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-8b8bcfcd-37c8-4bca-8c25-17a3b3363349-b999e245d36a3209ac539f0286b3922cefa477621997b8a77305d1a0125dd295.webp",
+      "tcgNumber": "096",
+      "tcgName": "Zetatech Berserk",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-087": {
@@ -1821,6 +2964,15 @@
       "tcgNumber": "B087",
       "tcgName": "Riding Nomad",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-087-31e1ba8876537928ea63cdedefade2aa4858671f178f513dada626c0a5b1c9da.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-087-31e1ba8876537928ea63cdedefade2aa4858671f178f513dada626c0a5b1c9da.webp",
+      "tcgNumber": "087",
+      "tcgName": "Riding Nomad",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-008": {
@@ -1831,6 +2983,15 @@
       "tcgNumber": "B008",
       "tcgName": "Chrome Fang",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-008-0692431f6faa7c75f53287c3238cbb6318e56386330098e7269943db63d74339.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-008-0692431f6faa7c75f53287c3238cbb6318e56386330098e7269943db63d74339.webp",
+      "tcgNumber": "008",
+      "tcgName": "Chrome Fang",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-081": {
@@ -1841,6 +3002,15 @@
       "tcgNumber": "B081",
       "tcgName": "MaxTac Heavy",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-060f0c56-cbb7-45fd-a0cd-9c7b9d0f8103-7182d1f14b0ca9ac0a2e1233af823e4ad89c982dd72d532617e36f92d65616da.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-060f0c56-cbb7-45fd-a0cd-9c7b9d0f8103-7182d1f14b0ca9ac0a2e1233af823e4ad89c982dd72d532617e36f92d65616da.webp",
+      "tcgNumber": "081",
+      "tcgName": "MaxTac Heavy",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-127": {
@@ -1851,6 +3021,15 @@
       "tcgNumber": "B127",
       "tcgName": "Westbrook Netrunner",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5801d086-7e87-4645-95e2-68239230098d-e32f50a30c8895d9647cfdbb7fdc043ee4d77bf5a7ba7ccc520e956fb92a0135.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5801d086-7e87-4645-95e2-68239230098d-e32f50a30c8895d9647cfdbb7fdc043ee4d77bf5a7ba7ccc520e956fb92a0135.webp",
+      "tcgNumber": "127",
+      "tcgName": "Westbrook Netrunner",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-090": {
@@ -1861,6 +3040,15 @@
       "tcgNumber": "B090",
       "tcgName": "Tyger's Whisper",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-28267ce7-17dc-42c4-b8c4-4235a7f3c3df-d96b61d88fbdd27e6629057b56981375b091ba2898a22c1c3094276a97078dd3.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-28267ce7-17dc-42c4-b8c4-4235a7f3c3df-d96b61d88fbdd27e6629057b56981375b091ba2898a22c1c3094276a97078dd3.webp",
+      "tcgNumber": "090",
+      "tcgName": "Tyger's Whisper",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-112": {
@@ -1871,6 +3059,15 @@
       "tcgNumber": "B112",
       "tcgName": "Delamain Cab",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5b9cdefa-29f4-4a3a-a426-eea46302ef60-c9550e1979396237870ff1753b5df075e23a9eef5b2cf9f2b61805d8dce669e6.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-5b9cdefa-29f4-4a3a-a426-eea46302ef60-c9550e1979396237870ff1753b5df075e23a9eef5b2cf9f2b61805d8dce669e6.webp",
+      "tcgNumber": "112",
+      "tcgName": "Delamain Cab",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-130": {
@@ -1881,6 +3078,15 @@
       "tcgNumber": "B130",
       "tcgName": "Tetratronic Rippler",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-576f82ff-3c4d-4637-aa91-2773de43bbc8-56850d8ce2660a1716c146e9f0cc719b6740e5a5209c16e3f58babddd68d6b94.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-576f82ff-3c4d-4637-aa91-2773de43bbc8-56850d8ce2660a1716c146e9f0cc719b6740e5a5209c16e3f58babddd68d6b94.webp",
+      "tcgNumber": "130",
+      "tcgName": "Tetratronic Rippler",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-077": {
@@ -1891,6 +3097,15 @@
       "tcgNumber": "B077",
       "tcgName": "Emergency Atlus",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-077-5cb0421a2c11cb52c3a4922a47bf822930109936c80bae284e9099c5be7cb522.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-077-5cb0421a2c11cb52c3a4922a47bf822930109936c80bae284e9099c5be7cb522.webp",
+      "tcgNumber": "077",
+      "tcgName": "Emergency Atlus",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-080": {
@@ -1901,6 +3116,15 @@
       "tcgNumber": "B080",
       "tcgName": "MaxTac AV",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-f1fa787d-e936-42a8-b42f-14999e722793-30a352601e125f92cc9d8a1c344b4cef5a3406a0b874f884ce7d75ee705ba16f.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-f1fa787d-e936-42a8-b42f-14999e722793-30a352601e125f92cc9d8a1c344b4cef5a3406a0b874f884ce7d75ee705ba16f.webp",
+      "tcgNumber": "080",
+      "tcgName": "MaxTac AV",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-092": {
@@ -1911,6 +3135,15 @@
       "tcgNumber": "B092",
       "tcgName": "Wraith Marauders",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-092-1a2889395c920b36b778bf27aabe3c6a325b82c42255423871f9db6db8250085.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-092-1a2889395c920b36b778bf27aabe3c6a325b82c42255423871f9db6db8250085.webp",
+      "tcgNumber": "092",
+      "tcgName": "Wraith Marauders",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-084": {
@@ -1921,6 +3154,15 @@
       "tcgNumber": "B084",
       "tcgName": "Pacifica Netrunner",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-b43f5006-7388-4189-81ff-343b5428305b-e36f178ea403f93b65b4200a2a958c3742b5c943f2e536d83cb414ec97f7accc.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/official-b43f5006-7388-4189-81ff-343b5428305b-e36f178ea403f93b65b4200a2a958c3742b5c943f2e536d83cb414ec97f7accc.webp",
+      "tcgNumber": "084",
+      "tcgName": "Pacifica Netrunner",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-097": {
@@ -1931,6 +3173,15 @@
       "tcgNumber": "B097",
       "tcgName": "Corporate Surveillance",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-097-ee14fdea9b0329db5e83102d3e9f847657e13ca44784dc44dab7c0e220da86e4.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-097-ee14fdea9b0329db5e83102d3e9f847657e13ca44784dc44dab7c0e220da86e4.webp",
+      "tcgNumber": "097",
+      "tcgName": "Corporate Surveillance",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-051": {
@@ -1941,6 +3192,15 @@
       "tcgNumber": "B051",
       "tcgName": "Offduty Malfini",
       "rarity": "Common"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-051-be44a5594dee2c4764363be1eb38c1a7c9d31fd8bbaedd81dc4fa854b93f2407.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-051-be44a5594dee2c4764363be1eb38c1a7c9d31fd8bbaedd81dc4fa854b93f2407.webp",
+      "tcgNumber": "051",
+      "tcgName": "Offduty Malfini",
+      "rarity": "common",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "MS01-055": {
@@ -1951,6 +3211,15 @@
       "tcgNumber": "B055",
       "tcgName": "T-Bug - Amateur Philosopher",
       "rarity": "Uncommon"
+    },
+    "retail": {
+      "url": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-055-7239f7b861d72d68bd935884546179d1a3a6ec140fbd52c01d93e1030982fe8b.webp",
+      "urlHi": "https://gwupeldmdknkipmnuiwt.supabase.co/storage/v1/object/public/card-art/wtnc-055-7239f7b861d72d68bd935884546179d1a3a6ec140fbd52c01d93e1030982fe8b.webp",
+      "tcgNumber": "055",
+      "tcgName": "T-Bug - Amateur Philosopher",
+      "rarity": "uncommon",
+      "setName": "Welcome to Night City — Retail",
+      "source": "ripperdeck"
     }
   },
   "SD01-001": {

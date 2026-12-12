@@ -4,7 +4,7 @@ let map = null;
 let loadPromise = null;
 
 /** Bump when card-images.json mapping changes so Pages/CDN clients refetch. */
-const CARD_IMAGES_VERSION = '2026-12-04-retail-iconics';
+const CARD_IMAGES_VERSION = '2026-12-12-retail-base';
 
 export async function loadCardImages() {
   if (map) return map;
@@ -40,9 +40,13 @@ function resolveEntry(entry) {
 
 /**
  * Prefer Iconic art when requested and we have that printing.
- * Retail falls back to Beta Iconic; callers may then fall back to base.
+ * `source: 'retail'` selects the retail base printing when mapped.
+ * Retail Iconic falls back to Beta Iconic.
  */
-export function imageForCard(cardId, { iconic = false, iconicSource = 'beta' } = {}) {
+export function imageForCard(
+  cardId,
+  { iconic = false, iconicSource = 'beta', source = 'beta' } = {},
+) {
   const entry = map?.[cardId];
   if (!entry) return null;
   if (iconic) {
@@ -50,17 +54,24 @@ export function imageForCard(cardId, { iconic = false, iconicSource = 'beta' } =
       iconicSource === 'retail' ? entry.retailIconic || entry.iconic : entry.iconic;
     return resolveEntry(iconicEntry) || null;
   }
+  if (source === 'retail' && entry.retail) return resolveEntry(entry.retail);
   return resolveEntry(entry.base) || null;
 }
 
-/** Base + Iconic entries when both exist (for detail views). */
+/** Beta base, retail base, and both Iconic printings when present. */
 export function imagesForCard(cardId, { iconicSource = 'beta' } = {}) {
   const entry = map?.[cardId];
-  if (!entry) return { base: null, iconic: null };
-  const iconicEntry =
-    iconicSource === 'retail' ? entry.retailIconic || entry.iconic : entry.iconic;
+  if (!entry) {
+    return { base: null, retail: null, iconic: null, betaIconic: null, retailIconic: null };
+  }
+  const betaIconic = resolveEntry(entry.iconic) || null;
+  const retailIconic = resolveEntry(entry.retailIconic) || null;
+  const iconicEntry = iconicSource === 'retail' ? retailIconic || betaIconic : betaIconic;
   return {
     base: resolveEntry(entry.base) || null,
-    iconic: resolveEntry(iconicEntry) || null,
+    retail: resolveEntry(entry.retail) || null,
+    iconic: iconicEntry,
+    betaIconic,
+    retailIconic,
   };
 }
