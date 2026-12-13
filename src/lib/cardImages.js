@@ -4,7 +4,7 @@ let map = null;
 let loadPromise = null;
 
 /** Bump when card-images.json mapping changes so Pages/CDN clients refetch. */
-const CARD_IMAGES_VERSION = '2026-12-13-starter-base-only';
+const CARD_IMAGES_VERSION = '2026-12-13-brawl-champ';
 
 export async function loadCardImages() {
   if (map) return map;
@@ -45,10 +45,11 @@ function resolveEntry(entry) {
  */
 export function imageForCard(
   cardId,
-  { iconic = false, iconicSource = 'beta', source = 'beta' } = {},
+  { iconic = false, iconicSource = 'beta', source = 'beta', champ = false } = {},
 ) {
   const entry = map?.[cardId];
   if (!entry) return null;
+  if (champ) return resolveEntry(entry.champ) || null;
   if (iconic) {
     const iconicEntry =
       iconicSource === 'retail' ? entry.retailIconic || entry.iconic : entry.iconic;
@@ -62,7 +63,7 @@ export function imageForCard(
 export function imagesForCard(cardId, { iconicSource = 'beta' } = {}) {
   const entry = map?.[cardId];
   if (!entry) {
-    return { base: null, retail: null, iconic: null, betaIconic: null, retailIconic: null };
+    return { base: null, retail: null, iconic: null, betaIconic: null, retailIconic: null, champ: null };
   }
   const betaIconic = resolveEntry(entry.iconic) || null;
   const retailIconic = resolveEntry(entry.retailIconic) || null;
@@ -73,5 +74,6 @@ export function imagesForCard(cardId, { iconicSource = 'beta' } = {}) {
     iconic: iconicEntry,
     betaIconic,
     retailIconic,
+    champ: resolveEntry(entry.champ) || null,
   };
 }

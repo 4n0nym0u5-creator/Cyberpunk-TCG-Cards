@@ -178,6 +178,7 @@ const state = {
   modalPreferIconic: false,
   modalIconicSource: 'beta',
   modalPrintSource: 'beta', // beta | retail — base printing shown in the detail popup
+  modalShowChamp: false,
   artLightboxOpen: false,
   artLightboxDetail: false,
   busy: false,
@@ -203,9 +204,10 @@ const state = {
   stockRefreshing: false,
 };
 
-function openCardModal(cardId, { preferIconic = false, iconicSource = 'beta' } = {}) {
+function openCardModal(cardId, { preferIconic = false, iconicSource = 'beta', champ = false } = {}) {
   state.modalCardId = cardId;
   state.modalPreferIconic = Boolean(preferIconic);
+  state.modalShowChamp = Boolean(champ);
   state.modalIconicSource = iconicSource === 'retail' ? 'retail' : 'beta';
   state.modalPrintSource = iconicSource === 'retail' ? 'retail' : 'beta';
   state.artLightboxOpen = false;
@@ -3630,6 +3632,9 @@ function relatedPrintings(cards, card) {
 
 /** Which printing the detail popup is showing. */
 function selectedModalArt(arts) {
+  if (state.modalShowChamp && arts.champ?.url) {
+    return { art: arts.champ, key: 'champ', label: 'Brawl Champ' };
+  }
   const wantRetail = state.modalPrintSource === 'retail';
   if (state.modalPreferIconic) {
     if (wantRetail && arts.retailIconic?.url) {
@@ -3684,6 +3689,16 @@ function htmlModalVariantStrip(card, arts, { selectedKey, related, iconicSource 
       url: iconic.url,
       on: selectedKey === 'beta_iconic',
       title: `${card.name} · Beta Iconic Aβ`,
+    });
+  }
+  if (arts.champ?.url) {
+    tiles.push({
+      kind: 'art',
+      art: 'champ',
+      label: 'CHAMP',
+      url: arts.champ.url,
+      on: selectedKey === 'champ',
+      title: `${card.name} · Brawl Champ`,
     });
   }
   if (card.has_iconic && arts.retailIconic?.url) {
@@ -3921,6 +3936,7 @@ function renderModal() {
   const close = () => {
     state.modalCardId = null;
     state.modalPreferIconic = false;
+    state.modalShowChamp = false;
     state.modalIconicSource = 'beta';
     state.modalPrintSource = 'beta';
     state.artLightboxOpen = false;
@@ -3974,6 +3990,7 @@ function renderModal() {
       const kind = btn.dataset.modalArt;
       const iconic = kind === 'beta_iconic' || kind === 'retail_iconic' || kind === 'iconic';
       state.modalPreferIconic = iconic;
+      state.modalShowChamp = kind === 'champ';
       state.modalPrintSource = kind === 'retail' || kind === 'retail_iconic' ? 'retail' : 'beta';
       state.modalIconicSource = kind === 'retail_iconic' ? 'retail' : 'beta';
       state.artLightboxOpen = false;

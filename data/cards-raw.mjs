@@ -5,6 +5,7 @@
  * that have an Iconic Other printing (Alt / Hanako / Oda).
  * Starter-deck exclusives (SD*) do not: their Nova alt is the box topper, its own card.
  * Beta and retail box toppers do not: the topper is the card, with no Iconic alt.
+ * Kickstarter / Set 1 promos (PRM01) do not: foil and alt arts are already their own cards.
  * (Some Epics are base-only — e.g. Roamer / Jackie Ride-or-Die / Viktor Illusions.)
  */
 
@@ -489,6 +490,7 @@ export function buildCards() {
     const [id, number, name, type, eurodollars, rarity, sheet, face, rowPos, notes] = row;
     const starterExclusive = String(id).startsWith('SD0');
     const boxTopper = String(id).startsWith('BOXTOPPERS-');
+    const kickstarter = String(id).startsWith('PRM01-');
     cards.push({
       id,
       number,
@@ -502,7 +504,7 @@ export function buildCards() {
       face,
       row_pos: rowPos,
       band: null,
-      has_iconic: starterExclusive || boxTopper ? false : hasIconic(type, rarity, number),
+      has_iconic: starterExclusive || boxTopper || kickstarter ? false : hasIconic(type, rarity, number),
       has_bstamp: false,
       has_prstamp: false,
       set_code: 'showcase',

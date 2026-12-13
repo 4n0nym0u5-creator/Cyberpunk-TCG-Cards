@@ -2,6 +2,7 @@ import { getOwn, ownedBaseCount, slotLabel } from './stats.js';
 import { imageForCard } from './lib/cardImages.js';
 import { promoGroup } from './lib/promos.js';
 import { STREET_TAIL, streetTailEntry } from './lib/streetTail.js';
+import { listNcbCards } from './lib/nightCityBrawl.js';
 
 /** Copies of each Street card, in order from the front of the binder. */
 export const STREET_COPIES = 6;
@@ -186,7 +187,7 @@ function listVaultIconics(cards) {
  * 9-pocket Vault, left to right, top to bottom. Each group starts a fresh page.
  * Kickstarter / Set 1, Beta Legend playsets, B stamped Legends, WTNC stamped Legends,
  * starter exclusive Legends, beta box toppers, retail box toppers, Beta Iconics,
- * Retail Iconics, Night City Brawl Season 1, Showdown Season 1, then Judge Promos.
+ * Retail Iconics, Night City Brawl Season 1, Brawl Champ, Showdown Season 1, then Judge Promos.
  * Mantis B and Gorilla W sit at the end of the matching stamp group.
  * Dexter, Flathead, Minotaur, and Goro Losing His Way stay in the Street tail.
  */
@@ -252,7 +253,14 @@ export function listVaultSlots(cards) {
     }
   });
   section(() => {
-    for (const card of grouped('brawl')) pushVaultPrinting(slots, card);
+    for (const card of grouped('brawl')) {
+      slots.push({ card, kind: 'brawl', copyNeed: 1, copyTotal: 1 });
+    }
+  });
+  section(() => {
+    for (const card of listNcbCards(cards)) {
+      slots.push({ card, kind: 'brawl_champ', copyNeed: 1, copyTotal: 1 });
+    }
   });
   section(() => {
     for (const card of grouped('showdown')) pushVaultPrinting(slots, card);
@@ -381,6 +389,30 @@ function pushVaultLocations(locs, cards, cardId, { legend = false } = {}) {
     });
   }
 
+  const brawl = rows.find((row) => row.slot.kind === 'brawl');
+  if (brawl) {
+    const { page, pocket } = vaultSlotLocation(brawl.index);
+    locs.push({
+      binder: 'vault',
+      page,
+      pocket,
+      role: 'brawl',
+      label: `Vault · page ${page} · pocket ${pocket} · Brawl`,
+    });
+  }
+
+  const champ = rows.find((row) => row.slot.kind === 'brawl_champ');
+  if (champ) {
+    const { page, pocket } = vaultSlotLocation(champ.index);
+    locs.push({
+      binder: 'vault',
+      page,
+      pocket,
+      role: 'brawl_champ',
+      label: `Vault · page ${page} · pocket ${pocket} · Brawl Champ`,
+    });
+  }
+
   for (const kind of ['bstamp', 'prstamp']) {
     const row = rows.find((item) => item.slot.kind === kind);
     if (!row) continue;
@@ -413,6 +445,9 @@ export function binderLocationsForCard(cards, card) {
       role: 'street',
       label: `Street · page ${page} · pocket ${pocket} · copies 1–${tail.copies}`,
     });
+    if (String(card.id).startsWith('NIGHTCITYBRAWL')) {
+      pushVaultLocations(locs, cards, card.id);
+    }
     return locs;
   }
 
@@ -539,6 +574,8 @@ function vaultPocketLabel(pocket) {
   if (pocket.kind === 'iconic' && pocket.card.set_code === 'MS01') {
     return pocket.iconicSource === 'retail' ? 'Retail Iconics' : 'Beta Iconics';
   }
+  if (pocket.kind === 'brawl_champ') return 'Night City Brawl · Champ';
+  if (pocket.kind === 'brawl') return 'Night City Brawl · Season 1';
   if (pocket.card.id.startsWith('JUDGEPROMO')) return 'Judge Promos';
   const labels = {
     ks: 'Kickstarter / Set 1 promos',
@@ -590,6 +627,26 @@ function pocketFilled(ownership, pocket) {
     return {
       filled: n >= pocket.copyNeed,
       complete: n >= need,
+      showIconicArt: false,
+      isBstamp: false,
+      isPrstamp: false,
+    };
+  }
+  if (pocket.kind === 'brawl') {
+    const n = o.brawl_copies || 0;
+    return {
+      filled: n >= (pocket.copyNeed || 1),
+      complete: n >= (pocket.copyNeed || 1),
+      showIconicArt: false,
+      isBstamp: false,
+      isPrstamp: false,
+    };
+  }
+  if (pocket.kind === 'brawl_champ') {
+    const n = o.brawl_champ_copies || 0;
+    return {
+      filled: n >= (pocket.copyNeed || 1),
+      complete: n >= (pocket.copyNeed || 1),
       showIconicArt: false,
       isBstamp: false,
       isPrstamp: false,
@@ -721,11 +778,13 @@ export function renderBinder(root, state, handlers) {
               const { filled, complete, showIconicArt, isBstamp, isPrstamp } =
                 pocketFilled(ownership, p);
               const wantIconic = p.kind === 'iconic' || showIconicArt;
-              const art =
-                imageForCard(p.card.id, {
-                  iconic: wantIconic,
-                  iconicSource: p.iconicSource === 'retail' ? 'retail' : 'beta',
-                }) || (wantIconic ? null : imageForCard(p.card.id, { iconic: false }));
+              const wantChamp = p.kind === 'brawl_champ';
+              const art = wantChamp
+                ? imageForCard(p.card.id, { champ: true })
+                : imageForCard(p.card.id, {
+                    iconic: wantIconic,
+                    iconicSource: p.iconicSource === 'retail' ? 'retail' : 'beta',
+                  }) || (wantIconic ? null : imageForCard(p.card.id, { iconic: false }));
               const artUrl = art?.url || '';
               const isStampPocket =
                 isBstamp ||
@@ -746,9 +805,13 @@ export function renderBinder(root, state, handlers) {
                       ? `Nova B ${p.copyNeed}/3`
                       : p.kind === 'prstamp'
                         ? `Nova W ${p.copyNeed}/3`
-                        : p.kind === 'extra'
-                          ? 'base'
-                          : slotLabel(p.card);
+                        : p.kind === 'brawl_champ'
+                          ? 'CHAMP'
+                          : p.kind === 'brawl'
+                            ? 'BRAWL'
+                            : p.kind === 'extra'
+                              ? 'base'
+                              : slotLabel(p.card);
               const stampTitle = isBstamp
                 ? ' · Nova Rare B stamp'
                 : isPrstamp
@@ -766,7 +829,7 @@ export function renderBinder(root, state, handlers) {
               const rarityLabel = isStampPocket ? 'Nova Rare' : p.card.rarity;
               return `
                 <button type="button" class="pocket ${filled ? 'owned' : 'missing'} ${complete ? 'complete' : ''} ${p.kind === 'iconic' && filled ? 'has-iconic' : ''} ${stampClass} ${artUrl ? 'has-art' : ''}"
-                  data-card-id="${p.card.id}" data-art="${wantIconic ? 'iconic' : 'base'}" data-iconic-source="${p.iconicSource === 'retail' ? 'retail' : 'beta'}" title="${escapeHtml(p.card.name)} (${escapeHtml(roleLabel)}${stampTitle})">
+                  data-card-id="${p.card.id}" data-art="${wantChamp ? 'champ' : wantIconic ? 'iconic' : 'base'}" data-iconic-source="${p.iconicSource === 'retail' ? 'retail' : 'beta'}" data-champ="${wantChamp ? '1' : '0'}" title="${escapeHtml(p.card.name)} (${escapeHtml(roleLabel)}${stampTitle})">
                   ${
                     artUrl
                       ? `<img class="pocket-art" src="${artUrl}" alt="${escapeHtml(p.card.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
@@ -791,7 +854,7 @@ export function renderBinder(root, state, handlers) {
 
       <p class="hint">${
         mode === 'vault'
-          ? `Vault: Kickstarter / Set 1, Beta Legend playsets, B stamped Legends, WTNC stamped Legends, starter exclusive Legends, beta then retail box toppers, Beta Iconics, Retail Iconics, Night City Brawl Season 1, then Showdown Season 1, through page ${lastFilled}. Each group starts a fresh page. Dexter, Flathead, Minotaur, and Goro Losing His Way stay in Street. Pages ${lastFilled + 1}–${VAULT_PAGES} are spare.`
+          ? `Vault: Kickstarter / Set 1, Beta Legend playsets, B stamped Legends, WTNC stamped Legends, starter exclusive Legends, beta then retail box toppers, Beta Iconics, Retail Iconics, Night City Brawl Season 1, Brawl Champ, then Showdown Season 1, through page ${lastFilled}. Each group starts a fresh page. Dexter, Flathead, Minotaur, and Goro Losing His Way stay in Street. Pages ${lastFilled + 1}–${VAULT_PAGES} are spare.`
           : `Street: six of each MS01 Unit / Gear / Program, top to bottom then left to right, through page ${streetMs01LastPage}. Then Dexter ×3, Flathead ×3, Minotaur ×2, and Goro Takemura Losing His Way ×2 (B017). Stamped Nova Rares, Iconic alts, and the other promos live in Vault.`
       }</p>    </section>
   `;
@@ -814,6 +877,7 @@ export function renderBinder(root, state, handlers) {
       handlers.openCard(el.dataset.cardId, {
         preferIconic: el.dataset.art === 'iconic',
         iconicSource: el.dataset.iconicSource === 'retail' ? 'retail' : 'beta',
+        champ: el.dataset.champ === '1',
       }),
     );
   });

@@ -341,6 +341,40 @@ for (const card of ncb) {
   });
 }
 
+/** Brawl Champ stamps are separate TCGPlayer products (collector 019–036). */
+const BRAWL_CHAMP_PRODUCTS = {
+  'NIGHTCITYBRAWL-S1-01': [733492, '019', 'Kerry Eurodyne - The Last Rockerboy (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-00': [733493, '020', 'Minotaur (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-03': [733494, '021', 'Satori - Sword of Saburo (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-04': [733495, '022', 'Jackie Welles - Ride or Die Choom (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-05': [733496, '023', 'Secondhand Bombus (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-06': [733497, '024', 'Mandibular Upgrade (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-07': [733498, '025', 'Bootleg Black Sapphire Show (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-08': [733499, '026', 'Cyberpsychosis (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-09': [733500, '027', 'Corpo Security (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-10': [733501, '028', 'MaxTac Squadron (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-11': [733502, '029', 'Wraith Marauders (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-12': [733503, '030', "(Don't Fear) The Reaper (Brawl Champ)"],
+  'NIGHTCITYBRAWL-S1-13': [733504, '031', 'We Gotta Live Together (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-14': [733505, '032', 'Delamain Cab (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-15': [733506, '033', 'Maman Brigitte - Spirit of Death (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-16': [733507, '034', "Dying Night - V's Pistol (Brawl Champ)"],
+  'NIGHTCITYBRAWL-S1-17': [733508, '035', 'NetWatch Netdriver (Brawl Champ)'],
+  'NIGHTCITYBRAWL-S1-18': [733509, '036', 'Floor It (Brawl Champ)'],
+};
+for (const card of ncb) {
+  const spec = BRAWL_CHAMP_PRODUCTS[card.id];
+  if (!spec) continue;
+  const [productId, tcgNumber, tcgName] = spec;
+  images[card.id] = images[card.id] || {};
+  images[card.id].champ = img(productId, {
+    tcgNumber,
+    tcgName,
+    rarity: 'Nova Rare',
+    setName: 'night-city-brawl-season-1',
+  });
+}
+
 // --- Night City Showdown Season 1: fixed TCGPlayer product map ---
 const ncs = cards.filter((c) => c.set_code === 'NCS');
 const SHOWDOWN_PRODUCTS = {
