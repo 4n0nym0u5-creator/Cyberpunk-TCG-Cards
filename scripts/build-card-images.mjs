@@ -2,8 +2,8 @@
  * Map each catalog card to the correct TCGPlayer product image.
  * MS01 base: exact collector number (B001 → MS01-001, B005a → MS01-005a).
  * MS01 iconic: exact normalized name against Iconic Legend/Secret/Other printings.
- * Showcase: starter exclusives (SD*) use starter Epic as base + box-topper Nova as Iconic;
- *           promos / Nova toppers / judge stamps prefer their promo set art.
+ * Showcase: starter exclusives (SD*) use the starter Epic as base. Box-topper Novas
+ *           are their own cards, not Iconic alts of the starter.
  */
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -86,17 +86,6 @@ function showcaseBaseScore(row, cardId) {
   return score;
 }
 
-/** Box-topper Nova Rare = Iconic alt for starter Legends. */
-function showcaseIconicScore(row) {
-  let score = 0;
-  const set = row.setName || '';
-  const rarity = row.rarity || '';
-  if (/box-toppers/i.test(set)) score += 80;
-  if (/nova/i.test(rarity)) score += 50;
-  if (/starter/i.test(set)) score -= 100;
-  return score;
-}
-
 const images = {};
 const ms01 = cards.filter((c) => c.set_code === 'MS01');
 const showcase = cards.filter((c) => c.set_code === 'showcase');
@@ -147,7 +136,7 @@ function isPrm01Card(cardId) {
   return String(cardId).startsWith('PRM01-');
 }
 
-// --- Showcase: base (+ Iconic for starter Legends with alts) ---
+// --- Showcase: starter Epic base. Box toppers are separate cards. ---
 for (const card of showcase) {
   if (isBoxTopperCard(card.id) || isPrm01Card(card.id)) continue; // handled below
   const key = normName(
@@ -166,25 +155,6 @@ for (const card of showcase) {
     rarity: best.rarity,
     setName: best.setName,
   });
-
-  if (card.has_iconic && isStarterExclusive(card.id)) {
-    const iconicCands = [...candidates].sort(
-      (a, b) => showcaseIconicScore(b) - showcaseIconicScore(a),
-    );
-    const iconicBest = iconicCands[0];
-    if (
-      iconicBest &&
-      showcaseIconicScore(iconicBest) > 0 &&
-      iconicBest.productId !== best.productId
-    ) {
-      images[card.id].iconic = img(iconicBest.productId, {
-        tcgNumber: iconicBest.number,
-        tcgName: iconicBest.name,
-        rarity: iconicBest.rarity,
-        setName: iconicBest.setName,
-      });
-    }
-  }
 }
 
 // --- Set 1 / KS promos (PRM01): TCGPlayer when listed, else Ripperdeck ---
@@ -430,12 +400,12 @@ console.log(
       minotaur: images['NIGHTCITYBRAWL-S1-00']?.base,
       kerryNcb: images['NIGHTCITYBRAWL-S1-01']?.base,
       rebecca: images['PRM01-005']?.base?.tcgName,
-      viktorBase: images['SD01-001']?.base,
-      viktorIconic: images['SD01-001']?.iconic,
+      viktorBase: images['SD01-001']?.base?.setName,
+      viktorIconic: images['SD01-001']?.iconic?.setName || null,
       vExileBase: images['SD01-012']?.base?.setName,
-      vExileIconic: images['SD01-012']?.iconic?.setName,
+      vExileIconic: images['SD01-012']?.iconic?.setName || null,
       goroBase: images['SD02-012']?.base?.setName,
-      goroIconic: images['SD02-012']?.iconic?.setName,
+      goroIconic: images['SD02-012']?.iconic?.setName || null,
     },
     null,
     2,

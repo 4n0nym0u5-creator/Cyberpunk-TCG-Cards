@@ -4,7 +4,7 @@ let map = null;
 let loadPromise = null;
 
 /** Bump when card-images.json mapping changes so Pages/CDN clients refetch. */
-const CARD_IMAGES_VERSION = '2026-12-12-retail-base';
+const CARD_IMAGES_VERSION = '2026-12-13-starter-base-only';
 
 export async function loadCardImages() {
   if (map) return map;
