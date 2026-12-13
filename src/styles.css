@@ -1501,6 +1501,41 @@ button.band-stat-link {
   margin-bottom: 1rem;
 }
 
+/* Binder title can run long. Keep page controls in the top-right column. */
+.binder-panel .panel-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.binder-heading {
+  min-width: 0;
+}
+
+.binder-heading .eyebrow,
+.binder-heading h2,
+.binder-heading .muted {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .binder-panel .panel-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .binder-panel .binder-controls {
+    grid-row: 1;
+    justify-self: stretch;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .binder-heading {
+    grid-row: 2;
+  }
+}
+
 .panel-head h2 {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -1815,10 +1850,18 @@ button.band-stat-link {
 /* —— Binder —— */
 .binder-controls {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.45rem;
   align-items: center;
   justify-content: flex-end;
+  align-self: start;
+  justify-self: end;
+}
+
+.binder-pager {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
 }
 
 .sheet-jump input {
