@@ -2153,7 +2153,9 @@ function renderDashboard(root) {
         next.set_code === 'NCB' ||
         next.set_code === 'NCS')
     ) {
-      state.binderPage = vaultPageForExtra(state.cards, next.id);
+      state.binderPage = vaultPageForExtra(state.cards, next.id, {
+        ownership: state.ownership,
+      });
     } else if (home === 'vault' && next.type === 'Legend') {
       const legends = listMs01Legends(state.cards);
       const idx = legends.findIndex((c) => c.id === next.id);
@@ -3789,7 +3791,7 @@ function renderModal() {
     ? cardsByArtist(state.cards, artistName).filter((x) => x.id !== c.id)
     : [];
   const related = relatedPrintings(state.cards, c);
-  const binderLocs = binderLocationsForCard(state.cards, c);
+  const binderLocs = binderLocationsForCard(state.cards, c, state.ownership);
   const variantStrip = htmlModalVariantStrip(c, arts, {
     selectedKey: selected.key,
     related,

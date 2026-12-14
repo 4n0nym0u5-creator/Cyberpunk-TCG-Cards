@@ -168,6 +168,28 @@ function pushVaultCopies(slots, card, copies, kind) {
   }
 }
 
+function ownedStampCopies(ownership, card, kind) {
+  if (!ownership) return 0;
+  const o = getOwn(ownership, card.id);
+  return kind === 'bstamp' ? o.bstamp_copies || 0 : o.prstamp_copies || 0;
+}
+
+/**
+ * One pocket per stamped legend, then only the extra copies actually owned,
+ * then the street stamp (Mantis B or Gorilla W) as a single pocket.
+ */
+function pushVaultStampGroup(slots, legends, streetCards, kind, ownership) {
+  const pushOne = (card, copyNeed) => {
+    slots.push({ card, kind, copyNeed, copyTotal: 1 });
+  };
+  for (const legend of legends) pushOne(legend, 1);
+  for (const legend of legends) {
+    const owned = ownedStampCopies(ownership, legend, kind);
+    for (let n = 2; n <= owned; n += 1) pushOne(legend, n);
+  }
+  for (const card of streetCards) pushOne(card, 1);
+}
+
 /** Base pocket, then Iconic A beside it when the card has one. */
 function pushVaultPrinting(slots, card) {
   slots.push({ card, kind: 'extra', copyNeed: 1, copyTotal: 1 });
@@ -188,10 +210,10 @@ function listVaultIconics(cards) {
  * Kickstarter / Set 1, Beta Legend playsets, B stamped Legends, WTNC stamped Legends,
  * starter exclusive Legends, beta box toppers, retail box toppers, Beta Iconics,
  * Retail Iconics, Night City Brawl Season 1, Brawl Champ, Showdown Season 1, then Judge Promos.
- * Mantis B and Gorilla W sit at the end of the matching stamp group.
+ * B and WTNC legends are one of each, then owned duplicates, then Mantis B or Gorilla W.
  * Dexter, Flathead, Minotaur, and Goro Losing His Way stay in the Street tail.
  */
-export function listVaultSlots(cards) {
+export function listVaultSlots(cards, ownership = null) {
   const slots = [];
   const section = (push) => {
     padVaultSection(slots);
@@ -219,16 +241,22 @@ export function listVaultSlots(cards) {
     for (const legend of listMs01Legends(cards)) pushVaultCopies(slots, legend, 3, 'copy');
   });
   section(() => {
-    for (const legend of listMs01Legends(cards)) {
-      if (legend.has_bstamp) pushVaultCopies(slots, legend, 3, 'bstamp');
-    }
-    for (const card of listVaultStreetBstamps(cards)) pushVaultCopies(slots, card, 3, 'bstamp');
+    pushVaultStampGroup(
+      slots,
+      listMs01Legends(cards).filter((legend) => legend.has_bstamp),
+      listVaultStreetBstamps(cards),
+      'bstamp',
+      ownership,
+    );
   });
   section(() => {
-    for (const legend of listMs01Legends(cards)) {
-      if (legend.has_prstamp) pushVaultCopies(slots, legend, 3, 'prstamp');
-    }
-    for (const card of listVaultStreetPrstamps(cards)) pushVaultCopies(slots, card, 3, 'prstamp');
+    pushVaultStampGroup(
+      slots,
+      listMs01Legends(cards).filter((legend) => legend.has_prstamp),
+      listVaultStreetPrstamps(cards),
+      'prstamp',
+      ownership,
+    );
   });
   section(() => {
     for (const card of grouped('starter')) {
@@ -279,8 +307,8 @@ function vaultSlotLocation(index) {
 }
 
 /** Vault extras kept for older callers: promo printings plus street stamp playsets. */
-export function listVaultExtraSlots(cards) {
-  return listVaultSlots(cards).filter(
+export function listVaultExtraSlots(cards, ownership = null) {
+  return listVaultSlots(cards, ownership).filter(
     (slot) => slot.card && slot.kind !== 'copy' && !(slot.kind === 'iconic' && slot.card.set_code === 'MS01'),
   );
 }
@@ -298,8 +326,8 @@ export function vaultLegendFaceCount(cards) {
 }
 
 /** 1-based Vault page for a showcase / Kickstarter extra (base or Iconic A). */
-export function vaultPageForExtra(cards, cardId, { iconic = false } = {}) {
-  const slots = listVaultSlots(cards);
+export function vaultPageForExtra(cards, cardId, { iconic = false, ownership = null } = {}) {
+  const slots = listVaultSlots(cards, ownership);
   const want = iconic ? 'iconic' : 'extra';
   let ei = slots.findIndex((slot) => slot.card?.id === cardId && slot.kind === want);
   if (ei < 0) ei = slots.findIndex((slot) => slot.card?.id === cardId);
@@ -308,8 +336,8 @@ export function vaultPageForExtra(cards, cardId, { iconic = false } = {}) {
 }
 
 /** 1-based Vault page for a non-Legend MS01 Iconic A. */
-export function vaultPageForStreetIconic(cards, cardId) {
-  const slots = listVaultSlots(cards);
+export function vaultPageForStreetIconic(cards, cardId, ownership = null) {
+  const slots = listVaultSlots(cards, ownership);
   const ei = slots.findIndex(
     (slot) => slot.card?.id === cardId && slot.kind === 'iconic' && slot.card.set_code === 'MS01',
   );
@@ -318,8 +346,8 @@ export function vaultPageForStreetIconic(cards, cardId) {
 }
 
 /** Last 1-based Vault page that still has a card pocket (after that = spare overflow). */
-export function vaultLastFilledPage(cards) {
-  const slots = listVaultSlots(cards);
+export function vaultLastFilledPage(cards, ownership = null) {
+  const slots = listVaultSlots(cards, ownership);
   let last = -1;
   slots.forEach((slot, index) => {
     if (slot.card) last = index;
@@ -328,8 +356,8 @@ export function vaultLastFilledPage(cards) {
   return Math.max(1, Math.ceil((last + 1) / VAULT_PAGE_POCKETS));
 }
 
-function pushVaultLocations(locs, cards, cardId, { legend = false } = {}) {
-  const slots = listVaultSlots(cards);
+function pushVaultLocations(locs, cards, cardId, { legend = false, ownership = null } = {}) {
+  const slots = listVaultSlots(cards, ownership);
   const rows = [];
   slots.forEach((slot, index) => {
     if (slot.card?.id === cardId) rows.push({ slot, index });
@@ -423,7 +451,7 @@ function pushVaultLocations(locs, cards, cardId, { legend = false } = {}) {
       page,
       pocket,
       role: kind,
-      label: `Vault · page ${page} · pocket ${pocket} · ${title} 1–3`,
+      label: `Vault · page ${page} · pocket ${pocket} · ${title}`,
     });
   }
 }
@@ -432,7 +460,7 @@ function pushVaultLocations(locs, cards, cardId, { legend = false } = {}) {
  * Where a card lives in the binders (may be multiple: Street base + Vault Iconic A).
  * @returns {{ binder: 'vault'|'street', page: number, pocket: number|null, role: string, label: string }[]}
  */
-export function binderLocationsForCard(cards, card) {
+export function binderLocationsForCard(cards, card, ownership = null) {
   if (!card) return [];
   const locs = [];
   const tail = streetTailEntry(card);
@@ -446,7 +474,7 @@ export function binderLocationsForCard(cards, card) {
       label: `Street · page ${page} · pocket ${pocket} · copies 1–${tail.copies}`,
     });
     if (String(card.id).startsWith('NIGHTCITYBRAWL')) {
-      pushVaultLocations(locs, cards, card.id);
+      pushVaultLocations(locs, cards, card.id, { ownership });
     }
     return locs;
   }
@@ -456,12 +484,12 @@ export function binderLocationsForCard(cards, card) {
     card.set_code === 'NCB' ||
     card.set_code === 'NCS'
   ) {
-    pushVaultLocations(locs, cards, card.id);
+    pushVaultLocations(locs, cards, card.id, { ownership });
     return locs;
   }
 
   if (card.set_code === 'MS01' && card.type === 'Legend') {
-    pushVaultLocations(locs, cards, card.id, { legend: true });
+    pushVaultLocations(locs, cards, card.id, { legend: true, ownership });
   } else if (card.set_code === 'MS01' && card.type !== 'Legend') {
     {
       const { page, pocket } = streetPageForCard(cards, card.id);
@@ -475,15 +503,15 @@ export function binderLocationsForCard(cards, card) {
         }${card.has_bstamp || card.has_prstamp ? ' (stamped Nova Rare → Vault)' : ''}`,
       });
     }
-    pushVaultLocations(locs, cards, card.id);
+    pushVaultLocations(locs, cards, card.id, { ownership });
   }
 
   return locs;
 }
 
 /** @param {number} page 1-based sequential Vault page */
-export function buildVaultPage(cards, page) {
-  const slots = listVaultSlots(cards);
+export function buildVaultPage(cards, page, ownership = null) {
+  const slots = listVaultSlots(cards, ownership);
   const pageStart = (Math.max(1, Number(page) || 1) - 1) * VAULT_PAGE_POCKETS;
   const pockets = [];
   for (let i = 0; i < VAULT_PAGE_POCKETS; i += 1) {
@@ -503,8 +531,8 @@ export function buildVaultPage(cards, page) {
   return pockets;
 }
 
-export function buildVaultFace(cards, sheet, face) {
-  return buildVaultPage(cards, sheetFaceToPage(sheet, face));
+export function buildVaultFace(cards, sheet, face, ownership = null) {
+  return buildVaultPage(cards, sheetFaceToPage(sheet, face), ownership);
 }
 
 /**
@@ -588,9 +616,9 @@ function vaultPocketLabel(pocket) {
   return labels[promoGroup(pocket.card)] || promoGroup(pocket.card);
 }
 
-export function vaultZoneName(sheet, face = 'F', cards = []) {
+export function vaultZoneName(sheet, face = 'F', cards = [], ownership = null) {
   const page = sheetFaceToPage(sheet, face);
-  const slots = buildVaultPage(cards, page).filter((pocket) => pocket.card);
+  const slots = buildVaultPage(cards, page, ownership).filter((pocket) => pocket.card);
   if (!slots.length) return 'Overflow';
   return [...new Set(slots.map(vaultPocketLabel))].join(' · ');
 }
@@ -666,7 +694,7 @@ function pocketFilled(ownership, pocket) {
     const filled = (o.bstamp_copies || 0) >= need;
     return {
       filled,
-      complete: (o.bstamp_copies || 0) >= 3,
+      complete: filled,
       showIconicArt: false,
       isBstamp: filled,
       isPrstamp: false,
@@ -677,7 +705,7 @@ function pocketFilled(ownership, pocket) {
     const filled = (o.prstamp_copies || 0) >= need;
     return {
       filled,
-      complete: (o.prstamp_copies || 0) >= 3,
+      complete: filled,
       showIconicArt: false,
       isBstamp: false,
       isPrstamp: filled,
@@ -700,11 +728,13 @@ export function renderBinder(root, state, handlers) {
   const { sheet, face } = pageToSheetFace(page);
 
   const pockets =
-    mode === 'vault' ? buildVaultFace(cards, sheet, face) : buildStreetFace(cards, sheet, face);
+    mode === 'vault'
+      ? buildVaultFace(cards, sheet, face, ownership)
+      : buildStreetFace(cards, sheet, face);
 
   const gridClass = 'binder-grid binder-grid-3x3';
   const lastFilled =
-    mode === 'vault' ? vaultLastFilledPage(cards) : streetLastFilledPage(cards);
+    mode === 'vault' ? vaultLastFilledPage(cards, ownership) : streetLastFilledPage(cards);
   const streetMs01LastPage =
     mode === 'street'
       ? Math.max(
@@ -714,7 +744,7 @@ export function renderBinder(root, state, handlers) {
       : 0;
   const zone =
     mode === 'vault'
-      ? vaultZoneName(sheet, face, cards)
+      ? vaultZoneName(sheet, face, cards, ownership)
       : streetZoneName(sheet, face, cards);
   const pageRun = pockets
     .filter((pocket) => pocket.card)
@@ -802,9 +832,13 @@ export function renderBinder(root, state, handlers) {
                   : p.kind === 'copy'
                     ? `${p.copyNeed}/${p.streetPlayset ? p.copyTotal || STREET_COPIES : 3}${stampSuffix}`
                     : p.kind === 'bstamp'
-                      ? `Nova B ${p.copyNeed}/3`
+                      ? p.copyNeed > 1
+                        ? `Nova B ${p.copyNeed}`
+                        : 'Nova B'
                       : p.kind === 'prstamp'
-                        ? `Nova W ${p.copyNeed}/3`
+                        ? p.copyNeed > 1
+                          ? `Nova W ${p.copyNeed}`
+                          : 'Nova W'
                         : p.kind === 'brawl_champ'
                           ? 'CHAMP'
                           : p.kind === 'brawl'
@@ -836,8 +870,10 @@ export function renderBinder(root, state, handlers) {
                       : `<span class="pocket-art-fallback" aria-hidden="true">${escapeHtml(p.card.name.slice(0, 1))}</span>`
                   }
                   ${
-                    p.copyTotal > 1
-                      ? `<span class="pocket-copy">${p.copyNeed}/${p.copyTotal}</span>`
+                    (p.kind === 'bstamp' || p.kind === 'prstamp') && p.copyNeed > 1
+                      ? `<span class="pocket-copy">${p.copyNeed}</span>`
+                      : p.copyTotal > 1
+                        ? `<span class="pocket-copy">${p.copyNeed}/${p.copyTotal}</span>`
                       : ''
                   }
                   <span class="pocket-overlay">
