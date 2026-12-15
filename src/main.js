@@ -12,6 +12,12 @@ import {
   schemaError,
 } from './lib/ownership.js';
 import {
+  buildCollectionBackup,
+  ownershipHasData,
+  parseCollectionBackup,
+  planRestore,
+} from './lib/backup.js';
+import {
   computeProgress,
   computeCollectionCount,
   computeBandProgress,
@@ -2127,6 +2133,12 @@ function renderDashboard(root) {
           Value counts all copies
         </label>
       </div>
+      <div class="settings-row no-print">
+        <button type="button" class="btn" id="backup-export">Export backup</button>
+        <button type="button" class="btn" id="backup-import-btn">Import backup</button>
+        <input type="file" id="backup-import" accept="application/json,.json" hidden />
+      </div>
+      <p class="hint no-print">Export saves this account's collection and settings. Import replaces those counts with the file. Cards left out of the file are cleared.</p>
       ${
         state.settings.completion_mode === 'everything_beta'
           ? `<p class="hint">Everything Beta includes showcase promos, Nova toppers, starter exclusives, Night City Brawl, and Night City Showdown. Stamped Nova Rares: Mantis B and Gorilla Arms W on their MS01 cards (Vault). Rebecca is showcase; Minotaur / NCB live under Promos → Brawl; Showdown prizes under Promos → Showdown. Standalone Judge Promos set cards are omitted from Promos.</p>`
@@ -2188,6 +2200,58 @@ function renderDashboard(root) {
   });
   document.querySelector('#display-currency')?.addEventListener('change', async (e) => {
     await setDisplayCurrency(e.target.value);
+  });
+  document.querySelector('#backup-export')?.addEventListener('click', () => {
+    const payload = buildCollectionBackup({
+      ownership: state.ownership,
+      settings: state.settings,
+    });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const day = new Date().toISOString().slice(0, 10);
+    link.href = url;
+    link.download = `night-city-binder-backup-${day}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    const count = Object.keys(payload.ownership).length;
+    toast(`Exported ${count} cards`);
+  });
+  document.querySelector('#backup-import-btn')?.addEventListener('click', () => {
+    document.querySelector('#backup-import')?.click();
+  });
+  document.querySelector('#backup-import')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const parsed = parseCollectionBackup(await file.text(), { userId: state.user?.id });
+      const plan = planRestore(parsed, { cards: state.cards, ownership: state.ownership });
+      const cleared = Object.values(plan.writes).filter((own) => !ownershipHasData(own)).length;
+      const ok = window.confirm(
+        `Replace this account's collection with ${plan.kept} cards from ${file.name}? ${cleared} current cards will be cleared.`,
+      );
+      if (!ok) return;
+      toast('Restoring backup…');
+      for (const [cardId, own] of Object.entries(plan.writes)) {
+        await upsertOwnership(state.user?.id, cardId, own);
+      }
+      if (parsed.settings) {
+        state.settings = await saveSettings(state.user?.id, {
+          ...state.settings,
+          ...parsed.settings,
+        });
+      }
+      state.ownership = await loadOwnership(state.user?.id);
+      toast(
+        plan.skipped
+          ? `Restored ${plan.kept} cards · ${plan.skipped} unknown ids skipped`
+          : `Restored ${plan.kept} cards`,
+      );
+      renderShell();
+    } catch (err) {
+      toast(err.message || 'Import failed');
+    }
   });
 }
 
