@@ -94,6 +94,13 @@ import {
 } from './lib/artistProfiles.js';
 import { loadUsdToAud, FALLBACK_USD_AUD } from './lib/fx.js';
 import {
+  FETCH_SHOP,
+  fetchConditionLabel,
+  fetchOfferFor,
+  loadFetchCatalog,
+  readFetchCache,
+} from './lib/fetchTcg.js';
+import {
   STARTER_DECKS,
   resolveStarterCards,
   starterCardIds,
@@ -195,6 +202,12 @@ const state = {
     listings: [],
     from: 'empty',
   },
+  fetchMarket: (() => {
+    const cached = readFetchCache();
+    return cached
+      ? { ...cached, status: 'ready', error: null }
+      : { updatedAt: null, printings: [], status: 'idle', error: null };
+  })(),
   wantedFilter: {
     q: '',
     edition: 'all', // all | beta | retail | beta_iconic | retail_iconic
@@ -2961,6 +2974,43 @@ function htmlWantedOffers(offers) {
     .join('')}</ul>`;
 }
 
+function htmlFetchOffer(offer) {
+  if (!offer) return `<span class="muted wanted-none">No Fetch listing</span>`;
+  const condition = fetchConditionLabel(offer.condition);
+  const stock = offer.available ? condition || 'in stock' : 'no listing';
+  return `<ul class="wanted-offers"><li class="wanted-offer${offer.available ? '' : ' sold'}">
+    <a href="${escapeHtml(offer.url)}" target="_blank" rel="noopener">Fetch</a>
+    <span class="wanted-price">${offer.available ? listingMoney(offer) : '—'}</span>
+    <span class="muted">${escapeHtml(stock)}</span>
+  </li></ul>`;
+}
+
+function ensureFetchMarket() {
+  if (state.fetchMarket.status === 'loading' || state.fetchMarket.status === 'error') return;
+  if (state.fetchMarket.printings?.length) return;
+  refreshFetchMarket();
+}
+
+async function refreshFetchMarket() {
+  if (state.fetchMarket.status === 'loading') return;
+  state.fetchMarket = { ...state.fetchMarket, status: 'loading', error: null };
+  if (state.view === 'wanted') renderView();
+  try {
+    const payload = await loadFetchCatalog();
+    state.fetchMarket = { ...payload, status: 'ready', error: null };
+    const listed = payload.printings.filter((row) => row.bestListingPrice != null).length;
+    toast(`Fetch updated · ${listed} listings`);
+  } catch (err) {
+    state.fetchMarket = {
+      ...state.fetchMarket,
+      status: 'error',
+      error: err.message || 'Fetch failed',
+    };
+    toast(state.fetchMarket.error);
+  }
+  if (state.view === 'wanted') renderView();
+}
+
 async function onRefreshSellerStock() {
   if (state.stockRefreshing) return;
   state.stockRefreshing = true;
@@ -3049,7 +3099,9 @@ function renderDecks(root) {
         : null;
     const galleryBit =
       selected.galleryRank != null ? `Gallery #${selected.galleryRank}` : null;
-    const eyebrow = ranked
+    const eyebrow = selected.featured
+      ? 'Decks · EOR Chicago · 1st of 1,715 · 13-1-1'
+      : ranked
       ? [
           'Decks',
           galleryBit,
@@ -3161,13 +3213,25 @@ function renderDecks(root) {
           ${
             Array.isArray(selected.strategyDetail) && selected.strategyDetail.length
               ? `<div class="deck-strategy-detail">${selected.strategyDetail
-                  .map(
-                    (s) => `
+                  .map((s) => {
+                    const paras = String(s.body || '')
+                      .split(/\n\n+/)
+                      .filter(Boolean)
+                      .map((p) => `<p>${escapeHtml(p)}</p>`)
+                      .join('');
+                    const steps =
+                      Array.isArray(s.steps) && s.steps.length
+                        ? `<ol class="deck-strategy-steps">${s.steps
+                            .map((step) => `<li>${escapeHtml(step)}</li>`)
+                            .join('')}</ol>`
+                        : '';
+                    return `
                 <section class="deck-strategy-block">
                   <h4>${escapeHtml(s.title)}</h4>
-                  <p>${escapeHtml(s.body)}</p>
-                </section>`,
-                  )
+                  ${paras}
+                  ${steps}
+                </section>`;
+                  })
                   .join('')}</div>`
               : ''
           }
@@ -3271,7 +3335,9 @@ function renderDecks(root) {
         }`;
     const rankLabel =
       deck.galleryRank != null ? `#${deck.galleryRank}` : deck.community ? '★' : `#${deck.rank}`;
-    const tierHtml = deck.community
+    const tierHtml = deck.featured
+      ? `<span class="deck-tier tier-champion">1st</span>`
+      : deck.community
       ? `<span class="deck-tier tier-community">COM</span>`
       : `<span class="deck-tier tier-${deck.tier}">T${deck.tier}</span>`;
     return `
@@ -3328,9 +3394,14 @@ function renderDecks(root) {
   const community = decks
     .filter((d) => d.community)
     .slice()
-    .sort((a, b) => (a.galleryRank ?? 999) - (b.galleryRank ?? 999))
+    .sort(
+      (a, b) =>
+        (b.featured === true) - (a.featured === true) ||
+        (a.galleryRank ?? 999) - (b.galleryRank ?? 999),
+    )
     .map(deckRow)
     .join('');
+  const champion = decks.find((d) => d.featured);
 
   root.innerHTML = `
     <section class="panel decks-panel">
@@ -3341,6 +3412,20 @@ function renderDecks(root) {
           <p class="muted">${META_DECKS.length} Contender-ranked · ${COMMUNITY_DECKS.length} community lists · gallery power rank 1–${byGallery.length}</p>
         </div>
       </header>
+      ${
+        champion
+          ? `<button type="button" class="deck-row deck-champion" data-deck-id="${escapeHtml(champion.id)}">
+        <span class="deck-rank">1st</span>
+        <span class="deck-tier tier-champion">EOR</span>
+        <span class="deck-main">
+          <strong>${escapeHtml(champion.name)}</strong>
+          <span class="muted">Ryan Miles · Chicago · 13-1-1 · 1,715 players · playbook inside</span>
+          <span class="deck-plan-line">${escapeHtml(champion.plan)}</span>
+        </span>
+        <span class="deck-pct"><span class="deck-pct-num">Open</span></span>
+      </button>`
+          : ''
+      }
       <p class="hint deck-caveat">${escapeHtml(META_SNAPSHOT.caveat)}</p>
       <p class="hint muted">${escapeHtml(META_SNAPSHOT.popularNote)}</p>
       <div class="ops-section deck-power-board">
@@ -3378,16 +3463,25 @@ function renderDecks(root) {
 }
 
 function renderWanted(root) {
+  ensureFetchMarket();
   const f = state.wantedFilter;
   const threshold = wantedThreshold(f);
   const gaps = computeWanted(state.cards, state.ownership, state.settings, {
     threshold,
   });
   const offerIndex = indexOffers(state.sellerStock.listings);
+  const fetchSeller = f.seller === 'fetch';
   let rows = joinWantedWithOffers(gaps, offerIndex, {
-    inStockOnly: f.inStockOnly,
-    sellerId: f.seller,
-  });
+    inStockOnly: f.inStockOnly && !fetchSeller && f.seller !== 'all',
+    sellerId: fetchSeller ? 'all' : f.seller,
+  }).map((row) => ({
+    ...row,
+    fetchOffer: fetchOfferFor(row.card, row.edition, state.fetchMarket.printings),
+  }));
+  if (fetchSeller) rows = rows.filter((row) => row.fetchOffer?.available);
+  else if (f.inStockOnly && f.seller === 'all') {
+    rows = rows.filter((row) => row.inStock.length > 0 || row.fetchOffer?.available);
+  }
   if (WANTED_EDITIONS.includes(f.edition)) {
     rows = rows.filter((r) => r.edition === f.edition);
   }
@@ -3416,6 +3510,17 @@ function renderWanted(root) {
   const prstampGaps = countEd('prstamp');
   const ksGaps = countEd('ks_promo');
   const withStock = joinWantedWithOffers(gaps, offerIndex, { inStockOnly: true }).length;
+  const fetchListed = gaps.filter(
+    (gap) => fetchOfferFor(gap.card, gap.edition, state.fetchMarket.printings)?.available,
+  ).length;
+  const fetchNote =
+    state.fetchMarket.status === 'loading'
+      ? 'Fetch loading'
+      : state.fetchMarket.status === 'error'
+        ? 'Fetch unavailable'
+        : state.fetchMarket.updatedAt
+          ? `Fetch ${fetchListed} listed`
+          : 'Fetch not loaded';
   const currency = normalizeDisplayCurrency(state.settings.display_currency);
   const updated = state.sellerStock.updatedAt
     ? (() => {
@@ -3439,11 +3544,14 @@ function renderWanted(root) {
     <section class="panel">
       <header class="panel-head">
         <div>
-          <p class="eyebrow">Wanted · β / R / BRAWL / CHAMP / JUDGE / Aβ / AR / B / W / KS · AU shipping</p>
+          <p class="eyebrow">Wanted · β / R / BRAWL / CHAMP / JUDGE / Aβ / AR / B / W / KS · AU shops + Fetch</p>
           <h2>${rows.length} gap${rows.length === 1 ? '' : 's'}</h2>
-          <p class="muted">${betaGaps} β · ${retailGaps} R · ${brawlGaps} BRAWL · ${brawlChampGaps} CHAMP · ${brawlJudgeGaps} JUDGE · ${betaIconicGaps} Aβ · ${retailIconicGaps} AR · ${bstampGaps} B · ${prstampGaps} W · ${ksGaps} KS · ${withStock} with in-stock AU offer${thresholdNote} · ${escapeHtml(sourceNote)} · ${escapeHtml(updated)}</p>
+          <p class="muted">${betaGaps} β · ${retailGaps} R · ${brawlGaps} BRAWL · ${brawlChampGaps} CHAMP · ${brawlJudgeGaps} JUDGE · ${betaIconicGaps} Aβ · ${retailIconicGaps} AR · ${bstampGaps} B · ${prstampGaps} W · ${ksGaps} KS · ${withStock} with in-stock AU offer · ${escapeHtml(fetchNote)}${thresholdNote} · ${escapeHtml(sourceNote)} · ${escapeHtml(updated)}</p>
         </div>
         <div class="panel-head-actions no-print">
+          <button type="button" class="btn" id="refresh-fetch" ${state.fetchMarket.status === 'loading' ? 'disabled' : ''}>
+            ${state.fetchMarket.status === 'loading' ? 'Fetching…' : 'Refresh Fetch'}
+          </button>
           <button type="button" class="btn primary" id="refresh-stock" ${state.stockRefreshing ? 'disabled' : ''}>
             ${state.stockRefreshing ? 'Refreshing…' : 'Refresh stock'}
           </button>
@@ -3454,7 +3562,7 @@ function renderWanted(root) {
           ? `<p class="hint deck-wanted-focus no-print">Filtered to deck gaps: <strong>${escapeHtml(state.wantedFocusLabel || `${focusIds.length} cards`)}</strong> · under-playset on · <button type="button" class="btn ghost" id="clear-wanted-focus">Clear deck filter</button></p>`
           : ''
       }
-      <p class="hint no-print">Shortfalls for <strong>β</strong>, <strong>R</strong>, <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (Night City Brawl), <strong>Aβ</strong>/<strong>AR</strong> Iconics, <strong>B</strong>-stamp, <strong>W</strong> (WTNC) stamp, and <strong>KS</strong> promos (David / Lucy / Rebecca). Default is missing (0). Under playset / under 6 expand partial stacks. <strong>Refresh stock</strong> pulls live AU singles (cached ~12h).</p>
+      <p class="hint no-print">Shortfalls for <strong>β</strong>, <strong>R</strong>, <strong>BRAWL</strong> / <strong>CHAMP</strong> / <strong>JUDGE</strong> (Night City Brawl), <strong>Aβ</strong>/<strong>AR</strong> Iconics, <strong>B</strong>-stamp, <strong>W</strong> (WTNC) stamp, and <strong>KS</strong> promos (David / Lucy / Rebecca). <strong>Refresh Fetch</strong> loads the lowest Australian listing on Fetch TCG (cached ~12h). Judge stamps are not a separate Fetch printing. <strong>Refresh stock</strong> still pulls the other AU shops.</p>
       <div class="toolbar wanted-filters no-print">
         <input type="search" id="wanted-q" placeholder="Search name, number…" value="${escapeHtml(f.q)}" />
         <select id="wanted-edition">
@@ -3472,6 +3580,7 @@ function renderWanted(root) {
         </select>
         <select id="wanted-seller">
           <option value="all" ${f.seller === 'all' ? 'selected' : ''}>All sellers</option>
+          <option value="fetch" ${f.seller === 'fetch' ? 'selected' : ''}>Fetch TCG</option>
           ${Object.values(SELLER_META)
             .map(
               (s) =>
@@ -3499,6 +3608,7 @@ function renderWanted(root) {
               `<a class="btn ghost" href="${escapeHtml(s.collectionUrl)}" target="_blank" rel="noopener">${escapeHtml(s.name)} ↗</a>`,
           )
           .join('')}
+        <a class="btn ghost" href="${escapeHtml(FETCH_SHOP.url)}" target="_blank" rel="noopener">${escapeHtml(FETCH_SHOP.name)} ↗</a>
       </div>
       <table class="value-table wanted-table">
         <thead>
@@ -3508,12 +3618,13 @@ function renderWanted(root) {
             <th>Need</th>
             <th>Owned</th>
             <th>AU offers (${currency})</th>
+            <th>Fetch (${currency})</th>
           </tr>
         </thead>
         <tbody>
           ${
             rows
-              .map(({ card, edition, own, offers }) => {
+              .map(({ card, edition, own, offers, fetchOffer }) => {
                 const preferIconic =
                   edition === 'beta_iconic' || edition === 'retail_iconic';
                 const iconicSource = edition === 'retail_iconic' ? 'retail' : 'beta';
@@ -3540,10 +3651,11 @@ function renderWanted(root) {
                   <td><span class="wanted-need" data-ed="${edition}" title="${escapeHtml(WANTED_EDITION_TITLES[edition] || '')}">${need}</span></td>
                   <td class="muted">${formatOwnOwnedCell(own)}</td>
                   <td>${htmlWantedOffers(showOffers)}</td>
+                  <td>${htmlFetchOffer(fetchOffer)}</td>
                 </tr>`;
               })
               .join('') ||
-            `<tr><td colspan="5" class="muted">No gaps match these filters — either you meet the β / R / Aβ / AR / B / W / KS thresholds, or stock filters hid the rest.</td></tr>`
+            `<tr><td colspan="6" class="muted">No gaps match these filters — either you meet the β / R / Aβ / AR / B / W / KS thresholds, or stock filters hid the rest.</td></tr>`
           }
         </tbody>
       </table>
@@ -3572,9 +3684,11 @@ function renderWanted(root) {
   document.querySelector('#wanted-under-six')?.addEventListener('change', syncFilters);
   document.querySelector('#wanted-instock')?.addEventListener('change', syncFilters);
   document.querySelector('#refresh-stock')?.addEventListener('click', () => onRefreshSellerStock());
+  document.querySelector('#refresh-fetch')?.addEventListener('click', () => refreshFetchMarket());
   document.querySelector('#clear-wanted-focus')?.addEventListener('click', () => clearWantedFocus());
   root.querySelectorAll('[data-open-wanted]').forEach((el) => {
     el.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
       e.preventDefault();
       openCardModal(el.dataset.openWanted, {
         preferIconic: el.dataset.preferIconic === '1',
